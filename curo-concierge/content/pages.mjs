@@ -360,7 +360,7 @@ export const PAGES = [
     ],
     band: { img: "beach-wide", alt: "Sunrise over the Atlantic surf", quote: "Found on a calm Tuesday, not during the storm." },
     tiers: [
-      ["Stand-alone", "Each service is available on its own, priced by quote."],
+      ["Stand-alone", "Each service is available on its own, tailored to the property."],
       ["With membership", "Can be added to Foundation, Premier or Private Office."],
       ["Members", "Storm preparation and absence monitoring are part of estate operations for members."],
     ],

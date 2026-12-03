@@ -40,8 +40,7 @@
       "email": "office@curoconcierge.com",
       "logo": "https://www.curoconcierge.com/favicon.svg",
       "image": "https://www.curoconcierge.com/images/hero-estate.jpg",
-      "priceRange": "$$$$",
-      "address": {"@type": "PostalAddress", "addressLocality": "Palm Beach", "addressRegion": "FL", "addressCountry": "US"},
+            "address": {"@type": "PostalAddress", "addressLocality": "Palm Beach", "addressRegion": "FL", "addressCountry": "US"},
       "areaServed": [
         {"@type": "City", "name": "Jupiter, Florida"},
         {"@type": "City", "name": "Palm Beach, Florida"},
@@ -92,9 +91,9 @@
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Hurricane preparedness"}},
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Quarterly security systems checks"}}
           ]},
-          {"@type": "Offer", "name": "Foundation (Tier I)", "description": "60 concierge hours per month, single-property support.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 62400, "priceCurrency": "USD", "unitText": "year"}},
-          {"@type": "Offer", "name": "Premier (Tier II)", "description": "100 concierge hours per month, multi-property oversight, priority response.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 105600, "priceCurrency": "USD", "unitText": "year"}},
-          {"@type": "Offer", "name": "Private Office (Tier III)", "description": "160 concierge hours per month, full multi-property management, elevated availability.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 188400, "priceCurrency": "USD", "unitText": "year"}}
+          {"@type": "Offer", "name": "Foundation (Tier I)", "description": "60 concierge hours per month, single-property support."},
+          {"@type": "Offer", "name": "Premier (Tier II)", "description": "100 concierge hours per month, multi-property oversight, priority response."},
+          {"@type": "Offer", "name": "Private Office (Tier III)", "description": "160 concierge hours per month, full multi-property management, elevated availability."}
         ]
       }
     },
@@ -113,7 +112,8 @@
         {"@type": "Question", "name": "We just moved to South Florida and don't know anyone. Where do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a private consultation. CŪRŌ learns how your household runs, then introduces and manages the providers you need, from estate staff and property vendors to concierge physicians, vehicle management, travel and security. You get one point of contact instead of building a network from scratch."}},
         {"@type": "Question", "name": "Which areas does CŪRŌ Concierge serve?", "acceptedAnswer": {"@type": "Answer", "text": "CŪRŌ serves South Florida, centered on Jupiter, Palm Beach, Fort Lauderdale and Miami and the communities between them. Travel and logistics coordination extends worldwide for Private Office members."}},
         {"@type": "Question", "name": "Can you arrange private jets and yacht charters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. CŪRŌ coordinates private aviation through brokerage partners, yacht and charter bookings, secure ground transport and the full itinerary around them, with travel risk planning from security partners where needed."}},
-        {"@type": "Question", "name": "How much does private family concierge service cost?", "acceptedAnswer": {"@type": "Answer", "text": "CŪRŌ offers three annual engagements: Foundation at $62,400 per year (60 hours a month), Premier at $105,600 per year (100 hours a month) and Private Office at $188,400 per year (160 hours a month). Additional time is billed at $110 per hour."}},
+        {"@type": "Question", "name": "How much does private family concierge service cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every engagement is tailored to the household, so fees are set in a private consultation once we understand your properties, travel and needs. There are no published rates."}},
+        {"@type": "Question", "name": "Is there a client portal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every client has a private profile where they can request cars, yachts, private flights, hotels and dining. An AI assistant learns their preferences from what they share and the bookings they rate, so the office can anticipate their needs."}},
         {"@type": "Question", "name": "Do unused concierge hours roll over?", "acceptedAnswer": {"@type": "Answer", "text": "No. Concierge hours are allocated monthly and do not carry forward into later months."}},
         {"@type": "Question", "name": "What counts toward concierge hours?", "acceptedAnswer": {"@type": "Answer", "text": "Hours include on-site presence, coordination, communication and the execution of requests."}},
         {"@type": "Question", "name": "Do you help prepare homes for hurricanes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. CŪRŌ coordinates hurricane preparedness for South Florida homes, including storm preparation, securing the property and monitoring it while the family is away. Day-rate property inspections and quarterly security systems checks are also available."}},
@@ -138,6 +138,7 @@
       <a href="#areas">Areas</a>
       <a href="#membership">Membership</a>
       <a href="#faq">Questions</a>
+      <a href="members.html">Client login</a>
       <a class="btn" href="#contact">Enquire</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
@@ -155,7 +156,7 @@
       <a href="relocation-south-florida.html">Relocation</a>
     </div>
     <div class="mlinks small">
-      <a href="#areas">Areas</a><a href="#membership">Membership</a><a href="#faq">Questions</a>
+      <a href="#areas">Areas</a><a href="#membership">Membership</a><a href="#faq">Questions</a><a href="members.html">Client login</a>
     </div>
     <a class="btn" href="#contact">Enquire</a>
     <p class="muted">(561) 555-0142<br>office@curoconcierge.com</p>
@@ -327,25 +328,22 @@
   <div class="wrap">
     <div class="head-row">
       <div><span class="label">Membership</span><h2 id="mem-h">Engagement tiers</h2></div>
-      <p class="lede" style="margin:0">An annual engagement reserves dedicated concierge hours each month for your household. Additional time is billed at $110 per hour.</p>
+      <p class="lede" style="margin:0">An annual engagement reserves dedicated concierge hours each month for your household. Every engagement is tailored, and fees are set privately in consultation.</p>
     </div>
     <div class="tgrid">
       <article class="tier">
         <div class="lv">Tier I</div><h3>Foundation</h3>
-        <div class="price">$62,400 <span>/ year</span></div><div class="mo">$5,200 monthly equivalent</div>
-        <ul><li>60 concierge hours per month</li><li>Single-property support</li><li>Vendor coordination &amp; oversight</li><li>Travel coordination &amp; reservations</li><li>Event support as needed</li><li>Standard response window</li></ul>
+                <ul><li>60 concierge hours per month</li><li>Single-property support</li><li>Vendor coordination &amp; oversight</li><li>Travel coordination &amp; reservations</li><li>Event support as needed</li><li>Standard response window</li></ul>
         <a class="btn" href="#contact" data-tier="Foundation">Enquire</a>
       </article>
       <article class="tier main">
         <div class="lv">Tier II · Primary model</div><h3>Premier</h3>
-        <div class="price">$105,600 <span>/ year</span></div><div class="mo">$8,800 monthly equivalent</div>
-        <ul><li>100 concierge hours per month</li><li>Multi-property oversight</li><li>Travel &amp; mobility coordination</li><li>Reservations &amp; event coordination</li><li>Staffing coordination &amp; vendor management</li><li>Priority response access</li></ul>
+                <ul><li>100 concierge hours per month</li><li>Multi-property oversight</li><li>Travel &amp; mobility coordination</li><li>Reservations &amp; event coordination</li><li>Staffing coordination &amp; vendor management</li><li>Priority response access</li></ul>
         <a class="btn" href="#contact" data-tier="Premier">Enquire</a>
       </article>
       <article class="tier">
         <div class="lv">Tier III</div><h3>Private Office</h3>
-        <div class="price">$188,400 <span>/ year</span></div><div class="mo">$15,700 monthly equivalent</div>
-        <ul><li>160 concierge hours per month</li><li>Full multi-property management</li><li>Global travel &amp; logistics coordination</li><li>High-level event planning &amp; execution</li><li>Comprehensive vendor &amp; staff oversight</li><li>Elevated availability &amp; priority access</li></ul>
+                <ul><li>160 concierge hours per month</li><li>Full multi-property management</li><li>Global travel &amp; logistics coordination</li><li>High-level event planning &amp; execution</li><li>Comprehensive vendor &amp; staff oversight</li><li>Elevated availability &amp; priority access</li></ul>
         <a class="btn" href="#contact" data-tier="Private Office">Enquire</a>
       </article>
     </div>
@@ -353,6 +351,22 @@
       <p>All concierge service hours are allocated monthly and do not carry forward into subsequent months.</p>
       <p>Time includes on-site presence, coordination, communication and execution of requests.</p>
     </div>
+  </div>
+</section>
+
+<section class="band gut profile-band" id="profile" aria-labelledby="pr-h">
+  <div class="wrap pgrid">
+    <div>
+      <span class="label">Client portal</span>
+      <h2 id="pr-h">Your world, remembered.</h2>
+      <p class="lede">Every client has a private profile. Request cars, yachts, private flights, hotels and dining in moments, and let our AI learn how you like things done: the food you love and the allergies we never forget, the hotels you return to and the ones you avoid, where you like to be and when. The more we know, the less you ever have to ask.</p>
+      <div class="acts"><a class="btn" href="members.html">Create your profile</a><a class="btn ghost" href="members.html">Client login</a></div>
+    </div>
+    <ul class="pfeat">
+      <li><strong>Request anything</strong>Cars and drivers, yachts, private aviation, hotels, tables and everything in between.</li>
+      <li><strong>Preferences, remembered</strong>Every booking you rate teaches us more about what feels right to you.</li>
+      <li><strong>Needs, anticipated</strong>Ideas drawn from your past bookings and the season, ready before you think of them.</li>
+    </ul>
   </div>
 </section>
 
@@ -382,7 +396,7 @@
       <div><h3>What is an MSO concierge?</h3><p>A Managed Services Organization doesn't just complete one-off requests. It takes ongoing responsibility for running a household: sourcing and vetting providers, coordinating them, overseeing their work and keeping it consistent over time. You deal with one office instead of dozens of vendors.</p></div>
       <div><h3>We just moved here and don't know anyone. Where do we start?</h3><p>With a private consultation. We learn how your household runs, then introduce and manage the providers you need, from estate staff and property vendors to concierge physicians, vehicles, travel and security. One point of contact instead of building a network from scratch.</p></div>
       <div><h3>Can you arrange private jets and yacht charters?</h3><p>Yes. CŪRŌ coordinates private aviation through brokerage partners, yacht and charter bookings, secure ground transport and the full itinerary around them, with travel risk planning from security partners where needed.</p></div>
-      <div><h3>How much does private family concierge service cost?</h3><p>Foundation is $62,400 a year (60 hours a month), Premier $105,600 a year (100 hours a month) and Private Office $188,400 a year (160 hours a month). Additional time is billed at $110 per hour.</p></div>
+      <div><h3>How much does private family concierge service cost?</h3><p>Every engagement is tailored to the household, so fees are set in a private consultation once we understand your properties, travel and needs. There are no published rates.</p></div>
       <div><h3>Do unused hours roll over?</h3><p>No. Concierge hours are allocated monthly and do not carry forward. Hours include on-site presence, coordination, communication and execution of requests.</p></div>
       <div><h3>Do you prepare homes for hurricanes?</h3><p>Yes. We build a storm plan for each property, secure the home when a storm is named, and coordinate inspection and repairs afterwards, including while you are out of state.</p></div>
       <div><h3>Which areas do you serve?</h3><p>South Florida, centered on Jupiter, Palm Beach, Fort Lauderdale and Miami and the communities between them. Travel and logistics coordination extends worldwide for Private Office members.</p></div>
@@ -459,7 +473,7 @@
       <p class="fslogan">We don’t do everything in the world. We do everything in your world.</p><p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
     </div>
     <div class="fcol"><span class="flabel">Services</span><ul><li><a href="estate-household-management.html">Estate &amp; Household</a></li><li><a href="private-aviation-yacht-travel.html">Aviation, Yacht &amp; Travel</a></li><li><a href="concierge-medical-coordination.html">Medical &amp; Wellness</a></li><li><a href="security-risk-management.html">Security &amp; Risk</a></li><li><a href="property-protection-hurricane-preparedness.html">Property Protection</a></li><li><a href="relocation-south-florida.html">Relocation</a></li></ul></div>
-    <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="#about">The private office</a></li><li><a href="#membership">Membership</a></li><li><a href="#areas">Areas</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Enquire</a></li></ul></div>
+    <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="#about">The private office</a></li><li><a href="#membership">Membership</a></li><li><a href="#areas">Areas</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Enquire</a></li><li><a href="members.html">Client login</a></li></ul></div>
     <div class="fcol"><span class="flabel">Contact</span><ul><li><a href="tel:+15615550142">(561) 555-0142</a></li><li><a href="mailto:office@curoconcierge.com">office@curoconcierge.com</a></li><li>www.curoconcierge.com</li></ul></div>
   </div>
   <div class="fbase"><span>© <span id="yr">2026</span> CŪRŌ Concierge</span><span>Photography: Unsplash. Images are illustrative.</span></div>

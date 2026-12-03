@@ -17,10 +17,10 @@
 - Property Protection: day-rate property inspections; hurricane preparedness; quarterly security systems checks.
 
 ## Membership (annual)
-- Foundation (Tier I): $62,400/year ($5,200/month), 60 concierge hours per month, single property.
-- Premier (Tier II, primary model): $105,600/year ($8,800/month), 100 hours per month, multi-property, priority response.
-- Private Office (Tier III): $188,400/year ($15,700/month), 160 hours per month, full multi-property and global travel coordination.
-- Additional time: $110/hour. Hours are allocated monthly and do not roll over. Hours include on-site presence, coordination, communication and execution.
+- Foundation (Tier I): 60 concierge hours per month, single property.
+- Premier (Tier II, primary model): 100 hours per month, multi-property, priority response.
+- Private Office (Tier III): 160 hours per month, full multi-property and global travel coordination.
+- Fees: tailored to each household and set privately in consultation; no published rates. Hours are allocated monthly and do not roll over. Hours include on-site presence, coordination, communication and execution.
 
 ## Pages
 
@@ -31,3 +31,4 @@
 - [Security & Risk Management Integration](https://www.curoconcierge.com/security-risk-management.html): Executive protection coordination, estate and residential security oversight, travel threat assessments, secure transportation, crisis response and continuity planning for South Florida families.
 - [Property Protection](https://www.curoconcierge.com/property-protection-hurricane-preparedness.html): Day-rate property inspections, hurricane preparedness plans and storm activation, and quarterly security systems checks for homes in Jupiter, Palm Beach, Fort Lauderdale and Miami.
 - [New to South Florida](https://www.curoconcierge.com/relocation-south-florida.html): Moving to Palm Beach, Jupiter, Fort Lauderdale or Miami? CŪRŌ introduces and manages the physicians, staff, vendors, security and services your family needs, through one office.
+- [Client portal](https://www.curoconcierge.com/members.html): private client profiles; request cars, yachts, private flights, hotels and dining; AI learns preferences and past bookings to anticipate needs

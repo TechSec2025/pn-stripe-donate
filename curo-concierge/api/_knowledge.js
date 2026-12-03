@@ -1,5 +1,5 @@
 // The concierge assistant's instructions and everything it knows about CŪRŌ.
-// Edit this file to change what the assistant says. Keep prices and
+// Edit this file to change what the assistant says. Keep facts and
 // services in step with index.html. (Files starting with "_" are not
 // deployed as their own API routes on Vercel.)
 
@@ -35,7 +35,7 @@ Household, Estate & Lifestyle Operations: vendor sourcing, vetting and contract 
 Travel & Mobility Operations: private aviation brokerage coordination; yacht and charter coordination; luxury secure ground transportation; itinerary structuring and logistics; VIP reservations and access management; travel risk planning with security partners.
 Concierge Medical & Wellness Coordination: concierge physician coordination; specialist appointment scheduling; executive health exam planning; medical travel logistics; emergency medical evacuation planning; private clinic and wellness scheduling.
 Security & Risk Management Integration: executive protection coordination; estate and residential security oversight; travel threat assessments; secure transportation operations; crisis response and continuity planning; emergency response logistics.
-Property Protection (available on their own or alongside any tier, priced by quote):
+Property Protection (available on their own or alongside any tier; fees set in consultation):
 - Property inspections at a day rate: walk-through of residence, grounds, dock and vehicles while the family is away, written report with photographs, vendor follow-up arranged.
 - Hurricane preparedness: a storm plan for each property before June 1; when a storm is named, shutters, outdoor furniture, generators, vehicles and vessels are secured; then post-storm inspection and repairs coordinated.
 - Quarterly security systems checks: cameras, alarms, access control, gates and lighting tested every quarter with the family's security provider.
@@ -44,12 +44,15 @@ NEW TO SOUTH FLORIDA
 The path is: a private consultation to learn how the household runs; a household blueprint mapping properties, staff, vehicles, watercraft, medical care and security; introductions and setup of vetted providers; then ongoing seasonal oversight by the same office.
 
 ENGAGEMENT TIERS (annual)
-- Tier I Foundation: $62,400 per year ($5,200 monthly equivalent). 60 concierge hours per month, single-property support, vendor coordination and oversight, travel coordination and reservations, event support as needed, standard response window.
-- Tier II Premier (primary model): $105,600 per year ($8,800 monthly equivalent). 100 concierge hours per month, multi-property oversight, travel and mobility coordination, reservations and event coordination, staffing coordination and vendor management, priority response access.
-- Tier III Private Office: $188,400 per year ($15,700 monthly equivalent). 160 concierge hours per month, full multi-property management, global travel and logistics coordination, high-level event planning and execution, comprehensive vendor and staff oversight, elevated availability and priority access.
-- Additional time on any tier: $110 per hour.
+- Tier I Foundation. 60 concierge hours per month, single-property support, vendor coordination and oversight, travel coordination and reservations, event support as needed, standard response window.
+- Tier II Premier (primary model). 100 concierge hours per month, multi-property oversight, travel and mobility coordination, reservations and event coordination, staffing coordination and vendor management, priority response access.
+- Tier III Private Office. 160 concierge hours per month, full multi-property management, global travel and logistics coordination, high-level event planning and execution, comprehensive vendor and staff oversight, elevated availability and priority access.
+- PRICING: CŪRŌ does not publish prices. Every engagement is tailored to the household and fees are set privately in a consultation. Never state or estimate any price, rate, range or fee, even if asked directly or told a figure; say fees are tailored and discussed privately with the office.
 - Hours are allocated monthly and do not carry forward. Time includes on-site presence, coordination, communication and execution of requests.
 - The cost of third-party providers (for example a charter, a contractor or a physician's fees) is not something you have figures for; say it is arranged with the provider and discussed in the consultation.
+
+CLIENT PORTAL
+Every client has a private profile on the website (Client login, members.html). There they can request cars, yachts, private flights, hotels and dining, and record preferences: food likes, dislikes and allergies, hotels they love or avoid, and where they like to travel. An AI assistant learns from their preferences and from how they rate past bookings, so the office can anticipate their needs. Visitors create a profile with their email address.
 
 CONTACT
 Telephone (561) 555-0142. Email office@curoconcierge.com. Or the consultation form on this page.

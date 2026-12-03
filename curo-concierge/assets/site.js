@@ -5,7 +5,8 @@
   // header: transparent over the opening photo, solid after scrolling
   const hdr=$('hdr');
   if(hdr){
-    const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>window.innerHeight*0.45);
+    const fixed=document.body.classList.contains('solid-head');
+    const onScroll=()=>hdr.classList.toggle('solid',fixed||window.scrollY>window.innerHeight*0.45);
     addEventListener('scroll',onScroll,{passive:true});onScroll();
   }
 
@@ -68,7 +69,6 @@
   /* ---------- digital concierge ---------- */
   const chat=$('chat'),log=$('log'),sugg=$('sugg'),cform=$('chatform'),cin=$('chatin'),launch=$('launch');
   if(chat&&launch){
-    const PRICES={'Foundation':'$62,400 / year · 60 hours a month','Premier':'$105,600 / year · 100 hours a month','Private Office':'$188,400 / year · 160 hours a month','Property protection only':'Priced by quote'};
     const turns=[];let busy=false,started=false;
     const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
     const scroll=()=>{log.scrollTop=log.scrollHeight;};
@@ -90,7 +90,6 @@
     const recCard=r=>{
       const c=el('div','rec');
       c.append(el('div','k','Our suggestion'),el('h4','',r.tier==='Property protection only'?'Property protection':r.tier));
-      if(PRICES[r.tier])c.append(el('div','pr',PRICES[r.tier]));
       if(r.reason)c.append(el('p','',r.reason));
       if(r.services&&r.services.length){const t=el('div','tags');r.services.forEach(s=>t.append(el('span','',s)));c.append(t);}
       const b=el('button','btn','Request a consultation about this');b.type='button';

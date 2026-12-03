@@ -22,6 +22,7 @@ function header(home) {
       <a href="${home}#areas">Areas</a>
       <a href="${home}#membership">Membership</a>
       <a href="${home}#faq">Questions</a>
+      <a href="members.html">Client login</a>
       <a class="btn" href="${home}#contact">Enquire</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
@@ -34,7 +35,7 @@ function header(home) {
       ${mobile}
     </div>
     <div class="mlinks small">
-      <a href="${home}#areas">Areas</a><a href="${home}#membership">Membership</a><a href="${home}#faq">Questions</a>
+      <a href="${home}#areas">Areas</a><a href="${home}#membership">Membership</a><a href="${home}#faq">Questions</a><a href="members.html">Client login</a>
     </div>
     <a class="btn" href="${home}#contact">Enquire</a>
     <p class="muted">${SITE.phone}<br>${SITE.email}</p>
@@ -51,7 +52,7 @@ function footer(home) {
       <p class="fslogan">We don’t do everything in the world. We do everything in your world.</p><p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
     </div>
     <div class="fcol"><span class="flabel">Services</span><ul>${svc}</ul></div>
-    <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="${home}#about">The private office</a></li><li><a href="${home}#membership">Membership</a></li><li><a href="${home}#areas">Areas</a></li><li><a href="${home}#faq">Questions</a></li><li><a href="${home}#contact">Enquire</a></li></ul></div>
+    <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="${home}#about">The private office</a></li><li><a href="${home}#membership">Membership</a></li><li><a href="${home}#areas">Areas</a></li><li><a href="${home}#faq">Questions</a></li><li><a href="${home}#contact">Enquire</a></li><li><a href="members.html">Client login</a></li></ul></div>
     <div class="fcol"><span class="flabel">Contact</span><ul><li><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>www.curoconcierge.com</li></ul></div>
   </div>
   <div class="fbase"><span>© <span id="yr">2026</span> CŪRŌ Concierge</span><span>Photography: Unsplash. Images are illustrative.</span></div>
@@ -271,11 +272,96 @@ ${footer("index.html")}
 `;
 }
 
+// ---------- client portal ----------
+function membersPage() {
+  const url = `${SITE.url}/members.html`;
+  const title = "Client Portal: Your Private Profile";
+  const desc = "The CŪRŌ Concierge client portal. Request cars, yachts, private flights, hotels and dining in a few taps; an AI-assisted profile remembers your preferences and past bookings so the office can anticipate what you need.";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${title} | CŪRŌ Concierge</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CŪRŌ Concierge">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE.url}/images/hero-jet.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="subpage solid-head">
+<!--HEADER-->
+${header("index.html")}
+<!--/HEADER-->
+
+<main id="portal">
+<div id="p-out">
+<section class="band gut pintro" aria-labelledby="h1">
+  <div class="wrap pgrid">
+    <div>
+      <span class="label">Client portal</span>
+      <h1 id="h1" class="ptitle">Your world, remembered.</h1>
+      <p class="lede">A private profile for CŪRŌ clients. Request cars, yachts, private flights, hotels and tables in moments. Our AI learns how you like things done, from the preferences you share and every booking you rate, so the office can anticipate what you need before you ask.</p>
+      <ul class="pfeat">
+        <li><strong>Request anything</strong>Cars and drivers, yachts, private aviation, hotels, dining, and anything else in your world.</li>
+        <li><strong>Preferences, remembered</strong>Food you love and allergies we never forget, the hotels you love and avoid, where you like to travel and when.</li>
+        <li><strong>Needs, anticipated</strong>Ideas drawn from your past bookings and the season: the Aspen trip before you think of it, the table you loved, your car waiting at PBI.</li>
+      </ul>
+    </div>
+    <div class="pcard">
+      <h2>Sign in or create your profile</h2>
+      <form id="signin-form" novalidate>
+        <div class="f"><label for="signin-email">Email</label><input id="signin-email" type="email" autocomplete="email" required></div>
+        <button class="btn" type="submit">Continue</button>
+      </form>
+      <p class="fine" id="signin-msg" role="status"></p>
+      <p class="fine">We email you a secure sign-in link. There is no password to remember.</p>
+      <div class="demo-only">
+        <p class="fine">Preview: the portal is running as a demo, so anything entered stays in this browser.</p>
+        <button class="btn ghost" type="button" id="demo-example">Explore with an example client</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bleed gut" aria-label="Private aviation">
+  <img src="images/hero-jet.jpg" alt="Private jet on the apron at sunset" loading="lazy">
+  <div class="wrap"><p class="quote">We don’t do everything in the world. We do everything in your world.</p></div>
+</section>
+</div>
+<div id="p-app" hidden></div>
+<dialog id="req-dlg" aria-label="New request"></dialog>
+<p class="toast" id="p-toast" role="status" hidden></p>
+</main>
+
+<!--FOOTER-->
+${footer("index.html")}
+<!--/FOOTER-->
+<script src="assets/site.js" defer></script>
+<script src="assets/portal-config.js" defer></script>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>
+`;
+}
+
 // ---------- write ----------
 for (const p of PAGES) {
   fs.writeFileSync(`${p.slug}.html`, page(p));
   console.log("wrote", `${p.slug}.html`);
 }
+
+fs.writeFileSync("members.html", membersPage());
+console.log("wrote members.html");
 
 // refresh partials inside the hand-written home page
 let home = fs.readFileSync("index.html", "utf8");
@@ -291,7 +377,7 @@ fs.writeFileSync("index.html", home);
 console.log("refreshed index.html header, footer and chat");
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [`${SITE.url}/`, ...PAGES.map((p) => `${SITE.url}/${p.slug}.html`)];
+const urls = [`${SITE.url}/`, ...PAGES.map((p) => `${SITE.url}/${p.slug}.html`), `${SITE.url}/members.html`];
 fs.writeFileSync(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
