@@ -36,7 +36,7 @@ A single-page site with an AI digital concierge that answers visitors' questions
 | `office@curoconcierge.com` | index.html, llms.txt, api/_knowledge.js, api/concierge.js |
 | `https://www.curoconcierge.com` | index.html, robots.txt, sitemap.xml, llms.txt |
 | `https://formspree.io/f/your-form-id` | Inquiry form. Create a free Formspree form (or similar) and paste its URL. Until then the form opens an email draft. |
-| `og-image.jpg` | Add a 1200×630 image for link previews in texts and social posts |
+| `images/` | Stock photos from Unsplash (see `images/CREDITS.md`). Swap in your own photography by keeping the same file names. |
 
 A find-and-replace across the folder handles each one.
 
