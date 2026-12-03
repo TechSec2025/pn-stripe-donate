@@ -124,318 +124,44 @@
   ]
 }
 </script>
-<style>
-/* VOICE occasion, hushed and formal: an editorial luxury travel magazine, image first
-   IDEA the brochure turned into a glossy: full-bleed South Florida photography, quiet serif captions, navy plate
-   PICTURE full-screen hero cycling estate / private jet / superyacht; photo cards for each discipline and city
-   COLOUR white and warm sand grounds, deep harbour navy #0f1f38, CŪRŌ sky #8ec4e6 as the one accent
-   TYPE Cormorant Garamond light for display, Montserrat light for text; small tracked capitals only for nav and labels, as in the brand
-   LAYOUT laptop: hero fills the screen, headline bottom-left; then statement, four tall cards, image/text splits; phone: same order, stacked */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1729);
---ink:light-dark(#121c2c,#eef2f7);
---soft:light-dark(#566275,#b4c0cf);
---navy:#0f1f38;
---navy-ink:#eef3f9;
---sky:light-dark(#3f86b4,#8ec4e6);
---sky-l:#8ec4e6;
---sand:light-dark(#f6f2ec,#101f36);
---rule:light-dark(#dfe3e9,#24395a);
---card:light-dark(#ffffff,#13243f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.band{padding-block:clamp(64px,9vw,140px)}
-.wrap{max-width:1320px;margin:0 auto}
-h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;letter-spacing:-.005em;line-height:1.08;margin:0}
-h2{font-size:clamp(36px,4.8vw,64px)}
-h3{font-size:28px;font-weight:400;line-height:1.15}
-p{margin:0 0 1em}
-a{color:inherit}
-.label{font:400 12px/1.4 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--sky)}
-.lede{font-size:18px;color:var(--soft);max-width:60ch}
-.muted{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid var(--navy);background:var(--navy);color:var(--navy-ink);text-decoration:none;font:400 12.5px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.btn:hover{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-.btn.light:hover{background:#fff;color:var(--navy);border-color:#fff}
-.btn.solid-light{background:#fff;color:var(--navy);border-color:#fff}
-.btn.solid-light:hover{background:transparent;color:#fff}
-.tlink{font:400 12.5px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px;display:inline-block}
-:focus-visible{outline:2px solid var(--sky-l);outline-offset:3px}
-
-/* header: transparent over the hero, solid after scrolling */
-header{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px;color:#fff;transition:background .35s,color .35s,padding .35s,box-shadow .35s;background:linear-gradient(rgba(5,12,24,.45),rgba(5,12,24,0))}
-header.solid{background:var(--bg);color:var(--ink);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;box-shadow:0 1px 0 var(--rule)}
-.hd{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:28px}
-.mark{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;color:inherit}
-.mark b{font:300 34px/1 "Cormorant Garamond",serif;letter-spacing:.16em;margin-right:-.16em}
-.mark small{font:400 9px/1 Montserrat,sans-serif;letter-spacing:.46em;margin:6px -.46em 0 0}
-header.solid .mark{color:var(--sky)}
-nav{margin-left:auto;display:flex;gap:30px;align-items:center}
-nav a{text-decoration:none;font:400 12px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.92}
-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
-nav .btn{min-height:42px;padding:0 20px;font-size:11.5px}
-header:not(.solid) nav .btn{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
-header:not(.solid) nav .btn:hover{background:#fff;color:var(--navy)}
-@media(max-width:980px){nav a:not(.btn){display:none}}
-
-/* hero */
-.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;color:#fff;overflow:hidden;background:var(--navy)}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 9s ease-out}
-.slide.on img{transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.15) 30%,rgba(5,12,24,.72) 100%);pointer-events:none}
-.hero-copy{position:absolute;z-index:2;left:0;right:0;bottom:clamp(48px,9vh,110px)}
-.hero-copy .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
-.hero .label{color:#fff;opacity:.9;margin-bottom:22px;display:inline-block;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:8px}
-.hero h1{font-size:clamp(42px,6.2vw,92px);text-shadow:0 2px 30px rgba(0,0,0,.25)}
-.hero h1 em{font-style:italic}
-.hero-side p{font:300 italic 21px/1.45 "Cormorant Garamond",serif;margin-bottom:22px}
-.hero-side .acts{display:flex;flex-wrap:wrap;gap:12px}
-.dots{position:absolute;z-index:3;right:max(5vw,16px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
-.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
-.dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #fff;transition:background .3s}
-.dots button[aria-current=true]::before{background:#fff}
-.caption{position:absolute;z-index:3;right:max(5vw,16px);top:calc(50% + 90px);font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
-
-.cities{background:var(--navy);color:var(--sky-l);padding-block:18px}
-.cities ul{max-width:1320px;margin:0 auto;padding:0;list-style:none;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px 28px;font:400 13px/1.4 Montserrat,sans-serif;letter-spacing:.3em}
-.cities li{white-space:nowrap}
-
-/* statement */
-.statement{text-align:center}
-.statement h2{max-width:20ch;margin:18px auto 28px}
-.statement .lede{margin:0 auto 14px;max-width:66ch}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule);text-align:left}
-.pillars div{padding:28px 32px 0 0}
-.pillars div+div{padding-left:32px;border-left:1px solid var(--rule)}
-.pillars strong{display:block;font:400 26px/1.2 "Cormorant Garamond",serif;margin-bottom:8px}
-.pillars p{font-size:15px;color:var(--soft);margin:0}
-
-/* discipline cards */
-.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
-.head-row h2{max-width:16ch;margin-top:14px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{position:relative;display:block;aspect-ratio:4/5.4;overflow:hidden;color:#fff;text-decoration:none;background:var(--navy)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.06)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,0) 40%,rgba(5,12,24,.82) 100%)}
-.card .in{position:absolute;z-index:2;left:24px;right:24px;bottom:24px}
-.card .label{color:#fff;opacity:.85;font-size:11px}
-.card h3{font-size:clamp(26px,2.3vw,32px);margin:8px 0 0}
-.card .more{display:block;max-height:0;overflow:hidden;opacity:0;font-size:14px;line-height:1.55;transition:max-height .5s,opacity .5s,margin .5s}
-.card:hover .more,.card:focus-visible .more{max-height:200px;opacity:1;margin-top:12px}
-
-/* split feature */
-.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(88svh,820px)}
-.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-.split.rev .ph{order:2}
-.split .ph{position:relative;min-height:420px}
-.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.split .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,96px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(40px,6vw,96px) clamp(32px,6vw,96px)}
-.split.rev .tx{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:clamp(32px,6vw,96px)}
-.split h2{margin:16px 0 22px;font-size:clamp(34px,4vw,56px)}
-.split.sand{background:var(--sand)}
-.svc-list{list-style:none;margin:8px 0 28px;padding:0;columns:2;column-gap:28px}
-.svc-list li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-
-.route{list-style:none;margin:10px 0 30px;padding:0;counter-reset:r}
-.route li{position:relative;padding:0 0 22px 34px;border-left:1px solid var(--sky);margin-left:6px}
-.route li:last-child{border-left-color:transparent;padding-bottom:0}
-.route li::before{content:"";position:absolute;left:-7px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--sky)}
-.split.sand .route li::before{background:var(--sand)}
-.route .when{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky)}
-.route strong{display:block;font:400 24px/1.2 "Cormorant Garamond",serif;margin:4px 0}
-.route p{font-size:15px;color:var(--soft);margin:0}
-
-/* full-bleed image band */
-.bleed{position:relative;min-height:min(80svh,720px);display:flex;align-items:center;color:#fff;overflow:hidden}
-.bleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,12,24,.75) 0%,rgba(5,12,24,.35) 55%,rgba(5,12,24,.1) 100%)}
-.bleed .wrap{position:relative;z-index:2;width:100%}
-.bleed .label{color:#fff;opacity:.85}
-.bleed h2{max-width:14ch;margin:16px 0 22px}
-.bleed p{max-width:46ch;font-size:17px;opacity:.92}
-
-/* cities */
-.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.place{margin:0}
-.place .im{aspect-ratio:3/4;overflow:hidden}
-.place img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.place:hover img{transform:scale(1.05)}
-.place figcaption{padding-top:18px}
-.place h3{font-size:30px}
-.place p{font-size:14.5px;color:var(--soft);margin:6px 0 0}
-
-/* protection */
-.trio{border-top:1px solid var(--rule);margin-top:8px}
-.trio article{padding:22px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 28px}
-.trio article .rate{grid-column:1}
-.trio article p{grid-column:2;grid-row:1/3}
-.trio h3{font-size:26px;margin-bottom:4px}
-.trio .rate{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
-.trio p{font-size:15px;color:var(--soft);margin:0}
-
-/* tiers */
-.tiers{background:var(--navy);color:var(--navy-ink)}
-.tiers .label{color:var(--sky-l)}
-.tiers h2{margin-top:14px}
-.tiers .lede{color:#b9c8da}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
-.tier{border:1px solid rgba(142,196,230,.25);padding:36px 30px;display:flex;flex-direction:column}
-.tier.main{border-color:var(--sky-l);background:rgba(142,196,230,.06)}
-.tier .lv{font-size:11.5px;color:var(--sky-l);letter-spacing:.22em;text-transform:uppercase}
-.tier h3{color:#fff;font-size:38px;font-weight:300;margin:8px 0 20px;padding-bottom:20px;border-bottom:1px solid rgba(142,196,230,.3)}
-.price{font:300 42px/1 "Cormorant Garamond",serif;color:#fff;white-space:nowrap}
-.price span{font-size:20px;color:#b9c8da}
-.mo{font-size:14px;color:#b9c8da;margin:8px 0 22px}
-.tier ul{margin:0 0 28px;padding:0;list-style:none;font-size:15px}
-.tier li{padding:7px 0 7px 22px;position:relative}
-.tier li::before{content:"";position:absolute;left:0;top:16px;width:10px;border-top:1px solid var(--sky-l)}
-.tier .btn{margin-top:auto;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-.tier.main .btn,.tier .btn:hover{background:#fff;color:var(--navy);border-color:#fff}
-.notes{margin-top:30px;font-size:13.5px;color:#b9c8da}
-.notes p{margin:0 0 4px}
-
-/* ask band */
-.ask{background:var(--sand)}
-.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 64px;align-items:center}
-.ask h2{font-size:clamp(32px,3.6vw,48px);margin-top:12px}
-.ask p{margin:12px 0 0;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{font:400 14.5px/1.3 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);padding:13px 18px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
-.chip:hover{border-color:var(--sky)}
-.chip.go{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
-
-/* faq */
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
-.faq div{padding:26px 0;border-top:1px solid var(--rule)}
-.faq h3{font-size:25px;margin-bottom:8px}
-.faq p{font-size:15.5px;color:var(--soft);margin:0}
-
-/* contact */
-.contact{position:relative;color:#fff;overflow:hidden}
-.contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.contact::after{content:"";position:absolute;inset:0;background:rgba(8,18,34,.78)}
-.contact .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
-.contact .label{color:var(--sky-l)}
-.contact h2{margin:14px 0 18px}
-.contact .lede{color:#cfd9e5}
-dl{margin:30px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 24px;font-size:15.5px}
-dt{color:var(--sky-l);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;padding-top:4px}
-dd{margin:0}
-dd a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
-#inq{background:var(--card);color:var(--ink);padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.f{display:flex;flex-direction:column;gap:6px}
-.f.full{grid-column:1/-1}
-label{font-size:13px;color:var(--soft)}
-input,select,textarea{font:300 16px/1.4 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);padding:12px 14px;border-radius:0;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--sky);outline:none}
-textarea{min-height:110px;resize:vertical}
-.chk{display:flex;flex-wrap:wrap;gap:8px}
-.chk label{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);padding:8px 12px;cursor:pointer;color:var(--ink);font-size:14px}
-.chk input{width:auto;accent-color:var(--navy)}
-.formnote{font-size:13px;color:var(--soft);margin:0}
-#sent{grid-column:1/-1;border-left:2px solid var(--sky);padding:10px 14px;font-size:15px}
-
-footer{background:#081222;color:#9fb0c5;font-size:14px;padding-block:56px calc(56px + env(safe-area-inset-bottom,0px))}
-.ft{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-start;justify-content:space-between}
-footer .mark{color:var(--sky-l)}
-footer a{text-decoration:none;color:#eaf1f8}
-footer p{margin:0 0 4px}
-.credit{max-width:1320px;margin:28px auto 0;font-size:12px;color:#6f8098}
-
-/* concierge chat */
-.launch{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--navy-ink);border:1px solid rgba(142,196,230,.5);padding:0 22px 0 16px;min-height:54px;font:400 12px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(5,12,24,.3)}
-.launch svg{width:24px;height:24px;color:var(--sky-l)}
-.launch[aria-expanded=true]{display:none}
-.chat{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:31;width:min(420px,calc(100vw - 40px));height:min(660px,calc(100svh - 110px));background:var(--bg);border:1px solid var(--rule);box-shadow:0 20px 60px rgba(5,12,24,.35);display:flex;flex-direction:column}
-.chat-hd{background:var(--navy);color:var(--navy-ink);padding:16px 18px;display:flex;align-items:center;gap:12px}
-.chat-hd .mark{color:var(--sky-l)}
-.chat-hd .mark b{font-size:22px}
-.chat-hd .mark small{font-size:7px}
-.chat-hd div{flex:1;font-size:13px;line-height:1.35;color:#b9c8da}
-.chat-hd div strong{display:block;color:#fff;font:400 19px/1.2 "Cormorant Garamond",serif}
-.xbtn{background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;font-size:26px;line-height:1}
-.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-.msg{max-width:88%;font-size:15px;line-height:1.55;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{background:var(--sand);align-self:flex-start}
-.msg.me{background:var(--navy);color:var(--navy-ink);align-self:flex-end}
-.msg.wait{color:var(--soft);font-style:italic}
-.rec{align-self:stretch;border:1px solid var(--sky);padding:14px 16px;background:var(--card)}
-.rec .k{font-size:11px;color:var(--sky);letter-spacing:.22em;text-transform:uppercase}
-.rec h4{margin:6px 0 2px;font-size:28px;color:var(--ink)}
-.rec .pr{font-size:13.5px;color:var(--soft);white-space:nowrap}
-.rec p{font-size:14px;color:var(--soft);margin:8px 0 10px}
-.rec .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.rec .tags span{font-size:12.5px;border:1px solid var(--rule);padding:3px 8px}
-.rec .btn{min-height:44px;font-size:11px;width:100%}
-.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 10px}
-.sugg .chip{font-size:13px;padding:8px 12px}
-#chatform{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--rule)}
-.chat textarea{min-height:46px;max-height:120px;flex:1;resize:none;padding:11px 12px}
-.chat .send{min-height:46px;padding:0 16px;font-size:11px}
-.fine{font-size:12px;color:var(--soft);padding:0 16px 12px;margin:0}
-.sr{position:absolute;left:-9999px}
-
-@media(max-width:1080px){
-.cards,.places{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{aspect-ratio:4/4.6}
-}
-@media(max-width:900px){
-.trio article{grid-template-columns:minmax(0,1fr)}.trio article p{grid-column:1;grid-row:auto;margin-top:6px}
-.hero-copy .wrap,.ask .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-.split,.split.rev{grid-template-columns:minmax(0,1fr);min-height:0}
-.split.rev .ph{order:0}
-.split .ph{min-height:0;aspect-ratio:4/3}
-.split .tx,.split.rev .tx{padding:44px max(5vw,16px) 56px}
-.tgrid{grid-template-columns:minmax(0,1fr)}
-.dots{top:calc(90px + env(safe-area-inset-top,0px));transform:none;flex-direction:row;gap:0}
-.caption{display:none}
-}
-@media(max-width:700px){
-.pillars,.faq{grid-template-columns:minmax(0,1fr)}
-.pillars div,.pillars div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--rule)}
-.svc-list{columns:1}
-.cards{grid-template-columns:minmax(0,1fr)}
-.card{aspect-ratio:4/3.6}
-.card .more{max-height:none;opacity:1;margin-top:10px}
-.places{gap:28px 14px}
-.place h3{font-size:24px}
-.place p{display:none}
-#inq{grid-template-columns:minmax(0,1fr)}
-.cities ul{letter-spacing:.16em;font-size:11.5px;justify-content:center}
-.mark b{font-size:28px}
-.bleed::after{background:rgba(5,12,24,.55)}
-.chat{inset:0;width:auto;height:auto;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.launch span{display:none}.launch{padding:0 15px}
-.caption{display:none}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.slide img,.card img,.place img{transition:none!important;transform:none!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
+<!--HEADER-->
 <header class="gut" id="hdr">
   <div class="hd">
     <a class="mark" href="#top" aria-label="CŪRŌ Concierge home"><b>CŪRŌ</b><small>CONCIERGE</small></a>
     <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#new-to-south-florida">Relocation</a>
+      <div class="dd"><a href="#services">Services</a><div class="ddp"><a href="estate-household-management.html">Estate &amp; Household</a><a href="private-aviation-yacht-travel.html">Aviation, Yacht &amp; Travel</a><a href="concierge-medical-coordination.html">Medical &amp; Wellness</a><a href="security-risk-management.html">Security &amp; Risk</a><a href="property-protection-hurricane-preparedness.html">Property Protection</a></div></div>
+      <a href="relocation-south-florida.html">Relocation</a>
       <a href="#areas">Areas</a>
       <a href="#membership">Membership</a>
       <a href="#faq">Questions</a>
       <a class="btn" href="#contact">Enquire</a>
     </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-in">
+    <span class="label">Services</span>
+    <div class="mlinks">
+      <a href="estate-household-management.html">Estate &amp; Household</a>
+      <a href="private-aviation-yacht-travel.html">Aviation, Yacht &amp; Travel</a>
+      <a href="concierge-medical-coordination.html">Medical &amp; Wellness</a>
+      <a href="security-risk-management.html">Security &amp; Risk</a>
+      <a href="property-protection-hurricane-preparedness.html">Property Protection</a>
+      <a href="relocation-south-florida.html">Relocation</a>
+    </div>
+    <div class="mlinks small">
+      <a href="#areas">Areas</a><a href="#membership">Membership</a><a href="#faq">Questions</a>
+    </div>
+    <a class="btn" href="#contact">Enquire</a>
+    <p class="muted">(561) 555-0142<br>office@curoconcierge.com</p>
+  </div>
+</div>
+<!--/HEADER-->
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
@@ -496,10 +222,10 @@ footer p{margin:0 0 4px}
       <a class="tlink" href="#contact">Discuss your household</a>
     </div>
     <div class="cards">
-      <a class="card" href="#estate"><img src="images/estate-villa.jpg" alt="White modern villa with pool" loading="lazy"><div class="in"><span class="label">Household &amp; estate</span><h3>Estate &amp; Lifestyle Operations</h3><span class="more">Staffing, vendors, renovations, vehicles and watercraft, seasonal transitions and storm readiness.</span></div></a>
-      <a class="card" href="#travel"><img src="images/travel-jet.jpg" alt="Private jet with its airstair lowered" loading="lazy"><div class="in"><span class="label">Travel &amp; mobility</span><h3>Aviation, Yacht &amp; Ground</h3><span class="more">Private aviation brokerage, yacht charters, secure ground transport, itineraries and VIP access.</span></div></a>
-      <a class="card" href="#medical"><img src="images/wellness.jpg" alt="Private wellness treatment" loading="lazy"><div class="in"><span class="label">Medical &amp; wellness</span><h3>Concierge Medical Coordination</h3><span class="more">Concierge physicians, specialists, executive health exams, medical travel and evacuation planning.</span></div></a>
-      <a class="card" href="#security"><img src="images/secure-car.jpg" alt="Black luxury sedan on the road" loading="lazy"><div class="in"><span class="label">Security &amp; risk</span><h3>Protection &amp; Continuity</h3><span class="more">Executive protection, residential security oversight, threat assessments and crisis response.</span></div></a>
+      <a class="card" href="estate-household-management.html"><img src="images/estate-villa.jpg" alt="White modern villa with pool" loading="lazy"><div class="in"><span class="label">Household &amp; estate</span><h3>Estate &amp; Lifestyle Operations</h3><span class="more">Staffing, vendors, renovations, vehicles and watercraft, seasonal transitions and storm readiness.</span></div></a>
+      <a class="card" href="private-aviation-yacht-travel.html"><img src="images/travel-jet.jpg" alt="Private jet with its airstair lowered" loading="lazy"><div class="in"><span class="label">Travel &amp; mobility</span><h3>Aviation, Yacht &amp; Ground</h3><span class="more">Private aviation brokerage, yacht charters, secure ground transport, itineraries and VIP access.</span></div></a>
+      <a class="card" href="concierge-medical-coordination.html"><img src="images/wellness.jpg" alt="Private wellness treatment" loading="lazy"><div class="in"><span class="label">Medical &amp; wellness</span><h3>Concierge Medical Coordination</h3><span class="more">Concierge physicians, specialists, executive health exams, medical travel and evacuation planning.</span></div></a>
+      <a class="card" href="security-risk-management.html"><img src="images/secure-car.jpg" alt="Black luxury sedan on the road" loading="lazy"><div class="in"><span class="label">Security &amp; risk</span><h3>Protection &amp; Continuity</h3><span class="more">Executive protection, residential security oversight, threat assessments and crisis response.</span></div></a>
     </div>
   </div>
 </section>
@@ -510,7 +236,7 @@ footer p{margin:0 0 4px}
     <span class="label">Household, Estate &amp; Lifestyle Operations</span>
     <h2 id="est-h">Your home, run precisely.</h2>
     <ul class="svc-list"><li>Vendor sourcing, vetting &amp; contracts</li><li>Estate staffing &amp; payroll coordination</li><li>Vehicle &amp; watercraft management</li><li>Project &amp; renovation oversight</li><li>Seasonal residence transitions</li><li>Storm preparation &amp; absence monitoring</li></ul>
-    <div><a class="tlink" href="#contact">Enquire about estate services</a></div>
+    <div class="links"><a class="tlink" href="estate-household-management.html">Explore estate services</a><a class="tlink" href="index.html?need=Estate#contact">Enquire</a></div>
   </div>
 </section>
 
@@ -520,7 +246,7 @@ footer p{margin:0 0 4px}
     <span class="label">Travel &amp; Mobility Operations</span>
     <h2 id="tr-h">Wheels up, lines off, door to door.</h2>
     <ul class="svc-list"><li>Private aviation brokerage</li><li>Yacht &amp; charter coordination</li><li>Luxury secure ground transport</li><li>Itinerary structuring &amp; logistics</li><li>VIP reservations &amp; access</li><li>Travel risk planning with security partners</li></ul>
-    <div><a class="tlink" href="#contact">Plan travel with us</a></div>
+    <div class="links"><a class="tlink" href="private-aviation-yacht-travel.html">Explore aviation &amp; yacht</a><a class="tlink" href="index.html?need=Travel#contact">Enquire</a></div>
   </div>
 </section>
 
@@ -530,7 +256,7 @@ footer p{margin:0 0 4px}
     <span class="label">Concierge Medical &amp; Wellness</span>
     <h2 id="md-h">The right physician, already arranged.</h2>
     <ul class="svc-list"><li>Concierge physician coordination</li><li>Specialist appointment scheduling</li><li>Executive health exam planning</li><li>Medical travel logistics</li><li>Emergency evacuation planning</li><li>Private clinic &amp; wellness scheduling</li></ul>
-    <div><a class="tlink" href="#contact">Arrange medical coordination</a></div>
+    <div class="links"><a class="tlink" href="concierge-medical-coordination.html">Explore medical coordination</a><a class="tlink" href="index.html?need=Medical#contact">Enquire</a></div>
   </div>
 </section>
 
@@ -540,7 +266,7 @@ footer p{margin:0 0 4px}
     <span class="label">Security &amp; Risk Management</span>
     <h2 id="sc-h">Quiet protection, fully integrated.</h2>
     <ul class="svc-list"><li>Executive protection coordination</li><li>Estate &amp; residential security oversight</li><li>Travel threat assessments</li><li>Secure transportation operations</li><li>Crisis response &amp; continuity planning</li><li>Emergency response logistics</li></ul>
-    <div><a class="tlink" href="#contact">Speak with us in confidence</a></div>
+    <div class="links"><a class="tlink" href="security-risk-management.html">Explore security &amp; risk</a><a class="tlink" href="index.html?need=Security#contact">Enquire</a></div>
   </div>
 </section>
 
@@ -550,7 +276,7 @@ footer p{margin:0 0 4px}
     <span class="label">New to South Florida</span>
     <h2 id="arr-h">You don't need to know anyone. You need to know us.</h2>
     <p>Families arriving in Palm Beach, Jupiter, Fort Lauderdale or Miami come without a trusted physician, house manager, captain or contractor. CŪRŌ is the introduction to all of them, and the office that keeps them accountable afterwards.</p>
-    <a class="btn light" href="#arrival">How it works</a>
+    <a class="btn light" href="relocation-south-florida.html">Relocating to South Florida</a>
   </div>
 </section>
 
@@ -588,7 +314,7 @@ footer p{margin:0 0 4px}
   <div class="tx">
     <span class="label">Property protection</span>
     <h2 id="pp-h">Built for salt air, summer storms and long seasons away.</h2>
-    <p class="muted">Available on their own or alongside any membership.</p>
+    <p class="muted">Available on their own or alongside any membership. <a href="property-protection-hurricane-preparedness.html">Full details</a></p>
     <div class="trio">
       <article id="property-inspections"><h3>Property inspections</h3><div class="rate">Day rate</div><p>Residence, grounds, dock and vehicles walked through while you are away, with a written photo report and vendor follow-up.</p></article>
       <article id="hurricane-preparedness"><h3>Hurricane preparedness</h3><div class="rate">Seasonal plan</div><p>A storm plan before June 1; shutters, furniture, generators, vehicles and vessels secured when a storm is named; repairs coordinated after.</p></article>
@@ -704,6 +430,7 @@ footer p{margin:0 0 4px}
 </section>
 </main>
 
+<!--CHAT-->
 <button class="launch" id="launch" type="button" aria-controls="chat" aria-expanded="false">
   <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 5h18v12H11l-5 4v-4H4z"/><path d="M9 11h8"/></svg>
   <span>Ask our concierge</span>
@@ -723,143 +450,23 @@ footer p{margin:0 0 4px}
   </form>
   <p class="fine">An AI assistant. Please keep alarm codes, account numbers and medical details for the office.</p>
 </section>
+<!--/CHAT-->
 
+<!--FOOTER-->
 <footer class="gut">
   <div class="ft">
-    <a class="mark" href="#top" aria-label="CŪRŌ Concierge"><b>CŪRŌ</b><small>CONCIERGE</small></a>
-    <div><p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p></div>
-    <div><p><a href="tel:+15615550142">(561) 555-0142</a></p><p><a href="mailto:office@curoconcierge.com">office@curoconcierge.com</a></p></div>
-    <div><p>© <span id="yr">2026</span> CŪRŌ Concierge</p></div>
+    <div class="fcol brand">
+      <a class="mark" href="#top" aria-label="CŪRŌ Concierge"><b>CŪRŌ</b><small>CONCIERGE</small></a>
+      <p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
+    </div>
+    <div class="fcol"><span class="flabel">Services</span><ul><li><a href="estate-household-management.html">Estate &amp; Household</a></li><li><a href="private-aviation-yacht-travel.html">Aviation, Yacht &amp; Travel</a></li><li><a href="concierge-medical-coordination.html">Medical &amp; Wellness</a></li><li><a href="security-risk-management.html">Security &amp; Risk</a></li><li><a href="property-protection-hurricane-preparedness.html">Property Protection</a></li><li><a href="relocation-south-florida.html">Relocation</a></li></ul></div>
+    <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="#about">The private office</a></li><li><a href="#membership">Membership</a></li><li><a href="#areas">Areas</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Enquire</a></li></ul></div>
+    <div class="fcol"><span class="flabel">Contact</span><ul><li><a href="tel:+15615550142">(561) 555-0142</a></li><li><a href="mailto:office@curoconcierge.com">office@curoconcierge.com</a></li><li>www.curoconcierge.com</li></ul></div>
   </div>
-  <p class="credit">Photography: Unsplash. Images are illustrative.</p>
+  <div class="fbase"><span>© <span id="yr">2026</span> CŪRŌ Concierge</span><span>Photography: Unsplash. Images are illustrative.</span></div>
 </footer>
+<!--/FOOTER-->
 
-<script>
-{
-  // header turns solid after the hero
-  const hdr=document.getElementById('hdr');
-  const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>window.innerHeight*0.6);
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  // hero slideshow: estate, jet, yacht
-  const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');
-  let cur=0,timer=null;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function show(i){cur=i;slides.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'));cap.textContent=slides[i].dataset.cap;
-    slides[i].querySelectorAll('img[loading=lazy]').forEach(im=>im.loading='eager');}
-  function auto(){clearInterval(timer);if(!still)timer=setInterval(()=>show((cur+1)%slides.length),7000);}
-  dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);auto();}));
-  addEventListener('load',()=>slides.forEach(s=>s.querySelectorAll('img').forEach(im=>im.loading='eager')));
-  auto();
-
-  const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
-
-  // tier buttons preselect the inquiry
-  document.querySelectorAll('[data-tier]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById('tier');if(t)t.value=a.dataset.tier;}));
-
-  // Inquiry form: posts to the configured form endpoint; falls back to an email draft if none is set.
-  const form=document.getElementById('inq'),sent=document.getElementById('sent');
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const fd=new FormData(form);
-    const configured=!/your-form-id/.test(form.action);
-    if(configured){
-      try{
-        const r=await fetch(form.action,{method:'POST',body:fd,headers:{Accept:'application/json'}});
-        if(!r.ok)throw 0;
-        form.reset();sent.textContent='Thank you. The office has your inquiry and will be in touch personally.';sent.hidden=false;return;
-      }catch(_){}
-    }
-    const body=['Name: '+fd.get('name'),'Telephone: '+(fd.get('phone')||''),'Email: '+fd.get('email'),'Residence: '+fd.get('area'),'Interest: '+fd.get('tier'),'Needs: '+fd.getAll('needs').join(', '),'',fd.get('message')||''].join('\n');
-    const href='mailto:office@curoconcierge.com?subject='+encodeURIComponent('Private consultation inquiry')+'&body='+encodeURIComponent(body);
-    sent.textContent='';
-    sent.append('Your email app should open with this inquiry ready to send. If it does not, please write to office@curoconcierge.com or call (561) 555-0142. ');
-    const a=document.createElement('a');a.href=href;a.textContent='Open the email draft';sent.append(a);
-    sent.hidden=false;
-    location.href=href;
-  });
-
-  /* ---------- digital concierge ---------- */
-  const PRICES={'Foundation':'$62,400 / year · 60 hours a month','Premier':'$105,600 / year · 100 hours a month','Private Office':'$188,400 / year · 160 hours a month','Property protection only':'Priced by quote'};
-  const chat=document.getElementById('chat'),log=document.getElementById('log'),sugg=document.getElementById('sugg'),
-        cform=document.getElementById('chatform'),cin=document.getElementById('chatin'),launch=document.getElementById('launch');
-  const turns=[];let busy=false,started=false;
-  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
-  const scroll=()=>{log.scrollTop=log.scrollHeight;};
-  function setSugg(list){sugg.textContent='';(list||[]).slice(0,3).forEach(s=>{const b=el('button','chip',s);b.type='button';b.onclick=()=>send(s);sugg.append(b);});}
-  function openChat(q){
-    chat.hidden=false;launch.setAttribute('aria-expanded','true');
-    if(!started){started=true;log.append(el('div','msg bot','Good day, and welcome to CŪRŌ. Tell me a little about your household, or ask anything about our services, and I will point you to the right place.'));
-      setSugg(['We just moved here','Which membership fits us?','Hurricane preparation']);}
-    if(q)send(q);else cin.focus();
-  }
-  function closeChat(){chat.hidden=true;launch.setAttribute('aria-expanded','false');launch.focus();}
-  launch.onclick=()=>openChat();
-  document.getElementById('xchat').onclick=closeChat;
-  chat.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat();});
-  document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>openChat(b.dataset.ask)));
-  cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cform.requestSubmit();}});
-  cform.addEventListener('submit',e=>{e.preventDefault();const v=cin.value.trim();if(v){cin.value='';send(v);}});
-
-  function recCard(r){
-    const c=el('div','rec');
-    c.append(el('div','k','Our suggestion'),el('h4','',r.tier==='Property protection only'?'Property protection':r.tier));
-    if(PRICES[r.tier])c.append(el('div','pr',PRICES[r.tier]));
-    if(r.reason)c.append(el('p','',r.reason));
-    if(r.services&&r.services.length){const t=el('div','tags');r.services.forEach(s=>t.append(el('span','',s)));c.append(t);}
-    const b=el('button','btn','Request a consultation about this');b.type='button';
-    b.onclick=()=>{
-      const tier=document.getElementById('tier');if(tier&&[...tier.options].some(o=>o.value===r.tier))tier.value=r.tier;
-      document.querySelectorAll('input[name=needs]').forEach(x=>{x.checked=(r.services||[]).includes(x.value);});
-      const m=document.getElementById('msg');
-      const said=turns.filter(t=>t.role==='user').map(t=>'• '+t.content).join('\n');
-      m.value='From my conversation with your digital concierge:\n'+said+(r.reason?'\n\nSuggested: '+r.tier+'. '+r.reason:'');
-      if(window.matchMedia('(max-width:600px)').matches)closeChat();
-      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-      setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),600);
-    };
-    c.append(b);return c;
-  }
-
-  // Ask the concierge: on the live site via /api/concierge; inside a Claude artifact preview via the viewer's Claude.
-  let sampler;
-  async function getSampler(){
-    if(sampler!==undefined)return sampler;
-    const kb=document.getElementById('concierge-kb');
-    sampler=(kb&&window.claude&&window.claude.use)?await window.claude.use('sample'):null;
-    return sampler;
-  }
-  async function ask(){
-    const s=await getSampler();
-    if(s){
-      const kb=document.getElementById('concierge-kb').textContent;
-      return await s.json([{role:'user',content:kb+'\n\nAcknowledge, then the conversation begins.'},{role:'assistant',content:'Understood.'},...turns],{cache:false});
-    }
-    const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:turns})});
-    if(!r.ok)throw new Error('http '+r.status);
-    return await r.json();
-  }
-
-  async function send(text){
-    if(busy)return;busy=true;setSugg([]);
-    turns.push({role:'user',content:text});
-    log.append(el('div','msg me',text));
-    const wait=el('div','msg bot wait','One moment…');log.append(wait);scroll();
-    try{
-      const d=await ask();
-      const reply=(d&&typeof d.reply==='string'&&d.reply)||'Thank you. The office would be glad to help with that directly.';
-      wait.className='msg bot';wait.textContent=reply;
-      turns.push({role:'assistant',content:reply});
-      const r=d&&d.recommendation;
-      if(r&&r.show&&r.tier&&r.tier!=='Not sure yet')log.append(recCard(r));
-      setSugg(Array.isArray(d&&d.suggestions)?d.suggestions:[]);
-    }catch(e){
-      turns.pop();
-      wait.className='msg bot';
-      wait.textContent='I could not reach the office just now. Please try again in a moment, call (561) 555-0142, or use the consultation form below.';
-    }
-    busy=false;scroll();
-  }
-}
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,302 @@
+// Generates the service pages from content/pages.mjs, refreshes the shared
+// header/footer inside index.html, and rewrites sitemap.xml.
+// Run from this folder:  node build.mjs
+import fs from "node:fs";
+import { PAGES, SITE } from "./content/pages.mjs";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const bySlug = Object.fromEntries(PAGES.map((p) => [p.slug, p]));
+const servicePages = PAGES.filter((p) => p.slug !== "relocation-south-florida");
+
+// ---------- shared partials ----------
+// `home` is "" on the home page (so links stay in-page) and "index.html" elsewhere.
+function header(home) {
+  const dd = servicePages.map((p) => `<a href="${p.slug}.html">${esc(p.nav)}</a>`).join("");
+  const mobile = PAGES.map((p) => `<a href="${p.slug}.html">${esc(p.nav)}</a>`).join("\n      ");
+  return `<header class="gut" id="hdr">
+  <div class="hd">
+    <a class="mark" href="${home || "#top"}" aria-label="CŪRŌ Concierge home"><b>CŪRŌ</b><small>CONCIERGE</small></a>
+    <nav aria-label="Main">
+      <div class="dd"><a href="${home}#services">Services</a><div class="ddp">${dd}</div></div>
+      <a href="relocation-south-florida.html">Relocation</a>
+      <a href="${home}#areas">Areas</a>
+      <a href="${home}#membership">Membership</a>
+      <a href="${home}#faq">Questions</a>
+      <a class="btn" href="${home}#contact">Enquire</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-in">
+    <span class="label">Services</span>
+    <div class="mlinks">
+      ${mobile}
+    </div>
+    <div class="mlinks small">
+      <a href="${home}#areas">Areas</a><a href="${home}#membership">Membership</a><a href="${home}#faq">Questions</a>
+    </div>
+    <a class="btn" href="${home}#contact">Enquire</a>
+    <p class="muted">${SITE.phone}<br>${SITE.email}</p>
+  </div>
+</div>`;
+}
+
+function footer(home) {
+  const svc = PAGES.map((p) => `<li><a href="${p.slug}.html">${esc(p.nav)}</a></li>`).join("");
+  return `<footer class="gut">
+  <div class="ft">
+    <div class="fcol brand">
+      <a class="mark" href="${home || "#top"}" aria-label="CŪRŌ Concierge"><b>CŪRŌ</b><small>CONCIERGE</small></a>
+      <p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
+    </div>
+    <div class="fcol"><span class="flabel">Services</span><ul>${svc}</ul></div>
+    <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="${home}#about">The private office</a></li><li><a href="${home}#membership">Membership</a></li><li><a href="${home}#areas">Areas</a></li><li><a href="${home}#faq">Questions</a></li><li><a href="${home}#contact">Enquire</a></li></ul></div>
+    <div class="fcol"><span class="flabel">Contact</span><ul><li><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>www.curoconcierge.com</li></ul></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr">2026</span> CŪRŌ Concierge</span><span>Photography: Unsplash. Images are illustrative.</span></div>
+</footer>`;
+}
+
+const chat = `<button class="launch" id="launch" type="button" aria-controls="chat" aria-expanded="false">
+  <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 5h18v12H11l-5 4v-4H4z"/><path d="M9 11h8"/></svg>
+  <span>Ask our concierge</span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-label="CŪRŌ digital concierge" hidden>
+  <div class="chat-hd">
+    <span class="mark" aria-hidden="true"><b>CŪRŌ</b><small>CONCIERGE</small></span>
+    <div><strong>Digital concierge</strong>Answers in seconds. The office follows up personally.</div>
+    <button class="xbtn" id="xchat" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="chatform">
+    <label for="chatin" class="sr">Your message</label>
+    <textarea id="chatin" rows="1" maxlength="1500" placeholder="Tell us what you need…"></textarea>
+    <button class="btn send" type="submit">Send</button>
+  </form>
+  <p class="fine">An AI assistant. Please keep alarm codes, account numbers and medical details for the office.</p>
+</section>`;
+
+// ---------- service page ----------
+function jsonLd(p) {
+  const url = `${SITE.url}/${p.slug}.html`;
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: p.label,
+        serviceType: p.label,
+        description: p.metaDescription,
+        url,
+        image: `${SITE.url}/images/${p.hero}.jpg`,
+        provider: { "@id": `${SITE.url}/#business` },
+        areaServed: ["Jupiter, FL", "Palm Beach, FL", "Fort Lauderdale, FL", "Miami, FL"].map((n) => ({ "@type": "City", name: n })),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: p.label,
+          itemListElement: p.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.text } })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE.url}/#services` },
+          { "@type": "ListItem", position: 3, name: p.nav, item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+    ],
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n</script>`;
+}
+
+function page(p) {
+  const url = `${SITE.url}/${p.slug}.html`;
+  const toc = p.services.map((s) => `<li><a href="#${s.id}">${esc(s.name)}</a></li>`).join("");
+  const detail = p.services
+    .map(
+      (s) => `<article class="svc" id="${s.id}">
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.text)}</p>
+        <span class="inc">Included</span>
+        <ul class="ticks">${s.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+        ${s.link ? `<a class="tlink" href="${s.link.href}">${esc(s.link.text)}</a>` : ""}
+      </article>`
+    )
+    .join("\n      ");
+  const timeline = p.timeline
+    ? `<section class="band gut sandbg" aria-labelledby="tl-h">
+  <div class="wrap">
+    <span class="label">Hurricane season · June 1 to November 30</span>
+    <h2 id="tl-h" class="sec-h">${esc(p.timeline.title)}</h2>
+    <ol class="steps">${p.timeline.steps.map(([w, t]) => `<li><span class="when">${esc(w)}</span><p>${esc(t)}</p></li>`).join("")}</ol>
+  </div>
+</section>`
+    : "";
+  const need = encodeURIComponent(p.need);
+  const related = p.related
+    .map((slug) => bySlug[slug])
+    .map(
+      (r) => `<a class="card" href="${r.slug}.html"><img src="images/${r.hero}.jpg" alt="${esc(r.heroAlt)}" loading="lazy"><div class="in"><span class="label">${esc(r.label)}</span><h3>${esc(r.nav)}</h3></div></a>`
+    )
+    .join("\n      ");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(p.title)} | CŪRŌ Concierge</title>
+<meta name="description" content="${esc(p.metaDescription)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f1f38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CŪRŌ Concierge">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.metaDescription)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE.url}/images/${p.hero}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="images/${p.hero}.jpg" media="(min-width:701px)">
+<link rel="preload" as="image" href="images/${p.hero}-m.jpg" media="(max-width:700px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+${jsonLd(p)}
+</head>
+<body class="subpage">
+<!--HEADER-->
+${header("index.html")}
+<!--/HEADER-->
+
+<main id="top">
+<section class="phero" aria-labelledby="h1">
+  <picture><source media="(max-width:700px)" srcset="images/${p.hero}-m.jpg"><img src="images/${p.hero}.jpg" alt="${esc(p.heroAlt)}" fetchpriority="high"></picture>
+  <div class="phero-copy gut">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav>
+      <span class="label">${esc(p.label)}</span>
+      <h1 id="h1">${esc(p.h1)}</h1>
+      <p class="phero-lede">${esc(p.lede)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="band gut" aria-label="${esc(p.label)} services">
+  <div class="wrap detail">
+    <aside class="toc">
+      <span class="label">In this section</span>
+      <ol>${toc}</ol>
+      <a class="btn" href="index.html?need=${need}#contact">Enquire</a>
+    </aside>
+    <div class="detail-body">
+      <p class="intro">${esc(p.intro)}</p>
+      ${detail}
+    </div>
+  </div>
+</section>
+
+${timeline}
+<section class="bleed gut" aria-label="${esc(p.band.quote)}">
+  <img src="images/${p.band.img}.jpg" alt="${esc(p.band.alt)}" loading="lazy">
+  <div class="wrap"><p class="quote">${esc(p.band.quote)}</p></div>
+</section>
+
+<section class="band gut" aria-labelledby="how-h">
+  <div class="wrap">
+    <span class="label">How we work</span>
+    <h2 id="how-h" class="sec-h">From first conversation to steady running.</h2>
+    <ol class="steps">${p.process.map(([w, t]) => `<li><span class="when">${esc(w)}</span><p>${esc(t)}</p></li>`).join("")}</ol>
+  </div>
+</section>
+
+<section class="band gut tiers" aria-labelledby="mem-h">
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="label">Membership</span><h2 id="mem-h">Within your engagement</h2></div>
+      <a class="tlink light" href="index.html#membership">Compare all tiers</a>
+    </div>
+    <div class="tmini">${p.tiers.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
+    <p class="notes">Third-party costs, such as contractors, charters, physicians' fees or security services, are paid to the provider and are separate from membership.</p>
+  </div>
+</section>
+
+<section class="band gut" aria-labelledby="faq-h">
+  <div class="wrap">
+    <span class="label">Questions</span>
+    <h2 id="faq-h" class="sec-h">${esc(p.nav)}: questions families ask</h2>
+    <div class="faq">${p.faqs.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join("")}</div>
+  </div>
+</section>
+
+<section class="band gut contact cta" aria-labelledby="cta-h">
+  <img src="images/${p.hero}.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="label">Enquire</span>
+    <h2 id="cta-h">Discuss ${esc(p.nav.toLowerCase())} with the office.</h2>
+    <p class="lede">Every enquiry is answered personally, in confidence. Telephone <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>.</p>
+    <div class="acts"><a class="btn solid-light" href="index.html?need=${need}#contact">Begin a consultation</a><button class="btn light" type="button" data-ask="${esc(p.ask)}">Ask our concierge</button></div>
+  </div>
+</section>
+
+<section class="band gut" aria-labelledby="rel-h">
+  <div class="wrap">
+    <span class="label">Also from the private office</span>
+    <h2 id="rel-h" class="sec-h">Related services</h2>
+    <div class="cards three">
+      ${related}
+    </div>
+  </div>
+</section>
+</main>
+
+<!--CHAT-->
+${chat}
+<!--/CHAT-->
+<!--FOOTER-->
+${footer("index.html")}
+<!--/FOOTER-->
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+// ---------- write ----------
+for (const p of PAGES) {
+  fs.writeFileSync(`${p.slug}.html`, page(p));
+  console.log("wrote", `${p.slug}.html`);
+}
+
+// refresh partials inside the hand-written home page
+let home = fs.readFileSync("index.html", "utf8");
+const swap = (name, html) => {
+  const re = new RegExp(`<!--${name}-->[\\s\\S]*?<!--/${name}-->`);
+  if (!re.test(home)) throw new Error(`index.html is missing <!--${name}--> markers`);
+  home = home.replace(re, `<!--${name}-->\n${html}\n<!--/${name}-->`);
+};
+swap("HEADER", header(""));
+swap("FOOTER", footer(""));
+swap("CHAT", chat);
+fs.writeFileSync("index.html", home);
+console.log("refreshed index.html header, footer and chat");
+
+const today = new Date().toISOString().slice(0, 10);
+const urls = [`${SITE.url}/`, ...PAGES.map((p) => `${SITE.url}/${p.slug}.html`)];
+fs.writeFileSync(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u, i) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${i ? "0.8" : "1.0"}</priority></url>`)
+    .join("\n")}\n</urlset>\n`
+);
+console.log("wrote sitemap.xml");

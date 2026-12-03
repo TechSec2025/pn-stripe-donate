@@ -2,6 +2,19 @@
 
 A single-page site with an AI digital concierge that answers visitors' questions and recommends the right tier and services. Built for **Vercel** (free tier works): the page is static and the concierge runs as one small serverless function. No build step.
 
+## Pages and how to edit them
+
+The home page is `index.html`. Each service category has its own page, generated from `content/pages.mjs`:
+
+- `estate-household-management.html`: Household, Estate & Lifestyle Operations
+- `private-aviation-yacht-travel.html`: Travel & Mobility Operations
+- `concierge-medical-coordination.html`: Concierge Medical & Wellness Coordination
+- `security-risk-management.html`: Security & Risk Management Integration
+- `property-protection-hurricane-preparedness.html`: Property Protection
+- `relocation-south-florida.html`: New to South Florida
+
+To change wording on a service page, or the shared header, footer and chat, edit `content/pages.mjs` or `build.mjs`, then run `node build.mjs`. It rewrites the service pages, the header, footer and chat in `index.html`, and `sitemap.xml`. Styles live in `assets/site.css`; shared behaviour in `assets/site.js`.
+
 ## Deploy (about 10 minutes)
 1. Get a Claude API key at https://console.anthropic.com (Settings → API keys) and add billing credit.
 2. At https://vercel.com, choose **Add New → Project**, import this repository and set **Root Directory** to `curo-concierge`.
