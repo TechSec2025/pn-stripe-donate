@@ -144,6 +144,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -296,6 +297,52 @@ form{grid-template-columns:minmax(0,1fr)}
 .cities ul{letter-spacing:.16em;font-size:12.5px;justify-content:center}
 .mark b{font-size:28px}
 }
+/* ask band */
+.ask{border-bottom:1px solid var(--rule);padding-block:clamp(28px,4vw,44px)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 48px;align-items:center}
+.ask h2{font-size:clamp(28px,3.2vw,38px)}
+.ask p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:400 14.5px/1.3 Montserrat,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:11px 16px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 8%,transparent)}
+.chip.go{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+
+/* concierge chat */
+.launch{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--navy-ink);border:1px solid rgba(142,196,230,.5);padding:0 20px 0 14px;min-height:54px;font:400 14px/1 Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(10,24,48,.25)}
+.launch svg{width:26px;height:26px;color:var(--sky-l)}
+.launch[aria-expanded=true]{display:none}
+.chat{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:31;width:min(420px,calc(100vw - 40px));height:min(640px,calc(100svh - 110px));background:var(--bg);border:1px solid var(--rule);box-shadow:0 18px 50px rgba(10,24,48,.28);display:flex;flex-direction:column}
+.chat-hd{background:var(--navy);color:var(--navy-ink);padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chat-hd .mark{color:var(--sky-l)}
+.chat-hd .mark b{font-size:22px}
+.chat-hd .mark small{font-size:7px}
+.chat-hd div{flex:1;font-size:13px;line-height:1.35;color:#b9c8da}
+.chat-hd div strong{display:block;color:#fff;font:400 18px/1.2 "Cormorant Garamond",serif}
+.xbtn{background:none;border:0;color:#fff;width:40px;height:40px;cursor:pointer;font-size:24px;line-height:1}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:88%;font-size:15px;line-height:1.55;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--sand);align-self:flex-start}
+.msg.me{background:var(--navy);color:var(--navy-ink);align-self:flex-end}
+.msg.wait{color:var(--soft);font-style:italic}
+.rec{align-self:stretch;border:1px solid var(--sky);padding:14px 16px;background:var(--card)}
+.rec .k{font-size:12.5px;color:var(--sky);letter-spacing:.04em}
+.rec h4{margin:4px 0 2px;font:400 26px/1.15 "Cormorant Garamond",serif;color:var(--ink)}
+.rec .pr{font-size:13.5px;color:var(--soft);white-space:nowrap}
+.rec p{font-size:14px;color:var(--soft);margin:8px 0 10px}
+.rec .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rec .tags span{font-size:12.5px;border:1px solid var(--rule);padding:3px 8px}
+.rec .btn{min-height:42px;font-size:13px;width:100%}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 10px}
+.sugg .chip{font-size:13px;padding:8px 12px}
+.chat form{all:unset;display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--rule)}
+.chat textarea{min-height:46px;max-height:120px;flex:1;resize:none;padding:11px 12px}
+.chat .send{min-height:46px;padding:0 16px}
+.fine{font-size:12px;color:var(--soft);padding:0 16px 12px;margin:0}
+@media(max-width:900px){.ask .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.chat{inset:0;width:auto;height:auto;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.launch span{display:none}.launch{padding:0 14px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp{animation:none!important}}
 @keyframes sweep{0%,100%{opacity:.15}50%{opacity:.55}}
 </style>
@@ -327,7 +374,7 @@ form{grid-template-columns:minmax(0,1fr)}
         <p>Simplifying complex lives through trusted relationships, meticulous coordination &amp; uncompromising discretion.</p>
         <div class="actions">
           <a class="btn" href="#contact">Request a consultation</a>
-          <a class="btn ghost" href="#membership">View membership</a>
+          <button class="btn ghost" type="button" data-ask="">Ask our concierge</button>
         </div>
         <span class="tel">Or call the office: <a href="tel:+15615550142">(561) 555-0142</a></span>
       </div>
@@ -341,6 +388,22 @@ form{grid-template-columns:minmax(0,1fr)}
 <div class="cities" role="region" aria-label="Areas served">
   <ul><li>JUPITER</li><li aria-hidden="true">•</li><li>PALM BEACH</li><li aria-hidden="true">•</li><li>FT. LAUDERDALE</li><li aria-hidden="true">•</li><li>MIAMI</li></ul>
 </div>
+
+<section class="ask" aria-labelledby="ask-h" style="padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))">
+  <div class="wrap">
+    <div>
+      <h2 id="ask-h">Not sure where to begin?</h2>
+      <p>Tell our digital concierge about your household and it will point you to the right services, any hour.</p>
+    </div>
+    <div class="chips">
+      <button class="chip" type="button" data-ask="We just moved to South Florida and don't know anyone yet. Where do we start?">We just moved here</button>
+      <button class="chip" type="button" data-ask="We have two homes and travel often. Which membership fits us?">Which membership fits us?</button>
+      <button class="chip" type="button" data-ask="We're away for the summer. Can you look after the house and prepare it for hurricanes?">Watch our home while we're away</button>
+      <button class="chip" type="button" data-ask="How do you coordinate concierge medical care?">Concierge medical</button>
+      <button class="chip go" type="button" data-ask="">Ask anything</button>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="about" aria-labelledby="about-h">
   <div class="wrap">
@@ -504,6 +567,7 @@ form{grid-template-columns:minmax(0,1fr)}
           <label><input type="checkbox" name="needs" value="Medical"> Medical</label>
           <label><input type="checkbox" name="needs" value="Security"> Security</label>
           <label><input type="checkbox" name="needs" value="Relocation"> Relocation</label>
+          <label><input type="checkbox" name="needs" value="Property protection"> Property protection</label>
         </div></div>
       <div class="f full"><label for="msg">How can we help?</label><textarea id="msg" name="message"></textarea></div>
       <p class="formnote f full">Your details are held in confidence and used only to reply to you.</p>
@@ -513,6 +577,26 @@ form{grid-template-columns:minmax(0,1fr)}
   </div>
 </section>
 </main>
+
+<button class="launch" id="launch" type="button" aria-controls="chat" aria-expanded="false">
+  <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 5h18v12H11l-5 4v-4H4z"/><path d="M9 11h8"/></svg>
+  <span>Ask our concierge</span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-label="CŪRŌ digital concierge" hidden>
+  <div class="chat-hd">
+    <span class="mark" aria-hidden="true"><b>CŪRŌ</b><small>CONCIERGE</small></span>
+    <div><strong>Digital concierge</strong>Answers in seconds. The office follows up personally.</div>
+    <button class="xbtn" id="xchat" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="chatform">
+    <label for="chatin" class="sr" style="position:absolute;left:-9999px">Your message</label>
+    <textarea id="chatin" rows="1" maxlength="1500" placeholder="Tell us what you need…"></textarea>
+    <button class="btn send" type="submit">Send</button>
+  </form>
+  <p class="fine">An AI assistant. Please keep alarm codes, account numbers and medical details for the office.</p>
+</section>
 
 <footer>
   <div class="ft">
@@ -588,6 +672,88 @@ form{grid-template-columns:minmax(0,1fr)}
     sent.hidden=false;
     location.href=href;
   });
+
+  /* ---------- digital concierge ---------- */
+  const PRICES={'Foundation':'$62,400 / year · 60 hours a month','Premier':'$105,600 / year · 100 hours a month','Private Office':'$188,400 / year · 160 hours a month','Property protection only':'Priced by quote'};
+  const chat=document.getElementById('chat'),log=document.getElementById('log'),sugg=document.getElementById('sugg'),
+        cform=document.getElementById('chatform'),cin=document.getElementById('chatin'),launch=document.getElementById('launch');
+  const turns=[];let busy=false,started=false;
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+  const scroll=()=>{log.scrollTop=log.scrollHeight;};
+  function setSugg(list){sugg.textContent='';(list||[]).slice(0,3).forEach(s=>{const b=el('button','chip',s);b.type='button';b.onclick=()=>send(s);sugg.append(b);});}
+  function openChat(q){
+    chat.hidden=false;launch.setAttribute('aria-expanded','true');
+    if(!started){started=true;log.append(el('div','msg bot','Good day, and welcome to CŪRŌ. Tell me a little about your household, or ask anything about our services, and I will point you to the right place.'));
+      setSugg(['We just moved here','Which membership fits us?','Hurricane preparation']);}
+    if(q)send(q);else cin.focus();
+  }
+  function closeChat(){chat.hidden=true;launch.setAttribute('aria-expanded','false');launch.focus();}
+  launch.onclick=()=>openChat();
+  document.getElementById('xchat').onclick=closeChat;
+  chat.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat();});
+  document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>openChat(b.dataset.ask)));
+  cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cform.requestSubmit();}});
+  cform.addEventListener('submit',e=>{e.preventDefault();const v=cin.value.trim();if(v){cin.value='';send(v);}});
+
+  function recCard(r){
+    const c=el('div','rec');
+    c.append(el('div','k','Our suggestion'),el('h4','',r.tier==='Property protection only'?'Property protection':r.tier));
+    if(PRICES[r.tier])c.append(el('div','pr',PRICES[r.tier]));
+    if(r.reason)c.append(el('p','',r.reason));
+    if(r.services&&r.services.length){const t=el('div','tags');r.services.forEach(s=>t.append(el('span','',s)));c.append(t);}
+    const b=el('button','btn','Request a consultation about this');b.type='button';
+    b.onclick=()=>{
+      const tier=document.getElementById('tier');if(tier&&[...tier.options].some(o=>o.value===r.tier))tier.value=r.tier;
+      document.querySelectorAll('input[name=needs]').forEach(x=>{x.checked=(r.services||[]).includes(x.value);});
+      const m=document.getElementById('msg');
+      const said=turns.filter(t=>t.role==='user').map(t=>'• '+t.content).join('\n');
+      m.value='From my conversation with your digital concierge:\n'+said+(r.reason?'\n\nSuggested: '+r.tier+'. '+r.reason:'');
+      if(window.matchMedia('(max-width:600px)').matches)closeChat();
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),600);
+    };
+    c.append(b);return c;
+  }
+
+  // Ask the concierge: on the live site via /api/concierge; inside a Claude artifact preview via the viewer's Claude.
+  let sampler;
+  async function getSampler(){
+    if(sampler!==undefined)return sampler;
+    const kb=document.getElementById('concierge-kb');
+    sampler=(kb&&window.claude&&window.claude.use)?await window.claude.use('sample'):null;
+    return sampler;
+  }
+  async function ask(){
+    const s=await getSampler();
+    if(s){
+      const kb=document.getElementById('concierge-kb').textContent;
+      return await s.json([{role:'user',content:kb+'\n\nAcknowledge, then the conversation begins.'},{role:'assistant',content:'Understood.'},...turns],{cache:false});
+    }
+    const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:turns})});
+    if(!r.ok)throw new Error('http '+r.status);
+    return await r.json();
+  }
+
+  async function send(text){
+    if(busy)return;busy=true;setSugg([]);
+    turns.push({role:'user',content:text});
+    log.append(el('div','msg me',text));
+    const wait=el('div','msg bot wait','One moment…');log.append(wait);scroll();
+    try{
+      const d=await ask();
+      const reply=(d&&typeof d.reply==='string'&&d.reply)||'Thank you. The office would be glad to help with that directly.';
+      wait.className='msg bot';wait.textContent=reply;
+      turns.push({role:'assistant',content:reply});
+      const r=d&&d.recommendation;
+      if(r&&r.show&&r.tier&&r.tier!=='Not sure yet')log.append(recCard(r));
+      setSugg(Array.isArray(d&&d.suggestions)?d.suggestions:[]);
+    }catch(e){
+      turns.pop();
+      wait.className='msg bot';
+      wait.textContent='I could not reach the office just now. Please try again in a moment, call (561) 555-0142, or use the consultation form below.';
+    }
+    busy=false;scroll();
+  }
 }
 </script>
 </body>
