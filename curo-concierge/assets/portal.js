@@ -351,10 +351,25 @@
       state.profile = row.profile; state.learned = row.learned || {};
       renderDash();
       if (!state.learned.summary) { await relearn(); renderDash(); }
+      openPending();
     } catch (_) {
       app.replaceChildren(h("section", { class: "band gut" }, h("div", { class: "wrap" }, h("p", {}, "We could not open your profile just now. Please refresh, or call the office."))));
     }
   }
+  // links from The Collection: members.html?request=yacht&pref=...&to=...
+  const PENDING = "curo-pending-request";
+  (() => {
+    const q = new URLSearchParams(location.search), k = q.get("request");
+    if (!k || !KINDS[k]) return;
+    try { sessionStorage.setItem(PENDING, JSON.stringify({ kind: k, pref: (q.get("pref") || "").slice(0, 200), to: (q.get("to") || "").slice(0, 200) })); } catch (_) {}
+    history.replaceState(null, "", location.pathname);
+  })();
+  function openPending() {
+    let p = null;
+    try { p = JSON.parse(sessionStorage.getItem(PENDING) || "null"); sessionStorage.removeItem(PENDING); } catch (_) {}
+    if (p && KINDS[p.kind]) { const pre = prefillFor(p.kind); openRequest(p.kind, { ...pre, pref: p.pref || pre.pref, to: p.to || pre.to }); }
+  }
+
   async function signOut() { await store.signOut(); state.profile = null; state.learned = {}; state.requests = []; show(false); scrollTo(0, 0); }
 
   $("signin-form").addEventListener("submit", async (e) => {

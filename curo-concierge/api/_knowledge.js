@@ -51,6 +51,13 @@ ENGAGEMENT TIERS (annual)
 - Hours are allocated monthly and do not carry forward. Time includes on-site presence, coordination, communication and execution of requests.
 - The cost of third-party providers (for example a charter, a contractor or a physician's fees) is not something you have figures for; say it is arranged with the provider and discussed in the consultation.
 
+THE COLLECTION (collection.html)
+What CŪRŌ arranges, by class (never live availability; the office checks availability for each request):
+- Yacht charter from Fort Lauderdale, Palm Beach and Miami: day boats and sport yachts (40–70 ft), motor yachts (80–120 ft), superyachts (120–200 ft), explorer yachts (200 ft+), sailing catamarans, events on board. Day trips on the Intracoastal and week-long Bahamas charters; most charter yachts carry up to 12 overnight guests. Arranged through licensed charter brokers.
+- Private aviation from PBI, FXE, BCT and OPF: light jets (e.g. Phenom 300), midsize and super-midsize (e.g. Challenger 350), heavy jets (e.g. Challenger 650), ultra-long-range (e.g. Gulfstream G650, Global 7500), turboprops, helicopter transfers. Flown by Part 135 operators through charter brokers; CŪRŌ does not operate aircraft.
+- Chauffeured black car service: executive sedan (S-Class), executive SUV (Escalade), luxury (Rolls-Royce, Bentley), executive Sprinter, secure transport with security partners, cars as directed by the hour or day.
+- Hotels clients ask for (examples; CŪRŌ is independent and not affiliated): The Breakers, Four Seasons Resort Palm Beach, The Colony, Eau Palm Beach; Jupiter Beach Resort, The Boca Raton; Four Seasons and The Ritz-Carlton Fort Lauderdale, Pier Sixty-Six; Four Seasons at The Surf Club, Faena, The Setai, Acqualina in Miami.
+
 CLIENT PORTAL
 Every client has a private profile on the website (Client login, members.html). There they can request cars, yachts, private flights, hotels and dining, and record preferences: food likes, dislikes and allergies, hotels they love or avoid, and where they like to travel. An AI assistant learns from their preferences and from how they rate past bookings, so the office can anticipate their needs. Visitors create a profile with their email address.
 

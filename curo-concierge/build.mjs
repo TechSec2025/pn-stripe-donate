@@ -3,6 +3,7 @@
 // Run from this folder:  node build.mjs
 import fs from "node:fs";
 import { PAGES, SITE } from "./content/pages.mjs";
+import { COLLECTION } from "./content/collection.mjs";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const bySlug = Object.fromEntries(PAGES.map((p) => [p.slug, p]));
@@ -21,7 +22,7 @@ function header(home) {
       <a href="relocation-south-florida.html">Relocation</a>
       <a href="${home}#areas">Areas</a>
       <a href="${home}#membership">Membership</a>
-      <a href="${home}#faq">Questions</a>
+      <a href="collection.html">The Collection</a>
       <a href="members.html">Client login</a>
       <a class="btn" href="${home}#contact">Enquire</a>
     </nav>
@@ -35,7 +36,7 @@ function header(home) {
       ${mobile}
     </div>
     <div class="mlinks small">
-      <a href="${home}#areas">Areas</a><a href="${home}#membership">Membership</a><a href="${home}#faq">Questions</a><a href="members.html">Client login</a>
+      <a href="${home}#areas">Areas</a><a href="${home}#membership">Membership</a><a href="collection.html">The Collection</a><a href="${home}#faq">Questions</a><a href="members.html">Client login</a>
     </div>
     <a class="btn" href="${home}#contact">Enquire</a>
     <p class="muted">${SITE.phone}<br>${SITE.email}</p>
@@ -51,7 +52,7 @@ function footer(home) {
       <a class="mark" href="${home || "#top"}" aria-label="CŪRŌ Concierge"><b>CŪRŌ</b><small>CONCIERGE</small></a>
       <p class="fslogan">We don’t do everything in the world. We do everything in your world.</p><p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
     </div>
-    <div class="fcol"><span class="flabel">Services</span><ul>${svc}</ul></div>
+    <div class="fcol"><span class="flabel">Services</span><ul>${svc}<li><a href="collection.html">The Collection</a></li></ul></div>
     <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="${home}#about">The private office</a></li><li><a href="${home}#membership">Membership</a></li><li><a href="${home}#areas">Areas</a></li><li><a href="${home}#faq">Questions</a></li><li><a href="${home}#contact">Enquire</a></li><li><a href="members.html">Client login</a></li></ul></div>
     <div class="fcol"><span class="flabel">Contact</span><ul><li><a href="tel:${SITE.phoneHref}">${SITE.phone}</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>www.curoconcierge.com</li></ul></div>
   </div>
@@ -354,6 +355,108 @@ ${footer("index.html")}
 `;
 }
 
+// ---------- the collection ----------
+function collectionPage() {
+  const C = COLLECTION;
+  const url = `${SITE.url}/collection.html`;
+  const req = (kind, pref, to) => `members.html?request=${kind}&pref=${encodeURIComponent(pref)}${to ? `&to=${encodeURIComponent(to)}` : ""}`;
+  const sections = C.sections.map((s, i) => {
+    const body = s.items
+      ? `<div class="coll-grid">${s.items.map((it) => `<article class="ci"><span class="spec">${esc(it.spec)}</span><h3>${esc(it.name)}</h3><p>${esc(it.text)}</p><a class="tlink" href="${req(s.kind, it.pref)}">Request</a></article>`).join("")}</div>`
+      : `<div class="hgroups">${s.groups.map((g) => `<div class="hg"><h3>${esc(g.area)}</h3><ul>${g.hotels.map(([n, d]) => `<li><div><strong>${esc(n)}</strong><span>${esc(d)}</span></div><a class="tlink" href="${req(s.kind, n, g.area)}" aria-label="Request ${esc(n)}">Request</a></li>`).join("")}</ul></div>`).join("")}</div>`;
+    return `<section class="band gut coll${i % 2 ? " alt" : ""}" id="${s.id}" aria-labelledby="${s.id}-h">
+  <div class="wrap">
+    <div class="coll-hd">
+      <figure><img src="images/${s.img}.jpg" alt="${esc(s.imgAlt)}" loading="lazy"></figure>
+      <div><span class="label">${esc(s.label)}</span><h2 id="${s.id}-h">${esc(s.title)}</h2><p class="lede">${esc(s.text)}</p><p class="notes">${esc(s.note)}</p></div>
+    </div>
+    ${body}
+  </div>
+</section>`;
+  }).join("\n\n");
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "OfferCatalog", "@id": `${url}#catalog`, name: C.h1, url, provider: { "@id": `${SITE.url}/#business` },
+        itemListElement: C.sections.map((s) => ({ "@type": "OfferCatalog", name: s.label,
+          itemListElement: (s.items || s.groups.flatMap((g) => g.hotels.map(([n, d]) => ({ name: `${n}, ${g.area}`, text: d })))).map((it) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: it.name, description: it.text } })) })) },
+      { "@type": "BreadcrumbList", itemListElement: [ { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` }, { "@type": "ListItem", position: 2, name: C.h1, item: url } ] },
+    ],
+  };
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(C.title)} | CŪRŌ Concierge</title>
+<meta name="description" content="${esc(C.metaDescription)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CŪRŌ Concierge">
+<meta property="og:title" content="${esc(C.title)}">
+<meta property="og:description" content="${esc(C.metaDescription)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE.url}/images/beach-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+${JSON.stringify(ld, null, 2).replace(/</g, "\\u003c")}
+</script>
+</head>
+<body class="subpage">
+<!--HEADER-->
+${header("index.html")}
+<!--/HEADER-->
+
+<main id="top">
+<section class="phero" aria-labelledby="h1">
+  <img src="images/beach-wide.jpg" alt="South Florida coastline from the air" fetchpriority="high">
+  <div class="phero-copy gut">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">${esc(C.h1)}</span></nav>
+      <span class="label">Yachts · Aircraft · Cars · Hotels</span>
+      <h1 id="h1">${esc(C.h1)}</h1>
+      <p class="phero-lede">${esc(C.lede)}</p>
+    </div>
+  </div>
+</section>
+
+<nav class="subnav gut" aria-label="On this page"><div class="wrap">${C.sections.map((s) => `<a href="#${s.id}">${esc(s.label)}</a>`).join("")}</div></nav>
+
+<section class="band gut statement" aria-label="How it works">
+  <div class="wrap"><p class="intro">${esc(C.intro)}</p></div>
+</section>
+
+${sections}
+
+<section class="band gut contact cta" aria-labelledby="cta-h">
+  <div class="wrap">
+    <span class="label">Request</span>
+    <h2 id="cta-h">Tell us the dates. We will do the rest.</h2>
+    <p class="lede">Clients request through their private profile, where your preferences are already on file. Not yet a client? Telephone <a href="tel:${SITE.phoneHref}">${SITE.phone}</a> or send an enquiry.</p>
+    <div class="acts"><a class="btn" href="members.html">Client login</a><a class="btn ghost" href="index.html?need=Travel#contact">Enquire</a></div>
+  </div>
+</section>
+</main>
+
+<!--CHAT-->
+${chat}
+<!--/CHAT-->
+<!--FOOTER-->
+${footer("index.html")}
+<!--/FOOTER-->
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
 // ---------- write ----------
 for (const p of PAGES) {
   fs.writeFileSync(`${p.slug}.html`, page(p));
@@ -361,6 +464,8 @@ for (const p of PAGES) {
 }
 
 fs.writeFileSync("members.html", membersPage());
+fs.writeFileSync("collection.html", collectionPage());
+console.log("wrote collection.html");
 console.log("wrote members.html");
 
 // refresh partials inside the hand-written home page
@@ -377,7 +482,7 @@ fs.writeFileSync("index.html", home);
 console.log("refreshed index.html header, footer and chat");
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [`${SITE.url}/`, ...PAGES.map((p) => `${SITE.url}/${p.slug}.html`), `${SITE.url}/members.html`];
+const urls = [`${SITE.url}/`, ...PAGES.map((p) => `${SITE.url}/${p.slug}.html`), `${SITE.url}/collection.html`, `${SITE.url}/members.html`];
 fs.writeFileSync(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
