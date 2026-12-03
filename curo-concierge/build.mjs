@@ -48,7 +48,7 @@ function footer(home) {
   <div class="ft">
     <div class="fcol brand">
       <a class="mark" href="${home || "#top"}" aria-label="CŪRŌ Concierge"><b>CŪRŌ</b><small>CONCIERGE</small></a>
-      <p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
+      <p class="fslogan">We don’t do everything in the world. We do everything in your world.</p><p>Private Family Services</p><p>Jupiter · Palm Beach · Ft. Lauderdale · Miami</p>
     </div>
     <div class="fcol"><span class="flabel">Services</span><ul>${svc}</ul></div>
     <div class="fcol"><span class="flabel">CŪRŌ</span><ul><li><a href="${home}#about">The private office</a></li><li><a href="${home}#membership">Membership</a></li><li><a href="${home}#areas">Areas</a></li><li><a href="${home}#faq">Questions</a></li><li><a href="${home}#contact">Enquire</a></li></ul></div>
@@ -240,12 +240,11 @@ ${timeline}
 </section>
 
 <section class="band gut contact cta" aria-labelledby="cta-h">
-  <img src="images/${p.hero}.jpg" alt="" loading="lazy">
   <div class="wrap">
     <span class="label">Enquire</span>
     <h2 id="cta-h">Discuss ${esc(p.nav.toLowerCase())} with the office.</h2>
     <p class="lede">Every enquiry is answered personally, in confidence. Telephone <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>.</p>
-    <div class="acts"><a class="btn solid-light" href="index.html?need=${need}#contact">Begin a consultation</a><button class="btn light" type="button" data-ask="${esc(p.ask)}">Ask our concierge</button></div>
+    <div class="acts"><a class="btn" href="index.html?need=${need}#contact">Begin a consultation</a><button class="btn ghost" type="button" data-ask="${esc(p.ask)}">Ask our concierge</button></div>
   </div>
 </section>
 

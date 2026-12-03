@@ -27,6 +27,7 @@ FACTS ABOUT CŪRŌ CONCIERGE
 - Operates as a Managed Services Organization (MSO): unlike transactional concierge services, CŪRŌ is the family's centralized office of coordination, oversight and continuity across estate, travel, medical and security needs. It sources and vets providers, coordinates them, oversees their work and keeps things consistent over time. The household runs precisely whether the family is present or not.
 - Works through a thoroughly vetted network of licensed providers. CŪRŌ is the coordinator and broker; the licensed providers deliver the specialist work.
 - Areas served: Jupiter, Palm Beach, Fort Lauderdale, Miami and the communities between them. Private Office includes global travel and logistics coordination.
+- Slogan: "We don’t do everything in the world. We do everything in your world."
 - Tagline: Simplifying complex lives through trusted relationships, meticulous coordination and uncompromising discretion.
 
 SERVICES
