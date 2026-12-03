@@ -1,21 +1,21 @@
 /* VOICE occasion, hushed and formal: an editorial luxury travel magazine, image first
    IDEA the brochure turned into a glossy: full-bleed South Florida photography, quiet serif captions, navy plate
    PICTURE full-screen hero cycling estate / private jet / superyacht; photo cards for each discipline and city
-   COLOUR white grounds throughout, deep harbour navy #0f1f38, CŪRŌ sky #8ec4e6 as the one accent
+   COLOUR soft sky-blue ground (#eaf3fa), white cards and forms, deep harbour navy #0f1f38, CŪRŌ sky #8ec4e6 as the one accent
    TYPE Cormorant Garamond light for display, Montserrat light for text; small tracked capitals only for nav and labels, as in the brand
    LAYOUT laptop: hero fills the screen, headline bottom-left; then statement, four tall cards, image/text splits; phone: same order, stacked */
 :root{color-scheme:light;
---bg:#ffffff;
+--bg:#eaf3fa;
 --ink:#121c2c;
 --soft:#5b6678;
 --navy:#0f1f38;
 --navy-ink:#eef3f9;
 --sky:#3f86b4;
 --sky-l:#8ec4e6;
---sand:#ffffff;
---rule:#e4e7ec;
+--sand:#eaf3fa;
+--rule:#d2e1ee;
 --card:#ffffff;
---hush:#f7f8fa}
+--hush:#e2eef8}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -588,3 +588,9 @@ dialog#req-dlg{overflow:auto}
 .coll-grid{grid-template-columns:minmax(0,1fr)}
 .ci,.ci:nth-child(2n){padding:24px 0;border-left:0}
 }
+
+/* light blue edition: white surfaces on the sky-blue ground */
+input,select,textarea,.chip,.tier,.tier.main,.kind,.seg button,.tagin,dialog#req-dlg,.chat,.chat-hd,.ddp,.pcard,.panel,.askbox,#inq,.rec{background:#fff}
+.tagin input{background:transparent}
+.seg button[aria-pressed=true]{background:var(--navy)}
+.coll-grid,.hg ul{background:transparent}
