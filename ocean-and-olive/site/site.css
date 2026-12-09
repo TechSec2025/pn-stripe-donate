@@ -182,3 +182,14 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
 .qa summary::after{content:"+";font:300 24px Montserrat,sans-serif;color:var(--coral);flex:none}.qa details[open] summary::after{content:"−"}
 .qa details p{margin:0 0 16px;color:var(--soft);font-size:15px}
 @media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+/* Whole-site transparent backdrop: her palm-and-sea photo, fixed behind every section. */
+body{background:#fffdfc;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/palms.jpg) center 40%/cover no-repeat;opacity:.26;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,253,252,.45),rgba(255,253,252,.25) 40%,rgba(255,253,252,.45));pointer-events:none}
+.hero,.strip,.planner,.events,.club,footer,.fhero{background:transparent}
+.hero::before,footer::before,.fhero::before{display:none}
+.hero::after{background:linear-gradient(100deg,rgba(255,253,252,.55) 0%,rgba(255,253,252,.25) 55%,transparent 100%)}
+footer::after,.fhero::after{background:rgba(255,253,252,.35)}
+.top{background:rgba(252,241,238,.75)}
+nav{background:rgba(255,253,252,.78)}
+.card,.finder,.evi,.q,.cg>div,.info{background:rgba(255,255,255,.86);backdrop-filter:blur(6px)}
