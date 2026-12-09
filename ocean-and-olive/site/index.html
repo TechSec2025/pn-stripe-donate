@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Ocean &amp; Olive Co.</title>
 <meta name="claude:search" content="A feminine, elegant website redesign for a Palm Beach-area charcuterie business: boards, boxes, cups, a mobile grazing cart and grazing tables. A soft palm-and-ocean photo washes behind the opening; visitors read about ingredient quality, find the right board for their guest count, browse the full menu with order links, read reviews, send an event inquiry, join a deals list and ask an AI board concierge. Blush, pale aqua, coral and gold on white.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,11 +14,11 @@
    PICTURE: her own palm-and-sea photograph as a translucent wash behind the opening, with a crisp collage of her boards in front.
    COLOUR and TYPE: white, blush and pale aqua grounds; her coral for action, sage for detail, fine gold hairlines; Playfair Display, Pinyon Script accents, Montserrat text.
    LAYOUT: compact and information-rich: hero with collage and quick facts, ingredient promise, finder plus how-to-order, full menu, events, reviews, story, Instagram grid, gifts, contact. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fffdfc,#14191d);--ink:light-dark(#36444e,#f1ecea);--soft:light-dark(#66737c,#b9b3b1);
 --coral:light-dark(#dd8a74,#f0a38f);--coralD:light-dark(#c9705a,#f5b4a3);--blush:light-dark(#fcf1ee,#221c1d);--aqua:light-dark(#eef7f7,#16252a);
 --sage:light-dark(#7d8f62,#b2c39a);--gold:light-dark(#c9a46a,#d9b984);--card:light-dark(#fff,#1b2227);--line:light-dark(#efe3dd,#2c3439)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
 b,strong{font-weight:500}
@@ -164,7 +165,7 @@ footer .wrap{position:relative;display:grid;grid-template-columns:repeat(auto-fi
 footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
 .fine{position:relative;font-size:12.5px;color:var(--soft);text-align:center;margin-top:28px}
 /* popup + chat */
-.veil{position:fixed;inset:0;background:rgba(54,68,78,.4);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:16px}.veil.on{display:grid}
+.veil{position:fixed;inset:0;background:rgba(255,253,252,.6);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:16px}.veil.on{display:grid}
 .pop{background:var(--bg);border-radius:6px;max-width:760px;width:100%;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-height:calc(100vh - 32px);box-shadow:0 40px 80px -30px rgba(54,68,78,.55)}
 .pop>img{width:100%;height:100%;object-fit:cover;min-height:300px}
 .pop .in{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
