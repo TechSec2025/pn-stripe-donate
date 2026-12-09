@@ -211,7 +211,7 @@
 <!-- seo:end -->
 </head>
 <body>
-<div class="top"><div class="wrap"><span><b>Fully booked Dec 18 – Jan 2.</b> Now reserving January events.</span><span><button type="button" class="specials" data-club>Get subscriber specials</button> · <a href="tel:+15613202281">(561) 320-2281</a><span class="ig"> · <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a></span></span></div></div>
+<div class="top"><div class="wrap"><span><a href="#availability"><b>Fully booked Dec 18 – Jan 2.</b> Now reserving January events.</a></span><span><button type="button" class="specials" data-club>Get subscriber specials</button> · <a href="tel:+15613202281">(561) 320-2281</a><span class="ig"> · <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a></span></span></div></div>
 <nav><div class="wrap">
   <div class="links l"><a href="#menu">Menu</a><a href="#quality">Our ingredients</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="faq.html">FAQ</a></div>
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="Ocean &amp; Olive Charcuterie"><span>Ocean &amp; Olive</span></a>
@@ -329,6 +329,22 @@
   </div>
 </div></section>
 
+<section class="band" id="availability"><div class="wrap avail">
+  <div>
+    <span class="kick">Plan ahead</span>
+    <h2>Check our <em>availability</em></h2>
+    <p>Every board is handmade to order, so dates fill up, especially around holidays and wedding season. Dates marked in coral are fully booked. Tap any open date to start your inquiry.</p>
+    <ul class="legend"><li><i class="k-open"></i>Open for orders</li><li><i class="k-off"></i>Fully booked</li><li><i class="k-today"></i>Today</li></ul>
+    <h3 class="upT">Upcoming blackout dates</h3>
+    <ul class="uplist" id="upList"></ul>
+    <p class="tip">Don't see your date? Call or text <a href="tel:+15613202281">(561) 320-2281</a> and Rachael will do her best to fit you in.</p>
+  </div>
+  <div class="calbox">
+    <div class="calnav"><button type="button" id="calPrev" aria-label="Previous months">‹</button><span id="calLabel" aria-live="polite"></span><button type="button" id="calNext" aria-label="Next months">›</button></div>
+    <div class="cals" id="cals"></div>
+  </div>
+</div></section>
+
 <section class="band" id="contact"><div class="wrap contact">
   <div class="info">
     <span class="kick">Inquiries</span>
@@ -339,7 +355,7 @@
   </div>
   <form id="inq">
     <div class="two"><label>Name<input id="iName" required autocomplete="name"></label><label>Email<input id="iEmail" type="email" required autocomplete="email"></label></div>
-    <div class="two"><label>Event date<input id="iDate" type="date"></label><label>Guest count<input id="iGuests" type="number" min="1" inputmode="numeric"></label></div>
+    <div class="two"><label>Event date<input id="iDate" type="date" aria-describedby="iDateNote"><small id="iDateNote" class="datenote" aria-live="polite"></small></label><label>Guest count<input id="iGuests" type="number" min="1" inputmode="numeric"></label></div>
     <label>I'm interested in<select id="iType"><option>A board or box</option><option>Petite cups or mini boxes</option><option>Grazing table</option><option>The Olive Cart</option><option>Something custom</option></select></label>
     <label>Tell us about your event<textarea id="iMsg" placeholder="Theme, colors, dietary needs, delivery address…"></textarea></label>
     <button class="btn" type="submit">Send inquiry</button>
@@ -457,6 +473,45 @@ $("#inq").addEventListener("submit",e=>{e.preventDefault();$("#iOk").innerHTML=`
 document.querySelectorAll(".club-form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.nextElementSibling.innerHTML=`<p class="tip">You're on the list! (Preview only: the live site saves this to her mailing list.)</p>`}));
 
 /* popup */
+
+/* ---- Availability calendar: edit BLACKOUT to add or remove booked dates ---- */
+const BLACKOUT=[
+ {from:"2026-12-18",to:"2027-01-02",note:"Holiday break: fully booked"},
+];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const offFor=k=>BLACKOUT.find(b=>k>=b.from&&k<=b.to);
+const today=new Date();today.setHours(0,0,0,0);const todayK=iso(today);
+const fmt=(k,o)=>new Date(k+"T12:00").toLocaleDateString("en-US",o);
+let calStart=new Date(today.getFullYear(),today.getMonth(),1);
+const perView=()=>matchMedia("(max-width:640px)").matches?1:2;
+function renderCal(){
+  const host=$("#cals");host.innerHTML="";const n=perView();const names=[];
+  for(let m=0;m<n;m++){
+    const first=new Date(calStart.getFullYear(),calStart.getMonth()+m,1);
+    const title=first.toLocaleDateString("en-US",{month:"long",year:"numeric"});names.push(title);
+    let h=`<div class="cal"><h4>${title}</h4><div class="dow">${["S","M","T","W","T","F","S"].map(d=>`<span>${d}</span>`).join("")}</div><div class="days">`;
+    for(let i=0;i<first.getDay();i++)h+=`<span></span>`;
+    const len=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+    for(let d=1;d<=len;d++){
+      const k=iso(new Date(first.getFullYear(),first.getMonth(),d));const off=offFor(k);const past=k<todayK;
+      const cls=[off?"off":"",past?"past":"",k===todayK?"today":""].join(" ");
+      const label=fmt(k,{weekday:"long",month:"long",day:"numeric"})+(off?", fully booked":past?"":", open");
+      h+=(off||past)?`<span class="d ${cls}" aria-label="${label}" title="${off?off.note:""}">${d}</span>`:`<button type="button" class="d ${cls}" data-date="${k}" aria-label="${label}">${d}</button>`;
+    }
+    host.insertAdjacentHTML("beforeend",h+`</div></div>`);
+  }
+  $("#calLabel").textContent=names.join(" – ");
+  $("#calPrev").disabled=calStart<=new Date(today.getFullYear(),today.getMonth(),1);
+}
+$("#calPrev").onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()-perView(),1);const min=new Date(today.getFullYear(),today.getMonth(),1);if(calStart<min)calStart=min;renderCal()};
+$("#calNext").onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()+perView(),1);renderCal()};
+addEventListener("resize",()=>{clearTimeout(window._ct);window._ct=setTimeout(renderCal,150)});
+$("#cals").addEventListener("click",e=>{const b=e.target.closest("[data-date]");if(!b)return;$("#iDate").value=b.dataset.date;checkDate();location.hash="contact";setTimeout(()=>$("#iName").focus(),400)});
+const up=BLACKOUT.filter(b=>b.to>=todayK).sort((a,b)=>a.from<b.from?-1:1);
+$("#upList").innerHTML=up.length?up.map(b=>`<li><b>${fmt(b.from,{month:"short",day:"numeric"})}${b.to!==b.from?" – "+fmt(b.to,{month:"short",day:"numeric",year:"numeric"}):""}</b><span>${b.note}</span></li>`).join(""):`<li><span>No blackout dates coming up. Book any open day!</span></li>`;
+function checkDate(){const k=$("#iDate").value,o=k&&offFor(k);$("#iDateNote").textContent=o?`We're fully booked on that date (${o.note.split(":")[0].toLowerCase()}). Please choose another date.`:"";$("#iDate").setCustomValidity(o?"That date is fully booked.":"")}
+$("#iDate").min=todayK;$("#iDate").addEventListener("input",checkDate);
+renderCal();
 const veil=$("#veil");let seen=false;try{seen=localStorage.getItem("oo-club-joined")==="1"||sessionStorage.getItem("oo-club")==="1"}catch(_){}
 const openPop=()=>{veil.classList.add("on");veil.querySelector("input").focus()};
 const closePop=()=>{veil.classList.remove("on");try{sessionStorage.setItem("oo-club","1")}catch(_){}};
