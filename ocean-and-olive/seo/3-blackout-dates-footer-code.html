@@ -1,0 +1,111 @@
+<!--
+  Ocean & Olive: block fully booked dates and orders with less than 48 hours' notice.
+  Paste into Squarespace: Settings → Advanced → Code Injection → FOOTER (Core plan or higher).
+
+  It watches the "Request Delivery Date" box that appears when someone taps Add To Cart.
+  If the date is fully booked, already passed, or less than 48 hours away, it shows a message
+  and will not let the board go into the cart.
+
+  TO CHANGE DATES: edit the BLACKOUT list below. One line per date range, oldest first:
+      {from:"2027-02-13", to:"2027-02-14", note:"Valentine's weekend"},
+  A single day uses the same date twice. Dates are YEAR-MONTH-DAY.
+
+  AFTER PASTING, TEST IT: open any board, tap Add To Cart, choose December 25 and try to add it.
+  You should see a coral "fully booked" message and the board should NOT go into the cart.
+  If it goes in anyway, take a screenshot of the Add To Cart pop-up and send it over.
+-->
+<script>
+(function () {
+  var BLACKOUT = [
+    {from: "2026-12-18", to: "2027-01-02", note: "holiday break"}
+  ];
+  var LEAD_DAYS = 2;   // 48 hours' notice
+  var PHONE = "(561) 320-2281";
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  var now = new Date(); now.setHours(0, 0, 0, 0);
+  var TODAY = iso(now);
+  var EARLIEST = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + LEAD_DAYS));
+
+  function problem(k) {
+    if (!k) return "";
+    for (var i = 0; i < BLACKOUT.length; i++) {
+      if (k >= BLACKOUT[i].from && k <= BLACKOUT[i].to)
+        return "Sorry, we're fully booked on that date (" + BLACKOUT[i].note + "). Please choose another date.";
+    }
+    if (k < TODAY) return "That date has already passed. Please choose another date.";
+    if (k < EARLIEST) return "We need at least 48 hours' notice. For something sooner, please call or text " + PHONE + ".";
+    return "";
+  }
+
+  // Squarespace builds date fields two ways: one date input, or three boxes (MM / DD / YYYY).
+  function hint(el) {
+    var p = el.parentElement;
+    return [el.name, el.id, el.className, el.placeholder, el.getAttribute("aria-label"),
+            p && p.className, p && p.textContent].join(" ").toLowerCase();
+  }
+  function readDate(box) {
+    var native = box.querySelector('input[type="date"]');
+    if (native) return {key: native.value, field: native};
+    var groups = box.querySelectorAll('fieldset, .form-item, .field-list > *, [class*="date"]');
+    for (var g = 0; g < groups.length; g++) {
+      var ins = groups[g].querySelectorAll("input");
+      if (ins.length !== 3) continue;
+      var m = "", d = "", y = "";
+      for (var i = 0; i < 3; i++) {
+        var h = hint(ins[i]), v = ins[i].value.trim();
+        if (/\byear\b|yyyy/.test(h) || ins[i].maxLength === 4) y = v;
+        else if (/\bmonth\b|\bmm\b/.test(h)) m = v;
+        else if (/\bday\b|\bdd\b/.test(h)) d = v;
+      }
+      if (!(m || d || y)) { m = ins[0].value; d = ins[1].value; y = ins[2].value; }
+      if (m && d && y.length === 4) return {key: y + "-" + pad(+m) + "-" + pad(+d), field: groups[g]};
+      if (/date/.test(hint(ins[0]) + " " + groups[g].className.toLowerCase())) return {key: "", field: groups[g]};
+    }
+    return null;
+  }
+
+  function showMsg(field, text) {
+    var holder = field.closest ? (field.closest(".form-item, fieldset") || field) : field;
+    var msg = holder.parentElement && holder.parentElement.querySelector(".oo-date-msg");
+    if (!text) { if (msg) msg.remove(); return; }
+    if (!msg) {
+      msg = document.createElement("p");
+      msg.className = "oo-date-msg";
+      msg.setAttribute("role", "alert");
+      msg.style.cssText = "color:#b5513a;background:#fcf1ee;border:1px solid #dd8a74;border-radius:4px;padding:8px 12px;margin:8px 0;font-size:14px;line-height:1.4";
+      holder.insertAdjacentElement("afterend", msg);
+    }
+    msg.textContent = text;
+  }
+
+  function check(container) {
+    var found = readDate(container);
+    if (!found) return true;
+    var text = problem(found.key);
+    showMsg(found.field, text);
+    return !text;
+  }
+
+  function guard(e) {
+    var t = e.target;
+    var box = t.closest && t.closest("form, .sqs-modal-lightbox, .form-wrapper, .product-details, [class*='lightbox'], [class*='modal']");
+    if (!box) return;
+    if (e.type === "click") {
+      var btn = t.closest('button, input[type="submit"], [role="button"], .sqs-editable-button, .sqs-block-button-element');
+      if (!btn) return;
+      var words = ((btn.textContent || "") + " " + (btn.value || "") + " " + (btn.getAttribute("aria-label") || "")).toLowerCase();
+      if (btn.type !== "submit" && !/add|cart|submit|continue|checkout|purchase|buy/.test(words)) return;
+      if (/close|cancel/.test(words)) return;
+    }
+    if (!check(box)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }
+  document.addEventListener("submit", guard, true);
+  document.addEventListener("click", guard, true);
+  document.addEventListener("change", function (e) {
+    var box = e.target.closest && e.target.closest("form, .sqs-modal-lightbox, [class*='lightbox'], [class*='modal']");
+    if (box) check(box);
+  }, true);
+})();
+</script>

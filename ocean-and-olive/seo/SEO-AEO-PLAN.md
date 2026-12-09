@@ -75,10 +75,19 @@ charcuterie boards Palm Beach · charcuterie Jupiter FL · grazing table Palm Be
 
 ## 8. For Rachael to confirm before publishing
 
-These FAQ answers were written carefully to stay accurate, but they are general where her policy is unknown. They are marked `# CONFIRM` in `tools/build_seo.py`:
-- **Lead time:** how far ahead people should order.
+These FAQ answers were written carefully to stay accurate, but they are general where her policy is unknown. (The lead time is settled: her product pages already require 48 hours' notice, and the FAQ now says so.) They are marked `# CONFIRM` in `tools/build_seo.py`:
 - **Allergies and diets:** what she can accommodate (vegetarian, gluten-free, nut-free?).
 - **Delivery:** the delivery area, any fees, and whether pickup is offered.
+
+## 9. Stop orders on fully booked dates
+
+Squarespace has no built-in way to block delivery dates, so customers can currently pick Christmas Day in the "Request Delivery Date" box and pay. To stop that:
+
+1. **Paste `3-blackout-dates-footer-code.html`** into **Settings → Advanced → Code Injection → Footer**. When someone taps Add To Cart, it checks their delivery date. If the date is fully booked, already past, or less than 48 hours away, it shows a coral message and the board does not go into the cart.
+2. **Test it right away:** open any board, tap Add To Cart, choose December 25 and try to add it. It should be refused. Then try a normal open date; that should work. If Christmas gets through, send a screenshot of the Add To Cart pop-up so the code can be matched to her form.
+3. **Keep the dates current:** edit the `BLACKOUT` list at the top of that code (one line per date range), and the same list in the homepage calendar.
+4. **If the test fails, use a fallback until the code is fixed:** set product inventory to 0 for the closed weeks, so the store shows "Sold out". This also stops January pre-orders during the break, so only use it if the code isn't working. Keep the announcement bar up either way. Note that the code runs in the shopper's browser: it stops normal shoppers, but not someone deliberately working around it.
+5. **Add one line to the "Request Delivery Date" description** on each product: "We're closed Dec 18 – Jan 2. Orders for those dates will be cancelled and refunded."
 
 ## Also still open from the first review
 

@@ -333,8 +333,8 @@
   <div>
     <span class="kick">Plan ahead</span>
     <h2>Check our <em>availability</em></h2>
-    <p>Every board is handmade to order, so dates fill up, especially around holidays and wedding season. Dates marked in coral are fully booked. Tap any open date to start your inquiry.</p>
-    <ul class="legend"><li><i class="k-open"></i>Open for orders</li><li><i class="k-off"></i>Fully booked</li><li><i class="k-today"></i>Today</li></ul>
+    <p>Every board is handmade to order, so dates fill up, especially around holidays and wedding season. Dates in coral are fully booked, and every order needs at least 48 hours' notice. Tap any open date to start your inquiry.</p>
+    <ul class="legend"><li><i class="k-open"></i>Open for orders</li><li><i class="k-off"></i>Fully booked</li><li><i class="k-soon"></i>Within 48 hours</li><li><i class="k-today"></i>Today</li></ul>
     <h3 class="upT">Upcoming blackout dates</h3>
     <ul class="uplist" id="upList"></ul>
     <p class="tip">Don't see your date? Call or text <a href="tel:+15613202281">(561) 320-2281</a> and Rachael will do her best to fit you in.</p>
@@ -381,6 +381,18 @@
       <form id="popForm"><input type="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email"><button class="btn" type="submit">Join the club</button></form>
       <div id="popOk" aria-live="polite"></div>
     </div>
+  </div>
+</div>
+
+<div class="veil" id="dateVeil" role="dialog" aria-modal="true" aria-labelledby="dpT">
+  <div class="dpick">
+    <button class="x" type="button" id="dpClose" aria-label="Close">×</button>
+    <span class="kick" id="dpItem"></span>
+    <h2 id="dpT">When do you <em>need it?</em></h2>
+    <p class="tip">Pick your delivery date first. Coral dates are fully booked, and we need at least 48 hours' notice.</p>
+    <div class="calnav"><button type="button" id="dpPrev" aria-label="Previous month">‹</button><span id="dpLabel"></span><button type="button" id="dpNext" aria-label="Next month">›</button></div>
+    <div id="dpCal"></div>
+    <div id="dpGo" aria-live="polite"></div>
   </div>
 </div>
 
@@ -480,7 +492,10 @@ const BLACKOUT=[
 ];
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const offFor=k=>BLACKOUT.find(b=>k>=b.from&&k<=b.to);
+const LEAD_DAYS=2; /* 48 hours' notice */
 const today=new Date();today.setHours(0,0,0,0);const todayK=iso(today);
+const earliestK=iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()+LEAD_DAYS));
+const whyNot=k=>{const o=offFor(k);return o?o.note:k<todayK?"past":k<earliestK?"Needs 48 hours' notice":""};
 const fmt=(k,o)=>new Date(k+"T12:00").toLocaleDateString("en-US",o);
 let calStart=new Date(today.getFullYear(),today.getMonth(),1);
 const perView=()=>matchMedia("(max-width:640px)").matches?1:2;
@@ -489,19 +504,22 @@ function renderCal(){
   for(let m=0;m<n;m++){
     const first=new Date(calStart.getFullYear(),calStart.getMonth()+m,1);
     const title=first.toLocaleDateString("en-US",{month:"long",year:"numeric"});names.push(title);
+    host.insertAdjacentHTML("beforeend",monthHTML(first,title));
+  }
+  $("#calLabel").textContent=names.join(" – ");
+  $("#calPrev").disabled=calStart<=new Date(today.getFullYear(),today.getMonth(),1);
+}
+function monthHTML(first,title){
     let h=`<div class="cal"><h4>${title}</h4><div class="dow">${["S","M","T","W","T","F","S"].map(d=>`<span>${d}</span>`).join("")}</div><div class="days">`;
     for(let i=0;i<first.getDay();i++)h+=`<span></span>`;
     const len=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
     for(let d=1;d<=len;d++){
-      const k=iso(new Date(first.getFullYear(),first.getMonth(),d));const off=offFor(k);const past=k<todayK;
-      const cls=[off?"off":"",past?"past":"",k===todayK?"today":""].join(" ");
-      const label=fmt(k,{weekday:"long",month:"long",day:"numeric"})+(off?", fully booked":past?"":", open");
-      h+=(off||past)?`<span class="d ${cls}" aria-label="${label}" title="${off?off.note:""}">${d}</span>`:`<button type="button" class="d ${cls}" data-date="${k}" aria-label="${label}">${d}</button>`;
+      const k=iso(new Date(first.getFullYear(),first.getMonth(),d));const off=offFor(k);const past=k<todayK;const soon=!off&&!past&&k<earliestK;
+      const cls=[off?"off":"",past?"past":"",soon?"soon":"",k===todayK?"today":""].join(" ");
+      const label=fmt(k,{weekday:"long",month:"long",day:"numeric"})+(off?", fully booked":soon?", needs 48 hours' notice":past?"":", open");
+      h+=(off||past||soon)?`<span class="d ${cls}" aria-label="${label}" title="${off?off.note:soon?"Needs 48 hours' notice":""}">${d}</span>`:`<button type="button" class="d ${cls}" data-date="${k}" aria-label="${label}">${d}</button>`;
     }
-    host.insertAdjacentHTML("beforeend",h+`</div></div>`);
-  }
-  $("#calLabel").textContent=names.join(" – ");
-  $("#calPrev").disabled=calStart<=new Date(today.getFullYear(),today.getMonth(),1);
+    return h+`</div></div>`;
 }
 $("#calPrev").onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()-perView(),1);const min=new Date(today.getFullYear(),today.getMonth(),1);if(calStart<min)calStart=min;renderCal()};
 $("#calNext").onclick=()=>{calStart=new Date(calStart.getFullYear(),calStart.getMonth()+perView(),1);renderCal()};
@@ -509,9 +527,24 @@ addEventListener("resize",()=>{clearTimeout(window._ct);window._ct=setTimeout(re
 $("#cals").addEventListener("click",e=>{const b=e.target.closest("[data-date]");if(!b)return;$("#iDate").value=b.dataset.date;checkDate();location.hash="contact";setTimeout(()=>$("#iName").focus(),400)});
 const up=BLACKOUT.filter(b=>b.to>=todayK).sort((a,b)=>a.from<b.from?-1:1);
 $("#upList").innerHTML=up.length?up.map(b=>`<li><b>${fmt(b.from,{month:"short",day:"numeric"})}${b.to!==b.from?" – "+fmt(b.to,{month:"short",day:"numeric",year:"numeric"}):""}</b><span>${b.note}</span></li>`).join(""):`<li><span>No blackout dates coming up. Book any open day!</span></li>`;
-function checkDate(){const k=$("#iDate").value,o=k&&offFor(k);$("#iDateNote").textContent=o?`We're fully booked on that date (${o.note.split(":")[0].toLowerCase()}). Please choose another date.`:"";$("#iDate").setCustomValidity(o?"That date is fully booked.":"")}
+function checkDate(){const k=$("#iDate").value,w=k&&whyNot(k);const msg=!w?"":w==="past"?"That date has passed. Please choose another date.":w.startsWith("Needs")?"We need at least 48 hours' notice. For something sooner, call (561) 320-2281.":`We're fully booked on that date (${w.split(":")[0].toLowerCase()}). Please choose another date.`;$("#iDateNote").textContent=msg;$("#iDate").setCustomValidity(msg)}
 $("#iDate").min=todayK;$("#iDate").addEventListener("input",checkDate);
 renderCal();
+
+/* ---- Date check before checkout: Order buttons ask for the delivery date first ---- */
+let dpHref="",dpMonth=new Date(today.getFullYear(),today.getMonth(),1);
+const dpRender=()=>{const t=dpMonth.toLocaleDateString("en-US",{month:"long",year:"numeric"});$("#dpCal").innerHTML=monthHTML(dpMonth,t).replace("<h4>"+t+"</h4>","");$("#dpLabel").textContent=t;$("#dpPrev").disabled=dpMonth<=new Date(today.getFullYear(),today.getMonth(),1)};
+$("#dpPrev").onclick=()=>{dpMonth=new Date(dpMonth.getFullYear(),dpMonth.getMonth()-1,1);dpRender()};
+$("#dpNext").onclick=()=>{dpMonth=new Date(dpMonth.getFullYear(),dpMonth.getMonth()+1,1);dpRender()};
+const dpVeil=$("#dateVeil");const dpCloseFn=()=>dpVeil.classList.remove("on");
+$("#dpClose").onclick=dpCloseFn;dpVeil.addEventListener("click",e=>{if(e.target===dpVeil)dpCloseFn()});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="'+SHOP+'"]');if(!a||a.closest("#dateVeil"))return;e.preventDefault();dpHref=a.href;
+  const card=a.closest("article");const nm=card?.querySelector("h3")?.textContent||a.closest(".finder")?.querySelector("li")?.firstChild?.textContent||"";
+  $("#dpItem").textContent=nm.trim();$("#dpGo").innerHTML="";dpMonth=new Date(today.getFullYear(),today.getMonth(),1);dpRender();dpVeil.classList.add("on");$("#dpClose").focus()});
+$("#dpCal").addEventListener("click",e=>{const b=e.target.closest("[data-date]");if(!b)return;
+  $("#dpCal").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const nice=fmt(b.dataset.date,{weekday:"long",month:"long",day:"numeric"});
+  $("#dpGo").innerHTML=`<p class="dpok"><b>${nice}</b> is open. Choose this date in the "Request Delivery Date" box at checkout.</p><a class="btn" href="${dpHref}">Continue to order</a>`});
+addEventListener("keydown",e=>{if(e.key==="Escape")dpCloseFn()});
 const veil=$("#veil");let seen=false;try{seen=localStorage.getItem("oo-club-joined")==="1"||sessionStorage.getItem("oo-club")==="1"}catch(_){}
 const openPop=()=>{veil.classList.add("on");veil.querySelector("input").focus()};
 const closePop=()=>{veil.classList.remove("on");try{sessionStorage.setItem("oo-club","1")}catch(_){}};

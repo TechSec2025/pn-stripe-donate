@@ -57,8 +57,8 @@ FAQ = [
          "Match the board to your guest count: Coastal Classic Box for 2–4, Petite Palm for 4–6, Sandbar Board for 6–8 and King Tide Board for 10–12. For 30 or more guests, a custom grazing table or The Olive Cart is usually the best fit. Our board finder on the homepage suggests a size instantly."),
         ("How much charcuterie do I need per person?",
          "Our serving sizes are planned for appetizers and grazing. If the board is the main meal, plan for about one and a half times as many servings, for example a King Tide Board plus a Coastal Classic Box for 10 dinner guests. Rachael is happy to confirm the right amount for your event."),
-        ("How far in advance should I order?",  # CONFIRM exact lead time with Rachael
-         "Order as early as you can, especially for weekends, holidays and large events, which book up quickly. Grazing tables and The Olive Cart should be requested as soon as your date is set. For a last-minute order, call (561) 320-2281 and we'll do our best to make it work."),
+        ("How far in advance should I order?",  # 48 hours is stated on her live product pages
+         "We require at least 48 hours' notice for all orders. Weekends, holidays and large events book up quickly, so order as early as you can, and request grazing tables and The Olive Cart as soon as your date is set. Check our availability calendar for fully booked dates before you order."),
         ("Is there a minimum order?",
          "Petite Cups and Kids Cups have a minimum of 6 ($9 each), and Seaside Mini Boxes have a minimum of 3 ($18 each). Boards and boxes can be ordered individually."),
     ]),
@@ -100,7 +100,7 @@ FAQ = [
         ("Do you sell gift cards?",
          "Yes. Ocean & Olive gift cards from $25 to $300 are delivered digitally and can be used on any menu item, perfect for hostesses, teachers, clients and new neighbors."),
         ("Are you open over the holidays?",
-         "We are fully booked and unavailable for orders and deliveries from December 18 to January 2. We are now taking reservations for January events."),
+         "We are fully booked and unavailable for orders and deliveries from December 18 to January 2. We are now taking reservations for January events. Fully booked dates are shown on the availability calendar on our homepage, and they can't be selected at checkout."),
     ]),
 ]
 
