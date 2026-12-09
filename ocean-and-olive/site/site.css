@@ -182,3 +182,7 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
 .qa summary::after{content:"+";font:300 24px Montserrat,sans-serif;color:var(--coral);flex:none}.qa details[open] summary::after{content:"−"}
 .qa details p{margin:0 0 16px;color:var(--soft);font-size:15px}
 @media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+/* Below the opening: a soft ice-blue ground; cards stay white so they lift off it. */
+body{background:#e9f3f7}
+.strip,.planner,.events,.club{background:transparent}
+.strip,section.band+section.band{border-color:#d6e6ed}
