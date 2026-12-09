@@ -6,152 +6,171 @@
 <title>Ocean &amp; Olive Co.</title>
 <meta name="claude:search" content="A full website redesign for a Palm Beach-area charcuterie business: boards, boxes, cups, a mobile grazing cart and grazing tables. Visitors find the right board for their guest count, browse the menu with photos and order links, read customer reviews, see an Instagram gallery, send an event inquiry, join a deals list from a pop-up and ask an AI board concierge. Bright cabana-stripe styling in coral, sky blue and palm green.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: Palm Beach hostess: sunny, generous, polished, never stuffy.
-   IDEA: a beach-club cabana. Striped awnings with scalloped edges crown each chapter, like walking under the canopy to the buffet.
-   PICTURE: her own photographs, the hero board framed in a tall arch beneath the awning, with a round inset of the cups.
-   COLOUR and TYPE: white ground, coral from her logo lettering for action, cabana sky blue for bands, palm green for detail; Cormorant Garamond like her logo, Jost for reading.
-   LAYOUT: notice bar, nav, hero, board finder, tabbed menu, events, gallery, reviews, about, gifts, contact, footer; chat and pop-up float above. */
+/* VOICE: old-money Palm Beach by the sea: gracious, unhurried, polished, sunlit.
+   IDEA: a seaside estate on a calm morning. White stucco, arched windows, palms and the tide line drawing soft waves between rooms.
+   PICTURE: her photographs in tall arched windows, a fine-line palm in the margins, a monogram ring in coral.
+   COLOUR and TYPE: white and shell grounds, the palest sky blue, her coral and palm green in fine accents; Cormorant Garamond light and italic, Jost light.
+   LAYOUT: centered headings with a wave ornament, generous air, sections melting into each other through wave edges. */
 :root{color-scheme:light dark;
---bg:light-dark(#fffdfa,#10202a);--ink:light-dark(#1d3644,#eef3f5);--soft:light-dark(#536a76,#aebfc8);
---coral:light-dark(#d9725a,#ee8f77);--coralD:#b9563f;--sky:light-dark(#dcebf6,#183140);--skyS:light-dark(#a9c9e4,#2e5670);
---palm:light-dark(#566b33,#a9bf7c);--card:light-dark(#fff,#16293a);--line:light-dark(#e8e1d6,#28445a);--sand:light-dark(#f7f1e8,#142634)}
+--bg:light-dark(#fffefb,#0f1d26);--ink:light-dark(#29465a,#edf3f6);--soft:light-dark(#5a7384,#a9bdc8);
+--coral:light-dark(#df8a72,#f0a08a);--sky:light-dark(#eef5fa,#132836);--skyS:light-dark(#bcd6ea,#36617c);
+--palm:light-dark(#6f8048,#b3c58c);--card:light-dark(#fff,#15293a);--line:light-dark(#ece4d8,#27445a);--sand:light-dark(#faf6ef,#122331)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0 0 .35em}
-h1{font-size:clamp(42px,6vw,72px)}h2{font-size:clamp(34px,4.2vw,52px)}h3{font-size:25px}
-p{max-width:64ch}a{color:inherit}img{display:block;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Jost,system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:500}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .35em;letter-spacing:.005em}
+h1{font-size:clamp(46px,6.4vw,80px)}h1 em,h2 em{font-style:italic;color:var(--coral)}
+h2{font-size:clamp(36px,4.4vw,54px)}h3{font-size:27px;font-weight:500}
+p{max-width:62ch}a{color:inherit}img{display:block;max-width:100%}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
-.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}.wrap{max-width:1200px;margin:0 auto}
+.head{text-align:center;max-width:760px;margin:0 auto}.head p{margin-inline:auto}
+.head h2::after{content:"";display:block;width:92px;height:14px;margin:18px auto 0;background:var(--coral);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 14'%3E%3Cpath d='M1 7c7.5-8 15-8 22.5 0s15 8 22.5 0 15-8 22.5 0 15 8 22.5 0' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 14'%3E%3Cpath d='M1 7c7.5-8 15-8 22.5 0s15 8 22.5 0 15-8 22.5 0 15 8 22.5 0' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
 .lead{font-size:19px;color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 16px Jost,sans-serif;cursor:pointer;text-decoration:none;background:var(--coral);color:#fff;white-space:nowrap;transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-:focus-visible{outline:3px solid var(--skyS);outline-offset:2px}
-/* awning */
-.awn{height:46px;background:repeating-linear-gradient(90deg,var(--skyS) 0 28px,#fff 28px 56px);-webkit-mask:radial-gradient(28px 22px at 28px 24px,#000 98%,#0000) 0 0/56px 46px repeat-x,linear-gradient(#000 0 24px,#0000 0);mask:radial-gradient(28px 22px at 28px 24px,#000 98%,#0000) 0 0/56px 46px repeat-x,linear-gradient(#000 0 24px,#0000 0)}
-:root[data-theme=dark] .awn{background:repeating-linear-gradient(90deg,#2e5670 0 28px,#dcebf6 28px 56px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .awn{background:repeating-linear-gradient(90deg,#2e5670 0 28px,#dcebf6 28px 56px)}}
+.kick{font:italic 400 21px "Cormorant Garamond",serif;color:var(--palm);display:block;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border-radius:999px;border:0;font:400 15.5px Jost,sans-serif;letter-spacing:.04em;cursor:pointer;text-decoration:none;background:var(--coral);color:#fff;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.btn:hover{background:#d27760}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--skyS)}.btn.line:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:14.5px}
+.txt{background:none;border:0;padding:8px 0;font:400 15.5px Jost,sans-serif;color:var(--coral);text-decoration:none;border-bottom:1px solid currentColor;cursor:pointer;white-space:nowrap}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+/* flowing section edges */
+.flow{display:block;width:100%;height:clamp(40px,6vw,96px);background:var(--a)}.flow path{fill:var(--b)}
 /* notice + nav */
-.notice{background:var(--palm);color:#fff;text-align:center;font-size:14.5px;padding:8px 16px}
-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;padding:8px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.brand span{font:600 22px "Cormorant Garamond",serif;color:var(--coral);letter-spacing:.06em;white-space:nowrap}
-.links{display:flex;gap:20px}.links a{text-decoration:none;font-weight:500;padding:10px 0}.links a:hover{color:var(--coral)}
-@media(max-width:520px){nav .wrap{gap:10px}.brand img{width:40px;height:40px}.brand span{font-size:17px;letter-spacing:.03em}nav .btn.sm{padding:0 14px;font-size:14px}}
-@media(max-width:900px){.links{order:3;width:100%;overflow-x:auto;gap:18px;padding-bottom:2px}.links a{flex:none}}
+.notice{background:var(--sky);color:var(--ink);text-align:center;font-size:14.5px;padding:9px 16px;border-bottom:1px solid var(--line)}
+.notice i{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--coral)}
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding:10px max(5vw,18px);flex-wrap:wrap;max-width:1300px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.brand span{font:500 21px "Cormorant Garamond",serif;color:var(--coral);letter-spacing:.14em;white-space:nowrap}
+.links{display:flex;gap:26px}.links a{text-decoration:none;padding:10px 0;font-size:15.5px;border-bottom:1px solid transparent}.links a:hover{border-color:var(--coral)}
+@media(max-width:520px){nav .wrap{gap:10px}.brand img{width:40px;height:40px}.brand span{font-size:17px;letter-spacing:.08em}nav .btn.sm{padding:0 14px;font-size:14px}}
+@media(max-width:940px){.links{order:3;width:100%;overflow-x:auto;gap:22px}.links a{flex:none}}
 /* hero */
-.hero{background:var(--sky);position:relative}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(40px,5vw,72px)}
-.hero p{font-size:19px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
-.trust{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--soft);font-size:15px}.trust b{color:var(--coral);letter-spacing:2px}
-.frame{position:relative;max-width:520px;margin-inline:auto;width:100%}
-.arch{border-radius:260px 260px 24px 24px;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 30px 60px -20px rgba(29,54,68,.45)}
+.hero{background:linear-gradient(180deg,var(--bg) 0%,var(--sky) 100%);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,88px);align-items:center;padding:clamp(40px,6vw,88px) max(5vw,18px) clamp(20px,3vw,40px);position:relative;z-index:1}
+.hero p{font-size:19.5px;color:var(--soft)}.cta{display:flex;gap:16px 24px;flex-wrap:wrap;align-items:center;margin:30px 0 26px}
+.trust{display:flex;gap:8px 26px;flex-wrap:wrap;color:var(--soft);font-size:14.5px}.trust span{display:flex;gap:8px;align-items:center}.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.palmart{position:absolute;pointer-events:none;color:var(--palm);opacity:.16}
+.palmart.l{left:-60px;bottom:-30px;width:clamp(220px,26vw,380px)}.palmart.r{right:-40px;top:20px;width:clamp(160px,18vw,260px);transform:scaleX(-1)}
+.frame{position:relative;max-width:500px;margin-inline:auto;width:100%;padding:14px}
+.frame::before{content:"";position:absolute;inset:0;border:1px solid var(--skyS);border-radius:270px 270px 10px 10px}
+.arch{border-radius:250px 250px 6px 6px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 70px -40px rgba(41,70,90,.45)}
 .arch img{width:100%;height:100%;object-fit:cover}
-.inset{position:absolute;left:-28px;bottom:36px;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 30px rgba(29,54,68,.3)}
+.inset{position:absolute;left:-34px;bottom:48px;width:32%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--bg);box-shadow:0 16px 34px -12px rgba(41,70,90,.4)}
 .inset img{width:100%;height:100%;object-fit:cover}
-.stamp{position:absolute;right:-12px;top:18%;background:var(--coral);color:#fff;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;text-align:center;font:600 18px/1.1 "Cormorant Garamond",serif;transform:rotate(8deg);padding:10px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-width:420px}.inset{left:-8px}.stamp{right:-4px;width:96px;height:96px;font-size:16px}}
+.ring{position:absolute;right:-26px;top:12%;width:124px;height:124px;color:var(--coral);background:var(--bg);border-radius:50%;box-shadow:0 10px 30px -14px rgba(41,70,90,.35)}
+.ring svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.ring img{position:absolute;inset:30%;width:40%;height:40%;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-width:400px}.inset{left:-6px}.ring{right:-6px;width:104px;height:104px}.palmart.r{display:none}}
 /* finder */
-.finder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
-.ctrl{display:grid;gap:18px}
-.count{display:flex;align-items:center;gap:14px}
-.count button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:26px;cursor:pointer}
-.count output{font:600 64px/1 "Cormorant Garamond",serif;min-width:2.2ch;text-align:center}
-.seg{display:inline-flex;background:var(--sand);border-radius:999px;padding:4px;flex-wrap:wrap}
-.seg button{border:0;background:none;color:var(--ink);font:500 15px Jost,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
-.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--coral)}
-.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.pick img{width:100%;height:100%;object-fit:cover;min-height:260px}
-.pick .in{padding:24px;display:flex;flex-direction:column;gap:8px}
-.pick .big{font:600 40px/1 "Cormorant Garamond",serif;color:var(--coral)}
+.finder{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:44px}
+.ctrl{display:grid;gap:20px;justify-items:start}
+.count{display:flex;align-items:center;gap:18px}
+.count button{width:50px;height:50px;border-radius:50%;border:1px solid var(--skyS);background:var(--bg);color:var(--ink);font-size:24px;font-weight:300;cursor:pointer}
+.count button:hover{border-color:var(--coral);color:var(--coral)}
+.count output{font:300 76px/1 "Cormorant Garamond",serif;min-width:2.2ch;text-align:center;color:var(--coral)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap;background:var(--bg)}
+.seg button{border:0;background:none;color:var(--soft);font:400 15px Jost,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--sky);color:var(--ink)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--bg);border-radius:200px 200px 18px 18px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(41,70,90,.45);border:1px solid var(--line)}
+.pick img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.pick .in{padding:30px 28px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.pick .big{font:300 46px/1 "Cormorant Garamond",serif;color:var(--coral)}
 .pick ul{margin:4px 0 8px;padding-left:18px}
-.tip{font-size:14px;color:var(--soft)}
-@media(max-width:860px){.finder{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}.pick img{min-height:0;aspect-ratio:4/3}}
+.tip{font-size:14.5px;color:var(--soft)}
+@media(max-width:860px){.finder{grid-template-columns:minmax(0,1fr)}.ctrl{justify-items:center;text-align:center}}
+@media(max-width:560px){.pick{grid-template-columns:minmax(0,1fr);border-radius:160px 160px 18px 18px}.pick img{min-height:0;aspect-ratio:1}}
 /* menu */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
-.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 18px;min-height:44px;font:500 15.5px Jost,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px;margin-top:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--sand)}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.04)}
-.card .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{margin:0}.serves{color:var(--palm);font-weight:600;font-size:14.5px}
-.card p{margin:2px 0 0;font-size:15.5px;color:var(--soft)}
-.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
-.price{font:600 24px "Cormorant Garamond",serif;white-space:nowrap}
+.tabs{display:flex;gap:6px 28px;flex-wrap:wrap;justify-content:center;margin:34px 0 10px}
+.tabs button{border:0;border-bottom:1px solid transparent;background:none;color:var(--soft);padding:8px 2px;min-height:44px;font:italic 400 22px "Cormorant Garamond",serif;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:44px 28px;margin-top:28px}
+.card{display:flex;flex-direction:column;text-align:center}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--sand);border-radius:160px 160px 6px 6px}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.card:hover .ph img{transform:scale(1.05)}
+.card .b{padding:20px 8px 0;display:flex;flex-direction:column;gap:4px;flex:1;align-items:center}
+.card h3{margin:0}.serves{color:var(--palm);font:italic 400 18px "Cormorant Garamond",serif}
+.card p{margin:4px 0 0;font-size:15.5px;color:var(--soft)}
+.card .row{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:auto;padding-top:14px}
+.price{font:400 25px "Cormorant Garamond",serif;white-space:nowrap}
 /* events */
 .events{background:var(--sand)}
-.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
-.ev article{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.ev img{aspect-ratio:1;object-fit:cover;width:100%}.ev .b{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.ev .b .btn{margin-top:auto;align-self:flex-start}
-@media(max-width:860px){.ev{grid-template-columns:minmax(0,1fr)}.ev img{aspect-ratio:16/10}}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
+.ev article{display:flex;flex-direction:column;text-align:center;align-items:center}
+.ev img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:200px 200px 6px 6px}
+.ev .b{padding:22px 6px 0;display:flex;flex-direction:column;gap:6px;flex:1;align-items:center}.ev .b .btn,.ev .b .txt{margin-top:auto}
+@media(max-width:860px){.ev{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto}}
 /* gallery */
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:24px}
-.gal figure{flex:0 0 min(72%,280px);aspect-ratio:4/5;margin:0;border-radius:18px;overflow:hidden;scroll-snap-align:start}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:40px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(70%,290px);aspect-ratio:4/5;margin:0;border-radius:8px;overflow:hidden;scroll-snap-align:start}
+.gal figure:nth-child(odd){border-radius:150px 150px 8px 8px}
 .gal img{width:100%;height:100%;object-fit:cover}
-.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.gfoot{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+.arrows{display:flex;gap:10px}.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--skyS);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 /* reviews */
 .reviews{background:var(--sky)}
-.qs{columns:3 300px;column-gap:20px;margin-top:26px}
-.q{break-inside:avoid;background:var(--card);border-radius:20px;padding:22px 22px 18px;margin:0 0 20px}
-.q .st{color:var(--coral);letter-spacing:3px}.q p{margin:8px 0 10px}.q b{font-weight:600;color:var(--palm)}
+.qs{columns:3 300px;column-gap:34px;margin-top:44px}
+.q{break-inside:avoid;margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--skyS);text-align:center}
+.q::before{content:"\201C";display:block;font:400 64px/0.6 "Cormorant Garamond",serif;color:var(--coral);margin-top:18px}
+.q p{margin:10px auto 12px;font:italic 400 21px/1.45 "Cormorant Garamond",serif}
+.q b{font-weight:400;font-size:14.5px;color:var(--palm);letter-spacing:.04em}
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,96px);align-items:center}
 .about .arch{aspect-ratio:3/4}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about .arch{max-width:380px;margin:auto}}
 /* gifts */
-.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
-.gift{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.gift img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}.gift .b{padding:22px;display:flex;flex-direction:column;gap:8px}.gift .btn{margin-top:auto;align-self:flex-start}
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:44px}
+.gift{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:center}
+.gift img{width:100%;object-fit:cover;aspect-ratio:3/4;border-radius:140px 140px 6px 6px}.gift .b{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 @media(max-width:900px){.gifts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.gift{grid-template-columns:minmax(0,1fr)}}
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
-form{display:grid;gap:16px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px)}
+form{display:grid;gap:18px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:grid;gap:6px;font-weight:400;font-size:14.5px;color:var(--soft)}
+input,select,textarea{font:300 16px Jost,sans-serif;padding:12px 2px;border:0;border-bottom:1px solid var(--skyS);border-radius:0;background:transparent;color:var(--ink);min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
 textarea{min-height:110px;resize:vertical}
-.info p{margin:6px 0}.info a{text-decoration:none;font-weight:600;color:var(--coral)}
-.ok{background:var(--card);border:1.5px solid var(--palm);border-radius:16px;padding:14px 16px}
+.info p{margin:6px 0}.info a{text-decoration:none;color:var(--coral);font-size:19px}
+.ok{background:var(--sky);border-radius:14px;padding:14px 18px}
 @media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--ink);color:var(--bg)}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
-footer a{text-decoration:none}footer .brand span{color:#f3a58f}
-footer input{background:transparent;color:inherit;border-color:#4c6878}
-.fine{font-size:13.5px;opacity:.75;margin-top:28px}
+footer{background:var(--sand);color:var(--ink)}footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px}
+footer a{text-decoration:none}footer b{font:italic 400 21px "Cormorant Garamond",serif;color:var(--palm)}
+.fine{font-size:13.5px;color:var(--soft);margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
 /* pop + chat */
-.veil{position:fixed;inset:0;background:rgba(16,32,42,.55);display:none;place-items:center;z-index:60;padding:16px}.veil.on{display:grid}
-.pop{background:var(--bg);border-radius:26px;max-width:460px;width:100%;overflow:hidden;position:relative;max-height:calc(100vh - 32px);overflow-y:auto}
-.pop .ph{height:170px;overflow:hidden}.pop .ph img{width:100%;height:100%;object-fit:cover}
-.pop .awn{margin-top:-24px;position:relative}
-.pop .in{padding:6px 26px 26px;text-align:center}.pop form{margin-top:14px}
-.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1d3644;font-size:24px;cursor:pointer;z-index:2}
-.fab{position:fixed;right:18px;bottom:18px;z-index:50;box-shadow:0 10px 28px rgba(16,32,42,.35);background:var(--ink);color:var(--bg)}
-.fab img{width:30px;height:30px;border-radius:50%;margin-left:-10px}
-.chat{position:fixed;right:18px;bottom:80px;z-index:51;width:min(400px,calc(100vw - 36px));height:min(580px,calc(100vh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(16,32,42,.35);display:none;flex-direction:column;overflow:hidden}
+.veil{position:fixed;inset:0;background:rgba(41,70,90,.35);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:16px}.veil.on{display:grid}
+.pop{background:var(--bg);border-radius:220px 220px 20px 20px;max-width:440px;width:100%;overflow:hidden;position:relative;max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 40px 80px -30px rgba(41,70,90,.5)}
+.pop .ph{height:220px;overflow:hidden}.pop .ph img{width:100%;height:100%;object-fit:cover}
+.pop .in{padding:22px 30px 30px;text-align:center}.pop form{margin-top:14px}
+.x{position:absolute;top:50%;right:12px;transform:none;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer;z-index:2}
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;box-shadow:0 14px 34px -12px rgba(41,70,90,.5);background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.fab:hover{background:var(--sky)}
+.fab img{width:30px;height:30px;border-radius:50%;margin-left:-12px}
+.chat{position:fixed;right:20px;bottom:82px;z-index:51;width:min(400px,calc(100vw - 40px));height:min(580px,calc(100vh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -20px rgba(41,70,90,.45);display:none;flex-direction:column;overflow:hidden}
 .chat.on{display:flex}
-.chat header{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px;background:var(--sky)}
-.chat header img{width:40px;height:40px;border-radius:50%}.chat header div{flex:1;line-height:1.25}.chat header small{color:var(--soft)}
+.chat header{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px;background:var(--sky);border-bottom:1px solid var(--line)}
+.chat header img{width:40px;height:40px;border-radius:50%}.chat header div{flex:1;line-height:1.25}.chat header b{font:500 21px "Cormorant Garamond",serif}.chat header small{color:var(--soft)}
 .chat header button{background:none;border:0;color:var(--ink);font-size:26px;width:44px;height:44px;cursor:pointer}
-.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.m{padding:10px 14px;border-radius:18px;max-width:88%;white-space:pre-wrap;font-size:15.5px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{padding:10px 15px;border-radius:18px;max-width:88%;white-space:pre-wrap;font-size:15.5px}
 .m.b{background:var(--sand);align-self:flex-start;border-bottom-left-radius:6px}.m.u{background:var(--coral);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-.sugs{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px}.sugs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:14px Jost,sans-serif;cursor:pointer;min-height:38px}
-.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat form input{flex:1}
+.sugs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}.sugs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font:300 14px Jost,sans-serif;cursor:pointer;min-height:38px}
+.chat form{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}.chat form input{flex:1;min-height:44px}
 .note{font-size:13px;color:var(--soft)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph img,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph img,.btn{transition:none}.ring svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="notice" id="notice">Fully booked for the holidays: no orders or deliveries December 18 – January 2. Reserve your January events now.</div>
+<div class="notice" id="notice"><i>A note for the season:</i> fully booked December 18 – January 2. Now reserving January events.</div>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="Ocean &amp; Olive palm tree logo"><span>OCEAN &amp; OLIVE</span></a>
   <div class="links"><a href="#menu">Menu</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a></div>
@@ -159,26 +178,29 @@ footer input{background:transparent;color:inherit;border-color:#4c6878}
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="awn" aria-hidden="true"></div>
+  <svg class="palmart l" viewBox="0 0 300 400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M150 400c6-90 2-170-14-250"/><path d="M136 150c-30-40-80-50-120-30M136 150c-10-50-50-90-100-96M136 150c18-50 60-80 110-70M136 150c40-20 100-10 140 30M136 150c-40-6-90 20-110 66M136 150c30 4 70 40 76 90"/><g stroke-width="1.3"><path d="M30 118l-6 16M50 108l-4 18M72 104l0 18M94 108l4 16M114 120l6 14"/><path d="M52 62l-14 8M70 72l-16 10M88 86l-16 12M106 100l-14 12"/><path d="M200 90l8 14M176 96l6 16M158 112l4 14M226 88l10 12"/><path d="M248 156l12-10M224 146l10-14M200 142l6-16M176 144l2-16"/><path d="M50 196l16-6M66 180l14-10M86 168l12-12"/><path d="M196 214l-16-4M184 192l-16-2M170 174l-14 0"/></g><path d="M140 162c-3 6-1 12 4 14M146 156c6 2 10 8 8 14"/></svg>
+  <svg class="palmart r" viewBox="0 0 300 400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M150 400c6-90 2-170-14-250"/><path d="M136 150c-30-40-80-50-120-30M136 150c-10-50-50-90-100-96M136 150c18-50 60-80 110-70M136 150c40-20 100-10 140 30M136 150c-40-6-90 20-110 66M136 150c30 4 70 40 76 90"/><g stroke-width="1.3"><path d="M30 118l-6 16M50 108l-4 18M72 104l0 18M94 108l4 16M114 120l6 14"/><path d="M52 62l-14 8M70 72l-16 10M88 86l-16 12M106 100l-14 12"/><path d="M200 90l8 14M176 96l6 16M158 112l4 14M226 88l10 12"/><path d="M248 156l12-10M224 146l10-14M200 142l6-16M176 144l2-16"/><path d="M50 196l16-6M66 180l14-10M86 168l12-12"/><path d="M196 214l-16-4M184 192l-16-2M170 174l-14 0"/></g><path d="M140 162c-3 6-1 12 4 14M146 156c6 2 10 8 8 14"/></svg>
   <div class="wrap">
     <div>
-      <h1>Gather around something beautiful.</h1>
+      <span class="kick">Handcrafted charcuterie · Palm Beach &amp; South Florida</span>
+      <h1>Gather around something <em>beautiful.</em></h1>
       <p>Handcrafted charcuterie boards, boxes, cups and grazing tables, inspired by the relaxed luxury of Palm Beach and styled to be the centerpiece of your celebration.</p>
-      <div class="cta"><a class="btn" href="#menu">Shop the menu</a><button class="btn line" type="button" data-chat>Ask what board I need</button></div>
-      <div class="trust"><span><b>★★★★★</b> Loved by local hosts</span><span>Made in Jupiter, FL</span><span>Serving Palm Beach &amp; South Florida</span></div>
+      <div class="cta"><a class="btn" href="#menu">Shop the menu</a><button class="txt" type="button" data-chat>Ask what board I need</button></div>
+      <div class="trust"><span>Loved by local hosts</span><span>Made in Jupiter, FL</span><span>Serving Palm Beach &amp; South Florida</span></div>
     </div>
     <div class="frame">
       <div class="arch"><img src="img/hero-board.jpg" alt="Overhead charcuterie board with salami roses, berries, brie and edible flowers"></div>
       <div class="inset"><img src="img/cup.jpg" alt="Petite charcuterie cup in an Ocean &amp; Olive cup"></div>
-      <div class="stamp">Handmade for every party</div>
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width=".8"/><text fill="currentColor" style="font:italic 400 13.5px 'Cormorant Garamond',serif;letter-spacing:.8px"><textPath href="#rp">Handcrafted in Jupiter, Florida · with love ·</textPath></text></svg><img src="img/logo.jpg" alt=""></div>
     </div>
   </div>
 </header>
+<svg class="flow" style="--a:var(--sky);--b:var(--bg)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 95 480 5 720 45 S1200 95 1440 40 V100 H0z"/></svg>
 
-<section class="band" id="finder"><div class="wrap finder">
+<section class="band" id="finder" style="padding-top:clamp(24px,4vw,56px)"><div class="wrap">
+  <div class="head"><span class="kick">The board finder</span><h2>How many are you entertaining?</h2><p class="lead">Set your guest count and we'll suggest the right spread.</p></div>
+  <div class="finder">
   <div class="ctrl">
-    <h2>How many are you feeding?</h2>
-    <p class="lead">Set your guest count and we'll suggest the right spread.</p>
     <div class="count"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="gN" aria-live="polite">10</output><button type="button" id="plus" aria-label="More guests">+</button><span>guests</span></div>
     <div class="seg" role="group" aria-label="How it's being served" id="mode">
       <button type="button" data-m="app" aria-pressed="true">Appetizers</button><button type="button" data-m="meal" aria-pressed="false">The main meal</button><button type="button" data-m="mingle" aria-pressed="false">Mingling party</button>
@@ -186,43 +208,44 @@ footer input{background:transparent;color:inherit;border-color:#4c6878}
     <p class="tip">Rule of thumb: for a main meal, plan about one and a half times the appetizer servings. Rachael confirms every order personally.</p>
   </div>
   <div class="pick" id="pick" aria-live="polite"></div>
-</div></section>
+</div></div></section>
 
 <section class="band" id="menu" style="padding-top:0"><div class="wrap">
-  <h2>The menu</h2>
-  <p class="lead">Every piece is built by hand with artisan cheeses, premium cured meats, seasonal fruit and pretty finishing touches. Tap any item to order online.</p>
+  <div class="head"><span class="kick">Our selections</span><h2>The menu</h2>
+  <p class="lead">Every piece is built by hand with artisan cheeses, premium cured meats, seasonal fruit and pretty finishing touches.</p></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
+<svg class="flow" style="--a:var(--bg);--b:var(--sand)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 0 520 90 760 50 S1220 5 1440 55 V100 H0z"/></svg>
 <section class="band events" id="events"><div class="wrap">
-  <h2>Events, carts &amp; grazing tables</h2>
-  <p class="lead">Weddings, showers, corporate offsites and birthdays. Tell us your guest count and vision and we'll send a personalized quote within 24–48 hours.</p>
+  <div class="head"><span class="kick">For larger occasions</span><h2>Events, carts &amp; grazing tables</h2>
+  <p class="lead">Weddings, showers, corporate offsites and birthdays. Share your guest count and vision for a personalized quote within 24–48 hours.</p></div>
   <div class="ev">
-    <article><img src="img/olive-cart.jpg" alt="The Olive Cart, a white mobile charcuterie cart by a pool" loading="lazy"><div class="b"><h3>The Olive Cart</h3><p>Our signature mobile grazing experience, fully styled and stocked for your guests. Full experience from $495, or rent the cart alone from $250.</p><button class="btn sm" type="button" data-inq="The Olive Cart">Request a quote</button></div></article>
-    <article><img src="img/grazing-table.jpg" alt="Long grazing table overflowing with cheeses, fruit and sweets" loading="lazy"><div class="b"><h3>Grazing tables</h3><p>An abundant, custom-designed spread sized to your guest count, style and colors. Quoted per event.</p><button class="btn sm" type="button" data-inq="Grazing table">Request a quote</button></div></article>
-    <article><img src="img/letters.jpg" alt="Girl by a pool holding a charcuterie letter" loading="lazy"><div class="b"><h3>Letters &amp; numbers</h3><p>Custom charcuterie letters and numbers for birthdays, graduations and showers. $85 each.</p><a class="btn sm" href="https://www.oceanandolive.com/selections/p/charcuterie-letters-numbers">Order letters</a></div></article>
+    <article><img src="img/olive-cart.jpg" alt="The Olive Cart, a white mobile charcuterie cart by a pool" loading="lazy"><div class="b"><h3>The Olive Cart</h3><p>Our signature mobile grazing experience, fully styled and stocked for your guests. Full experience from $495, or rent the cart alone from $250.</p><button class="txt" type="button" data-inq="The Olive Cart">Request a quote</button></div></article>
+    <article><img src="img/grazing-table.jpg" alt="Long grazing table overflowing with cheeses, fruit and sweets" loading="lazy"><div class="b"><h3>Grazing tables</h3><p>An abundant, custom-designed spread sized to your guest count, style and colors. Quoted per event.</p><button class="txt" type="button" data-inq="Grazing table">Request a quote</button></div></article>
+    <article><img src="img/letters.jpg" alt="Girl by a pool holding a charcuterie letter" loading="lazy"><div class="b"><h3>Letters &amp; numbers</h3><p>Custom charcuterie letters and numbers for birthdays, graduations and showers. $85 each.</p><a class="txt" href="https://www.oceanandolive.com/selections/p/charcuterie-letters-numbers">Order letters</a></div></article>
   </div>
 </div></section>
 
+<svg class="flow" style="--a:var(--sand);--b:var(--bg)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 95 480 5 720 45 S1200 95 1440 40 V100 H0z"/></svg>
 <section class="band" id="gallery"><div class="wrap">
-  <div class="ghead">
-    <div><h2>Fresh from the board</h2><p class="lead">New boards, behind-the-scenes and first looks at seasonal specials on <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a>.</p></div>
-    <div class="arrows"><button type="button" id="prev" aria-label="Previous photos">‹</button><button type="button" id="next" aria-label="Next photos">›</button></div>
-  </div>
+  <div class="head"><span class="kick">@ocean.and.oliveco</span><h2>Fresh from the board</h2><p class="lead">New boards, behind-the-scenes and first looks at seasonal specials on Instagram.</p></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
-  <a class="btn" href="https://www.instagram.com/ocean.and.oliveco/">Follow on Instagram</a>
+  <div class="gfoot"><div class="arrows"><button type="button" id="prev" aria-label="Previous photos">‹</button><button type="button" id="next" aria-label="Next photos">›</button></div><a class="btn line" href="https://www.instagram.com/ocean.and.oliveco/">Follow on Instagram</a></div>
 </div></section>
 
+<svg class="flow" style="--a:var(--bg);--b:var(--sky)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 0 520 90 760 50 S1220 5 1440 55 V100 H0z"/></svg>
 <section class="band reviews" id="reviews"><div class="wrap">
-  <h2>Kind words from our customers</h2>
+  <div class="head"><span class="kick">Kind words</span><h2>From our guests</h2></div>
   <div class="qs" id="qs"></div>
 </div></section>
 
+<svg class="flow" style="--a:var(--sky);--b:var(--bg)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 95 480 5 720 45 S1200 95 1440 40 V100 H0z"/></svg>
 <section class="band" id="about"><div class="wrap about">
   <div class="arch"><img src="img/rachael.jpg" alt="Rachael Keefer on the beach" loading="lazy"></div>
   <div>
-    <h2>The heart behind the board</h2>
+    <span class="kick">Meet the hostess</span><h2>The heart behind the <em>board</em></h2>
     <p class="lead">Meet Rachael Keefer: wife, mother of four and a natural hostess.</p>
     <p>What began as a love of entertaining family and friends has grown into a passion for designing charcuterie that makes gatherings feel special. For Rachael, each board is an expression of care, creativity and hospitality. Entertaining has always been her love language.</p>
     <p>With an eye for detail and a warm, artistic touch, she blends fresh ingredients, vibrant colors and thoughtful pairings into boards for every kind of event, from intimate date nights to lively celebrations across Palm Beach and South Florida.</p>
@@ -230,17 +253,19 @@ footer input{background:transparent;color:inherit;border-color:#4c6878}
   </div>
 </div></section>
 
-<section class="band events" id="gifts" style="background:var(--sand)"><div class="wrap">
-  <h2>Gifts &amp; the Coastal Grazing Club</h2>
+<svg class="flow" style="--a:var(--bg);--b:var(--sand)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 0 520 90 760 50 S1220 5 1440 55 V100 H0z"/></svg>
+<section class="band events" id="gifts"><div class="wrap">
+  <div class="head"><span class="kick">Thoughtful gifting</span><h2>Gifts &amp; the Coastal Grazing Club</h2></div>
   <div class="gifts">
-    <div class="gift"><img src="img/gift-card.jpg" alt="Ocean &amp; Olive gift card" loading="lazy"><div class="b"><h3>Gift cards</h3><p>For hostesses, teachers, clients and new neighbors. Delivered digitally and good on anything on the menu. $25 to $300.</p><a class="btn sm" href="https://www.oceanandolive.com/selections/p/ocean-olive-gift-card">Give a gift card</a></div></div>
-    <div class="gift"><img src="img/boat-friends.jpg" alt="Friends sharing a board on a boat" loading="lazy"><div class="b"><h3>Coastal Grazing Club tee</h3><p>Cheese. Wine. Good times. Welcome to the club. Soft, relaxed-fit cotton in six colors.</p><a class="btn sm" href="https://www.oceanandolive.com/coastal-grazing-club/p/the-coastal-grazing-club-tee">Shop the tee · $34</a></div></div>
+    <div class="gift"><img src="img/gift-card.jpg" alt="Ocean &amp; Olive gift card" loading="lazy"><div class="b"><h3>Gift cards</h3><p>For hostesses, teachers, clients and new neighbors. Delivered digitally and good on anything on the menu. $25 to $300.</p><a class="txt" href="https://www.oceanandolive.com/selections/p/ocean-olive-gift-card">Give a gift card</a></div></div>
+    <div class="gift"><img src="img/boat-friends.jpg" alt="Friends sharing a board on a boat" loading="lazy"><div class="b"><h3>Coastal Grazing Club tee</h3><p>Cheese. Wine. Good times. Welcome to the club. Soft, relaxed-fit cotton in six colors.</p><a class="txt" href="https://www.oceanandolive.com/coastal-grazing-club/p/the-coastal-grazing-club-tee">Shop the tee · $34</a></div></div>
   </div>
 </div></section>
 
+<svg class="flow" style="--a:var(--sand);--b:var(--bg)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 95 480 5 720 45 S1200 95 1440 40 V100 H0z"/></svg>
 <section class="band" id="contact"><div class="wrap contact">
   <div class="info">
-    <h2>Let's plan something beautiful</h2>
+    <span class="kick">Inquiries</span><h2>Let's plan something <em>beautiful</em></h2>
     <p class="lead">Share a few details about your occasion and Rachael will be in touch as soon as possible.</p>
     <p><a href="tel:+15613202281">(561) 320-2281</a></p>
     <p><a href="mailto:inquiries@oceanandolive.com">inquiries@oceanandolive.com</a></p>
@@ -256,20 +281,20 @@ footer input{background:transparent;color:inherit;border-color:#4c6878}
   </form>
 </div></section>
 
+<svg class="flow" style="--a:var(--bg);--b:var(--sand)" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C300 0 520 90 760 50 S1220 5 1440 55 V100 H0z"/></svg>
 <footer class="band"><div class="wrap">
   <div><a class="brand" href="#top"><img src="img/logo.jpg" alt=""><span>OCEAN &amp; OLIVE</span></a><p>Handcrafted charcuterie for life's special moments.</p></div>
   <div><b>Visit</b><p>Jupiter, Florida 33458<br>(561) 320-2281<br>inquiries@oceanandolive.com</p></div>
   <div><b>Follow</b><p><a href="https://www.instagram.com/ocean.and.oliveco/">Instagram</a><br><a href="https://www.facebook.com/people/Ocean-Olive/61586496460000/">Facebook</a></p></div>
   <div><b>Exclusive deals</b><p>Subscriber-only offers and first dibs on holiday dates.</p><button class="btn sm" type="button" id="openPop">Join the list</button></div>
-</div><div class="wrap fine">© Ocean &amp; Olive Co. · Website redesign preview</div></footer>
+</div><div class="wrap fine" style="display:block">© Ocean &amp; Olive Co. · Jupiter, Florida · Website redesign preview</div></footer>
 
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="pop">
     <button class="x" type="button" id="closePop" aria-label="Close">×</button>
     <div class="ph"><img src="img/petite-palm-beach.jpg" alt=""></div>
-    <div class="awn" aria-hidden="true"></div>
     <div class="in">
-      <h2 id="popT" style="font-size:38px">Join the Coastal Grazing Club</h2>
+      <span class="kick">Members receive first dibs</span><h2 id="popT" style="font-size:38px">Join the Coastal Grazing Club</h2>
       <p>Be first to hear about subscriber-only deals, new seasonal boards and openings on busy holiday weekends.</p>
       <form id="popForm"><input type="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email"><button class="btn" type="submit">Count me in</button></form>
       <div id="popOk" aria-live="polite"></div>
@@ -328,7 +353,7 @@ $("#tabs").innerHTML=cats.map(c=>`<button type="button" role="tab" aria-selected
 function drawMenu(){
   $("#grid").innerHTML=MENU.filter(m=>m.cat===cat).map(m=>`<article class="card"><div class="ph"><img src="img/${m.img}.jpg" alt="${esc(m.name)}" loading="lazy"></div><div class="b">
   <span class="serves">${serves(m)}</span><h3>${esc(m.name)}</h3><p>${esc(m.d)}</p>
-  <div class="row"><span class="price">${priceTxt(m)}</span><a class="btn sm" href="${SHOP+m.url}">Order</a></div></div></article>`).join("");
+  <div class="row"><span class="price">${priceTxt(m)}</span><a class="txt" href="${SHOP+m.url}">Order</a></div></div></article>`).join("");
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.textContent===cat));
 }
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){cat=b.textContent;drawMenu()}};
@@ -352,7 +377,7 @@ function drawPick(){
   $("#pick").innerHTML=`<img src="img/${s.img}.jpg" alt=""><div class="in"><span class="serves">Our suggestion</span>
   <ul>${s.items.map(([t,m])=>`<li><b>${esc(t)}</b>${m?` <span class="tip">(${serves(m)})</span>`:""}</li>`).join("")}</ul>
   ${s.total!=null?`<div class="big">$${s.total}</div>`:""}<p class="tip">${esc(s.why)}</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">${s.items[0][1]?`<a class="btn sm" href="${SHOP+s.items[0][1].url}">Order this</a>`:`<button class="btn sm" type="button" data-inq="${esc(s.items[0][0])}">Request a quote</button>`}<button class="btn sm line" type="button" data-chat>Ask a question</button></div></div>`;
+  <div style="display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center;margin-top:10px">${s.items[0][1]?`<a class="btn sm" href="${SHOP+s.items[0][1].url}">Order this</a>`:`<button class="btn sm" type="button" data-inq="${esc(s.items[0][0])}">Request a quote</button>`}<button class="txt" type="button" data-chat>Ask a question</button></div></div>`;
 }
 $("#minus").onclick=()=>{n=Math.max(1,n-1);drawPick()};$("#plus").onclick=()=>{n=Math.min(200,n+(n>=30?5:1));drawPick()};
 $("#mode").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawPick()};
@@ -365,7 +390,7 @@ $("#prev").onclick=()=>gal.scrollBy({left:-step(),behavior:"smooth"});$("#next")
 gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()});
 
 /* reviews */
-$("#qs").innerHTML=REVIEWS.map(([t,a])=>`<figure class="q"><div class="st" aria-label="5 stars">★★★★★</div><p>${esc(t)}</p><b>${esc(a)}</b></figure>`).join("");
+$("#qs").innerHTML=REVIEWS.map(([t,a])=>`<figure class="q"><p>${esc(t)}</p><b>${esc(a)}</b></figure>`).join("");
 
 /* inquiry */
 document.addEventListener("click",e=>{const q=e.target.closest("[data-inq]");if(!q)return;const v=q.dataset.inq;const sel=$("#iType");
