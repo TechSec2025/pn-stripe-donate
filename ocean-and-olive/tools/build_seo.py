@@ -228,9 +228,9 @@ FAQ_PAGE = """<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-.fhero{{position:relative;overflow:hidden;background:transparent}}
-.fhero::before{{display:none}}
-.fhero::after{{content:"";position:absolute;inset:0;background:rgba(255,253,252,.35)}}
+.fhero{{position:relative;overflow:hidden;background:var(--aqua)}}
+.fhero::before{{content:"";position:absolute;inset:0;background:url(img/palms.jpg) center 45%/cover;opacity:.3}}
+.fhero::after{{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--bg) 93%,transparent),color-mix(in srgb,var(--bg) 70%,transparent))}}
 .fhero .wrap{{position:relative;z-index:1;padding:clamp(32px,4vw,56px) max(4vw,16px)}}
 .crumb{{font-size:13px;color:var(--soft)}}.crumb a{{text-decoration:none;color:var(--coralD)}}
 .fsearch{{max-width:560px;margin-top:18px}}
