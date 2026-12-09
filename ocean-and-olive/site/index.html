@@ -211,7 +211,7 @@
 <!-- seo:end -->
 </head>
 <body>
-<div class="top"><div class="wrap"><span><b>Fully booked Dec 18 – Jan 2.</b> Now reserving January events.</span><span><a href="tel:+15613202281">(561) 320-2281</a> · <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a></span></div></div>
+<div class="top"><div class="wrap"><span><b>Fully booked Dec 18 – Jan 2.</b> Now reserving January events.</span><span><button type="button" class="specials" data-club>Get subscriber specials</button> · <a href="tel:+15613202281">(561) 320-2281</a><span class="ig"> · <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a></span></span></div></div>
 <nav><div class="wrap">
   <div class="links l"><a href="#menu">Menu</a><a href="#quality">Our ingredients</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="faq.html">FAQ</a></div>
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="Ocean &amp; Olive Charcuterie"><span>Ocean &amp; Olive</span></a>
@@ -357,9 +357,9 @@
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="pop">
     <button class="x" type="button" id="closePop" aria-label="Close">×</button>
-    <img src="img/coastal-classic.jpg" alt="">
+    <figure class="popimg"><img src="img/coastal-classic.jpg" alt="Ocean &amp; Olive Coastal Classic Box tied with a pink ribbon"><figcaption>The Coastal Classic Box</figcaption></figure>
     <div class="in">
-      <span class="kick">The Coastal Grazing Club</span>
+      <span class="kick">Subscriber specials</span>
       <h2 id="popT">Something <span class="script">sweet</span> for your inbox</h2>
       <ul><li>Subscriber-only deals and offers</li><li>First dibs on holiday and weekend dates</li><li>New seasonal boards before anyone else</li></ul>
       <form id="popForm"><input type="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email"><button class="btn" type="submit">Join the club</button></form>
@@ -457,12 +457,13 @@ $("#inq").addEventListener("submit",e=>{e.preventDefault();$("#iOk").innerHTML=`
 document.querySelectorAll(".club-form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.nextElementSibling.innerHTML=`<p class="tip">You're on the list! (Preview only: the live site saves this to her mailing list.)</p>`}));
 
 /* popup */
-const veil=$("#veil");let seen=false;try{seen=localStorage.getItem("oo-club")==="1"}catch(_){}
+const veil=$("#veil");let seen=false;try{seen=localStorage.getItem("oo-club-joined")==="1"||sessionStorage.getItem("oo-club")==="1"}catch(_){}
 const openPop=()=>{veil.classList.add("on");veil.querySelector("input").focus()};
-const closePop=()=>{veil.classList.remove("on");try{localStorage.setItem("oo-club","1")}catch(_){}};
-if(!seen)setTimeout(()=>{if(!$("#chat").classList.contains("on"))openPop()},10000);
+const closePop=()=>{veil.classList.remove("on");try{sessionStorage.setItem("oo-club","1")}catch(_){}};
+document.addEventListener("click",e=>{if(e.target.closest("[data-club]"))openPop()});
+if(!seen)setTimeout(()=>{if(!$("#chat").classList.contains("on"))openPop()},5000);
 $("#closePop").onclick=closePop;veil.addEventListener("click",e=>{if(e.target===veil)closePop()});
-$("#popForm").addEventListener("submit",e=>{e.preventDefault();$("#popOk").innerHTML=`<p class="ok">Welcome to the club! (Design preview: on the live site this saves the email to her mailing list.)</p>`;try{localStorage.setItem("oo-club","1")}catch(_){}});
+$("#popForm").addEventListener("submit",e=>{e.preventDefault();$("#popOk").innerHTML=`<p class="ok">Welcome to the club! (Design preview: on the live site this saves the email to her mailing list.)</p>`;try{localStorage.setItem("oo-club-joined","1")}catch(_){}});
 
 /* concierge */
 const chat=$("#chat"),log=$("#log"),hist=[];let sample=null,busy=false;

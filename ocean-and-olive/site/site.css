@@ -156,10 +156,10 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
 /* popup + chat */
 .veil{position:fixed;inset:0;background:rgba(255,253,252,.6);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:16px}.veil.on{display:grid}
 .pop{background:var(--bg);border-radius:6px;max-width:760px;width:100%;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-height:calc(100vh - 32px);box-shadow:0 40px 80px -30px rgba(54,68,78,.55)}
-.pop>img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.popimg{margin:0;position:relative;background:#f6f1ee;min-height:340px}.popimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.popimg figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#36444e;font:italic 400 14px "Playfair Display",serif;padding:4px 10px;border-radius:2px}
 .pop .in{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
 .pop ul{padding-left:18px;margin:0 0 14px;font-size:14.5px}
-@media(max-width:640px){.pop{grid-template-columns:minmax(0,1fr)}.pop>img{min-height:0;height:150px}.pop .in{padding:22px}}
+@media(max-width:640px){.pop{grid-template-columns:minmax(0,1fr)}.popimg{min-height:0;height:210px}.pop .in{padding:22px}}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#36444e;font-size:24px;cursor:pointer;z-index:2}
 .fab{position:fixed;right:18px;bottom:18px;z-index:50;box-shadow:0 14px 30px -10px rgba(54,68,78,.5);border-radius:999px}
 .fab img{width:28px;height:28px;border-radius:50%;margin-left:-12px;background:#fff}
@@ -186,3 +186,5 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
 body{background:#e9f3f7}
 .strip,.planner,.events,.club{background:transparent}
 .strip,section.band+section.band{border-color:#d6e6ed}
+.specials{background:none;border:0;padding:0;font:inherit;color:var(--coralD);font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media(max-width:520px){.top .ig{display:none}}
