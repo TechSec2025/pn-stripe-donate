@@ -187,7 +187,7 @@ body{background:#e9f3f7}
 .strip,.planner,.events,.club{background:transparent}
 .strip,section.band+section.band{border-color:#d6e6ed}
 .specials{background:none;border:0;padding:0;font:inherit;color:var(--coralD);font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-@media(max-width:520px){.top .ig{display:none}}
+@media(max-width:520px){.top-ig{display:none}}
 /* Availability calendar */
 .avail{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .legend{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
