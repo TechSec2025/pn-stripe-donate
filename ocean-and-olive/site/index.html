@@ -213,9 +213,9 @@
 <body>
 <div class="top"><div class="wrap"><span><a href="#availability"><b>Fully booked Dec 18 – Jan 2.</b> Now reserving January events.</a></span><span><button type="button" class="specials" data-club>Get subscriber specials</button> · <a href="tel:+15613202281">(561) 320-2281</a><span class="top-ig"> · <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a></span></span></div></div>
 <nav><div class="wrap">
-  <div class="links l"><a href="#menu">Menu</a><a href="#quality">Our ingredients</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="faq.html">FAQ</a></div>
+  <div class="links l"><a href="#menu">Menu</a><a class="mob" href="#availability">Availability</a><a href="#quality">Our ingredients</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="faq.html">FAQ</a></div>
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="Ocean &amp; Olive Charcuterie"><span>Ocean &amp; Olive</span></a>
-  <div class="links r"><a href="#contact">Contact</a><a class="btn sm" href="#menu">Order now</a></div>
+  <div class="links r"><a href="#availability">Availability</a><a href="#contact">Contact</a><a class="btn sm" href="#menu">Order now</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -224,6 +224,7 @@
     <h1>Gather around something <span class="script">beautiful</span></h1>
     <p class="lead">Abundant boards, petite cups and full grazing tables, styled by hand with artisan cheeses, premium cured meats and the freshest seasonal fruit, then finished with flowers and Palm Beach charm.</p>
     <div class="cta"><a class="btn" href="#menu">Shop the menu</a><button class="btn line" type="button" data-chat>Ask our board concierge</button></div>
+    <a class="nextopen" href="#availability"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg><span>Next available: <b id="nextOpen">…</b></span><span class="see">See calendar</span></a>
     <div class="facts"><div><b>From $9</b><span>petite cups for every guest</span></div><div><b>2 to 100+</b><span>date nights to weddings</span></div><div><b>24–48 hr</b><span>event quotes returned</span></div></div>
   </div>
   <div class="collage">
@@ -266,6 +267,22 @@
       <div class="step"><i>2</i><div><h3>Order online or inquire</h3><p>Boards, boxes and cups check out in minutes. Grazing tables and the Olive Cart get a personal quote within 24–48 hours.</p></div></div>
       <div class="step"><i>3</i><div><h3>We style it fresh for you</h3><p>Hand-built for your date and delivered with care, so all you do is enjoy your guests.</p></div></div>
     </div>
+  </div>
+</div></section>
+
+<section class="band" id="availability"><div class="wrap avail">
+  <div>
+    <span class="kick">Plan ahead</span>
+    <h2>Check our <em>availability</em></h2>
+    <p>Every board is handmade to order, so dates fill up, especially around holidays and wedding season. Dates in coral are fully booked, and every order needs at least 48 hours' notice. Tap any open date to start your inquiry.</p>
+    <ul class="legend"><li><i class="k-open"></i>Open for orders</li><li><i class="k-off"></i>Fully booked</li><li><i class="k-soon"></i>Within 48 hours</li><li><i class="k-today"></i>Today</li></ul>
+    <h3 class="upT">Upcoming blackout dates</h3>
+    <ul class="uplist" id="upList"></ul>
+    <p class="tip">Don't see your date? Call or text <a href="tel:+15613202281">(561) 320-2281</a> and Rachael will do her best to fit you in.</p>
+  </div>
+  <div class="calbox">
+    <div class="calnav"><button type="button" id="calPrev" aria-label="Previous months">‹</button><span id="calLabel" aria-live="polite"></span><button type="button" id="calNext" aria-label="Next months">›</button></div>
+    <div class="cals" id="cals"></div>
   </div>
 </div></section>
 
@@ -326,22 +343,6 @@
 <details><summary><h3>Do you do grazing tables for weddings and large events?</h3></summary><p>Yes. We design custom grazing tables for weddings, showers, birthdays and corporate events around your guest count, style and colors. Send your event details through our inquiry form and we&#x27;ll reply within 24–48 hours with availability and a personalized quote.</p></details>
 <details><summary><h3>Do you deliver?</h3></summary><p>Yes, we deliver to homes, venues and offices in Palm Beach and the surrounding South Florida area. Delivery details are confirmed when you order; if you&#x27;re unsure whether we reach your location, call (561) 320-2281.</p></details>
 <!-- faq-teaser:end -->
-  </div>
-</div></section>
-
-<section class="band" id="availability"><div class="wrap avail">
-  <div>
-    <span class="kick">Plan ahead</span>
-    <h2>Check our <em>availability</em></h2>
-    <p>Every board is handmade to order, so dates fill up, especially around holidays and wedding season. Dates in coral are fully booked, and every order needs at least 48 hours' notice. Tap any open date to start your inquiry.</p>
-    <ul class="legend"><li><i class="k-open"></i>Open for orders</li><li><i class="k-off"></i>Fully booked</li><li><i class="k-soon"></i>Within 48 hours</li><li><i class="k-today"></i>Today</li></ul>
-    <h3 class="upT">Upcoming blackout dates</h3>
-    <ul class="uplist" id="upList"></ul>
-    <p class="tip">Don't see your date? Call or text <a href="tel:+15613202281">(561) 320-2281</a> and Rachael will do her best to fit you in.</p>
-  </div>
-  <div class="calbox">
-    <div class="calnav"><button type="button" id="calPrev" aria-label="Previous months">‹</button><span id="calLabel" aria-live="polite"></span><button type="button" id="calNext" aria-label="Next months">›</button></div>
-    <div class="cals" id="cals"></div>
   </div>
 </div></section>
 
@@ -530,6 +531,7 @@ $("#upList").innerHTML=up.length?up.map(b=>`<li><b>${fmt(b.from,{month:"short",d
 function checkDate(){const k=$("#iDate").value,w=k&&whyNot(k);const msg=!w?"":w==="past"?"That date has passed. Please choose another date.":w.startsWith("Needs")?"We need at least 48 hours' notice. For something sooner, call (561) 320-2281.":`We're fully booked on that date (${w.split(":")[0].toLowerCase()}). Please choose another date.`;$("#iDateNote").textContent=msg;$("#iDate").setCustomValidity(msg)}
 $("#iDate").min=todayK;$("#iDate").addEventListener("input",checkDate);
 renderCal();
+{let d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+LEAD_DAYS);for(let i=0;i<400&&whyNot(iso(d));i++)d.setDate(d.getDate()+1);$("#nextOpen").textContent=fmt(iso(d),{weekday:"long",month:"short",day:"numeric"});}
 
 /* ---- Date check before checkout: Order buttons ask for the delivery date first ---- */
 let dpHref="",dpMonth=new Date(today.getFullYear(),today.getMonth(),1);

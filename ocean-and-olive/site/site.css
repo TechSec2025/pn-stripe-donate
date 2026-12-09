@@ -215,3 +215,10 @@ button.d{cursor:pointer}button.d:hover,button.d:focus-visible{background:var(--b
 .dpick h2{font-size:30px;margin-bottom:4px}.dpick .tip{margin:0 0 12px;font-size:14px}
 .dpok{background:var(--blush);border-radius:4px;padding:10px 14px;font-size:14px;margin:14px 0 12px}
 #dpGo .btn{width:100%}
+.nextopen{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);text-decoration:none;font-size:14px;color:var(--ink);box-shadow:0 10px 24px -18px rgba(54,68,78,.5);transition:border-color .2s,background .2s}
+.nextopen svg{color:var(--coral);flex:none}.nextopen b{font-weight:500;color:var(--coralD)}
+.nextopen .see{font-size:12.5px;letter-spacing:.06em;color:var(--sage);font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
+.nextopen:hover{border-color:var(--coral);background:#fff}
+#availability{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+@media(min-width:901px){.links.l a.mob{display:none}}
+@media(max-width:460px){.nextopen .see{display:none}.nextopen{font-size:13.5px}}
