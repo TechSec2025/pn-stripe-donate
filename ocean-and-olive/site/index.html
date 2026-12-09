@@ -4,193 +4,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>Ocean &amp; Olive Co.</title>
+<title>Ocean &amp; Olive Co. | Charcuterie Boards &amp; Grazing Tables in Palm Beach, FL</title>
 <meta name="claude:search" content="A feminine, elegant website redesign for a Palm Beach-area charcuterie business: boards, boxes, cups, a mobile grazing cart and grazing tables. A soft palm-and-ocean photo washes behind the opening; visitors read about ingredient quality, find the right board for their guest count, browse the full menu with order links, read reviews, send an event inquiry, join a deals list and ask an AI board concierge. Blush, pale aqua, coral and gold on white.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE: feminine, gracious Palm Beach elegance; warm and inviting, full of useful detail.
-   IDEA: a sunlit Palm Beach boutique: palm-and-ocean light washing through sheer curtains onto a beautifully set table.
-   PICTURE: her own palm-and-sea photograph as a translucent wash behind the opening, with a crisp collage of her boards in front.
-   COLOUR and TYPE: white, blush and pale aqua grounds; her coral for action, sage for detail, fine gold hairlines; Playfair Display, Pinyon Script accents, Montserrat text.
-   LAYOUT: compact and information-rich: hero with collage and quick facts, ingredient promise, finder plus how-to-order, full menu, events, reviews, story, Instagram grid, gifts, contact. */
-:root{color-scheme:light;
---bg:light-dark(#fffdfc,#14191d);--ink:light-dark(#36444e,#f1ecea);--soft:light-dark(#66737c,#b9b3b1);
---coral:light-dark(#dd8a74,#f0a38f);--coralD:light-dark(#c9705a,#f5b4a3);--blush:light-dark(#fcf1ee,#221c1d);--aqua:light-dark(#eef7f7,#16252a);
---sage:light-dark(#7d8f62,#b2c39a);--gold:light-dark(#c9a46a,#d9b984);--card:light-dark(#fff,#1b2227);--line:light-dark(#efe3dd,#2c3439)}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
-b,strong{font-weight:500}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(38px,5vw,62px)}h2{font-size:clamp(30px,3.4vw,42px)}h3{font-size:21px}
-h1 em,h2 em{font-style:italic;color:var(--coral)}
-.script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--coral);font-size:1.25em;line-height:.9}
-p{max-width:64ch;margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}
-html{scroll-padding-top:90px;scroll-behavior:smooth}
-.band{padding:clamp(40px,5vw,72px) max(4vw,16px)}
-section.band+section.band{border-top:1px solid var(--line)}
-.band>.wrap{position:relative}.wrap{max-width:1220px;margin:0 auto}
-.kick{display:block;font:italic 400 17px "Playfair Display",serif;color:var(--sage);margin-bottom:4px}
-.lead{font-size:17.5px;color:var(--soft)}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:12px 30px;flex-wrap:wrap;margin-bottom:24px}.sh>div{max-width:680px}.sh p{margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:3px;border:0;font:500 13.5px Montserrat,sans-serif;letter-spacing:.08em;cursor:pointer;text-decoration:none;background:var(--coral);color:#fff;white-space:nowrap;transition:background .2s}
-.btn:hover{background:var(--coralD)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}.btn.line:hover{background:var(--blush)}
-.btn.sm{min-height:44px;padding:0 16px;font-size:12.5px}
-:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-/* top bar + nav */
-.top{background:var(--blush);font-size:13px;color:var(--soft)}
-.top .wrap{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:7px max(4vw,16px)}.top a{text-decoration:none}.top b{color:var(--coral);font-weight:500}
-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:8px max(4vw,16px)}
-.links{display:flex;gap:22px;flex-wrap:wrap}.links a{text-decoration:none;font-size:13px;font-weight:400;letter-spacing:.06em;padding:10px 0}.links a:hover{color:var(--coral)}
-.links.r{justify-content:flex-end;align-items:center}
-.brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
-.brand img{width:58px;height:58px;border-radius:50%;object-fit:cover}
-.brand span{display:none;font:400 19px "Playfair Display",serif;color:var(--coral);letter-spacing:.08em;white-space:nowrap}
-@media(max-width:900px){nav .wrap{grid-template-columns:minmax(0,1fr) auto}.brand{flex-direction:row;gap:10px;order:-1;justify-self:start}.brand span{display:block}.brand img{width:44px;height:44px}
- .links.l{grid-column:1/-1;order:3;overflow-x:auto;flex-wrap:nowrap;gap:18px}.links.l a{flex:none}.links.r a:not(.btn){display:none}}
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--aqua)}
-.hero::before{content:"";position:absolute;inset:0;background:url(img/palms.jpg) center 40%/cover no-repeat;opacity:.34}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 48%,color-mix(in srgb,var(--blush) 30%,transparent) 100%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,4.5vw,64px) max(4vw,16px)}
-.hero p.lead{font-size:18px;color:var(--ink)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 24px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent);padding-top:18px}
-.facts b{display:block;font:400 26px "Playfair Display",serif;color:var(--coral);white-space:nowrap}.facts span{font-size:13px;color:var(--soft);line-height:1.4;display:block}
-.collage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px;height:clamp(380px,40vw,520px)}
-.collage figure{margin:0;overflow:hidden;border-radius:4px;position:relative;box-shadow:0 18px 40px -22px rgba(54,68,78,.45)}
-.collage figure:first-child{grid-row:1/3}
-.collage img{width:100%;height:100%;object-fit:cover}
-.collage figcaption{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,#fff 90%,transparent);color:#36444e;font:italic 400 14px "Playfair Display",serif;padding:4px 10px;border-radius:2px}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.collage{height:clamp(300px,70vw,440px)}}
-@media(max-width:480px){.facts b{font-size:21px}}
-/* promise strip */
-.strip{background:var(--bg);border-bottom:1px solid var(--line)}
-.strip .wrap{display:flex;justify-content:center;gap:6px 0;flex-wrap:wrap;padding:14px max(4vw,16px);font:italic 400 16px "Playfair Display",serif;color:var(--soft)}
-.strip span{display:inline-flex;align-items:center}.strip span+span::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);margin:0 18px}
-/* quality */
-.quality{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.qpics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.qpics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}.qpics img:nth-child(2){margin-top:36px}
-.ing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px;margin-top:20px}
-.ing div{border-top:1px solid var(--line);padding-top:12px}.ing h3{font-size:18.5px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
-.ing h3::before{content:"";width:7px;height:7px;background:var(--coral);transform:rotate(45deg);flex:none}
-.ing p{font-size:14.5px;color:var(--soft);margin:0}
-@media(max-width:880px){.quality{grid-template-columns:minmax(0,1fr)}.qpics{order:2}}
-@media(max-width:520px){.ing{grid-template-columns:minmax(0,1fr)}}
-/* finder + steps */
-.planner{background:var(--bg)}
-.pl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,3vw,40px)}
-.finder{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;box-shadow:0 20px 50px -34px rgba(54,68,78,.5)}
-.count{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-.count button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
-.count output{font:400 52px/1 "Playfair Display",serif;min-width:2ch;text-align:center;color:var(--coral)}
-.seg{display:grid;gap:6px}
-.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px Montserrat,sans-serif;padding:8px 14px;border-radius:3px;cursor:pointer;min-height:44px;text-align:left}
-.seg button[aria-pressed=true]{border-color:var(--coral);background:var(--blush);color:var(--coralD);font-weight:500}
-.pick img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;margin-bottom:12px}
-.pick ul{margin:4px 0 6px;padding-left:18px}.pick .big{font:400 34px "Playfair Display",serif;color:var(--coral)}
-.tip{font-size:13px;color:var(--soft)}
-.steps{display:grid;gap:14px;align-content:center}
-.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.step i{font:400 40px/1 "Pinyon Script",cursive;color:var(--coral);font-style:normal;text-align:center}
-.step h3{font-size:18px;margin:2px 0}.step p{font-size:14.5px;color:var(--soft);margin:0}
-@media(max-width:980px){.pl{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.finder{grid-template-columns:minmax(0,1fr)}}
-/* menu */
-.cat{display:flex;align-items:baseline;gap:16px;margin:30px 0 14px}.cat h3{font-size:24px;margin:0;white-space:nowrap}.cat::after{content:"";flex:1;height:1px;background:var(--line)}
-#menuList>.cat:first-child{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{aspect-ratio:4/3;overflow:hidden;position:relative}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.card:hover .ph img{transform:scale(1.04)}
-.tag{position:absolute;top:10px;left:10px;background:#fff;color:#36444e;font-size:11.5px;letter-spacing:.06em;padding:3px 9px;border-radius:2px;font-weight:500}
-.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
-.card h3{font-size:19px;margin:0}.serves{color:var(--sage);font-size:13px;font-weight:500;letter-spacing:.03em}
-.card p{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.6}
-.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
-.price{font:400 21px "Playfair Display",serif;white-space:nowrap}
-/* events */
-.events{background:var(--bg)}
-.ev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);align-items:stretch}
-.evpics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.evpics img{width:100%;height:100%;object-fit:cover;border-radius:4px;min-height:200px}.evpics img:first-child{grid-row:span 2}
-.evlist{display:grid;gap:14px;align-content:center}
-.evi{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:5px;padding:18px 20px;border-left:3px solid var(--coral)}
-.evi h3{margin:0 0 4px;font-size:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.evi h3 small{font:400 14px Montserrat,sans-serif;color:var(--coral);white-space:nowrap}
-.evi p{font-size:14.5px;color:var(--soft);margin:0 0 8px}
-.lnk{background:none;border:0;padding:6px 0;font:500 13px Montserrat,sans-serif;letter-spacing:.06em;color:var(--coralD);cursor:pointer;text-decoration:none;border-bottom:1px solid var(--gold);min-height:32px}
-@media(max-width:880px){.ev{grid-template-columns:minmax(0,1fr)}}
-/* reviews */
-.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
-.q{margin:0;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px 22px;display:flex;flex-direction:column}
-.q .st{color:var(--gold);letter-spacing:3px;font-size:14px}.q p{margin:8px 0 12px;font:italic 400 16px/1.6 "Playfair Display",serif}.q b{margin-top:auto;font-size:13px;letter-spacing:.06em;color:var(--sage)}
-.more{margin-top:16px;text-align:center}
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
-.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
-.sig{font:400 44px/1 "Pinyon Script",cursive;color:var(--coral);margin-top:6px}
-@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:360px}}
-/* insta */
-.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.ig a{display:block;aspect-ratio:1;overflow:hidden}.ig img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}.ig a:hover img{opacity:.8}
-@media(max-width:760px){.ig{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* gifts + club */
-.club{background:var(--bg)}
-.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cg>div{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
-.cg img{width:100%;aspect-ratio:16/10;object-fit:cover}.cg .b{padding:18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}.cg .b .lnk,.cg .b form{margin-top:auto;align-self:flex-start}
-.cg form{display:flex;gap:8px;width:100%;flex-wrap:wrap}.cg form input{flex:1 1 160px}
-@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
-form{display:grid;gap:14px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-label{display:grid;gap:5px;font-size:13px;font-weight:500;letter-spacing:.04em}
-input,select,textarea{font:300 16px Montserrat,sans-serif;padding:11px 13px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);min-height:46px;width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
-textarea{min-height:100px;resize:vertical}
-.info{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:24px}
-.info p{margin:8px 0}.info a{text-decoration:none;color:var(--coralD);font-weight:500}
-.ok{background:var(--blush);border:1px solid var(--coral);border-radius:4px;padding:12px 16px}
-@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--bg);position:relative;overflow:hidden;border-top:1px solid var(--line)}
-footer::before{content:"";position:absolute;inset:0;background:url(img/palms.jpg) center 70%/cover;opacity:.22}
-footer::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 70%,transparent)}
-footer .wrap,footer .fine{z-index:1}
-footer .wrap{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;font-size:14px}
-footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
-.fine{position:relative;font-size:12.5px;color:var(--soft);text-align:center;margin-top:28px}
-/* popup + chat */
-.veil{position:fixed;inset:0;background:rgba(255,253,252,.6);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:16px}.veil.on{display:grid}
-.pop{background:var(--bg);border-radius:6px;max-width:760px;width:100%;overflow:hidden;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-height:calc(100vh - 32px);box-shadow:0 40px 80px -30px rgba(54,68,78,.55)}
-.pop>img{width:100%;height:100%;object-fit:cover;min-height:300px}
-.pop .in{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
-.pop ul{padding-left:18px;margin:0 0 14px;font-size:14.5px}
-@media(max-width:640px){.pop{grid-template-columns:minmax(0,1fr)}.pop>img{min-height:0;height:150px}.pop .in{padding:22px}}
-.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#36444e;font-size:24px;cursor:pointer;z-index:2}
-.fab{position:fixed;right:18px;bottom:18px;z-index:50;box-shadow:0 14px 30px -10px rgba(54,68,78,.5);border-radius:999px}
-.fab img{width:28px;height:28px;border-radius:50%;margin-left:-12px;background:#fff}
-.chat{position:fixed;right:18px;bottom:78px;z-index:51;width:min(400px,calc(100vw - 36px));height:min(580px,calc(100vh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 70px -20px rgba(54,68,78,.45);display:none;flex-direction:column;overflow:hidden}
-.chat.on{display:flex}
-.chat header{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
-.chat header img{width:40px;height:40px;border-radius:50%}.chat header div{flex:1;line-height:1.3}.chat header b{font:400 18px "Playfair Display",serif}.chat header small{color:var(--soft);font-size:12.5px}
-.chat header button{background:none;border:0;color:var(--ink);font-size:26px;width:44px;height:44px;cursor:pointer}
-.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.m{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;font-size:14.5px}
-.m.b{background:var(--aqua);align-self:flex-start;border-bottom-left-radius:4px}.m.u{background:var(--coral);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.sugs{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px}.sugs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:400 13px Montserrat,sans-serif;cursor:pointer;min-height:38px}
-.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat form input{flex:1}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph img{transition:none}}
-</style>
+<link rel="stylesheet" href="site.css">
+<!-- seo:start -->
+<meta name="description" content="Handcrafted charcuterie boards, boxes, petite cups, grazing tables and The Olive Cart in Jupiter and Palm Beach, FL. Artisan cheeses, premium cured meats and fresh seasonal fruit. Order online.">
+<link rel="canonical" href="https://www.oceanandolive.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ocean &amp; Olive Co.">
+<meta property="og:title" content="Ocean &amp; Olive Co. | Charcuterie Boards &amp; Grazing Tables in Palm Beach, FL">
+<meta property="og:description" content="Handcrafted charcuterie boards, boxes, petite cups, grazing tables and The Olive Cart in Jupiter and Palm Beach, FL. Artisan cheeses, premium cured meats and fresh seasonal fruit. Order online.">
+<meta property="og:url" content="https://www.oceanandolive.com/">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/69399695ee29a4078ed55f89/3ca4c286-58b1-4ed6-b4b5-ab5cbe484a59/1E4DE9D5-F96B-499F-9B9A-433F944F7D47.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-FL">
+<meta name="geo.placename" content="Jupiter, Florida">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "LocalBusiness",
+  "FoodEstablishment"
+ ],
+ "@id": "https://www.oceanandolive.com/#business",
+ "name": "Ocean & Olive Co.",
+ "alternateName": "Ocean and Olive Charcuterie",
+ "description": "Handcrafted charcuterie boards, boxes, petite cups, grazing tables and The Olive Cart mobile grazing experience, styled by hand in Jupiter, Florida for Palm Beach and South Florida.",
+ "url": "https://www.oceanandolive.com/",
+ "telephone": "+1-561-320-2281",
+ "email": "inquiries@oceanandolive.com",
+ "image": "https://images.squarespace-cdn.com/content/v1/69399695ee29a4078ed55f89/3ca4c286-58b1-4ed6-b4b5-ab5cbe484a59/1E4DE9D5-F96B-499F-9B9A-433F944F7D47.jpg",
+ "logo": "https://images.squarespace-cdn.com/content/v1/69399695ee29a4078ed55f89/b47118be-97d9-4da7-afec-9a86d4948838/Full+Logo+W+Circle.png",
+ "priceRange": "$$",
+ "servesCuisine": "Charcuterie",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Jupiter",
+  "addressRegion": "FL",
+  "postalCode": "33458",
+  "addressCountry": "US"
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Palm Beach"
+  },
+  {
+   "@type": "City",
+   "name": "Jupiter"
+  },
+  {
+   "@type": "AdministrativeArea",
+   "name": "South Florida"
+  }
+ ],
+ "founder": {
+  "@type": "Person",
+  "name": "Rachael Keefer"
+ },
+ "sameAs": [
+  "https://www.instagram.com/ocean.and.oliveco/",
+  "https://www.facebook.com/people/Ocean-Olive/61586496460000/"
+ ],
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Charcuterie menu",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "34",
+    "url": "https://www.oceanandolive.com/selections/p/charcuterie-box-for-2-4",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Coastal Classic Box (serves 2-4)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "58",
+    "url": "https://www.oceanandolive.com/selections/p/charcuterie-board-for-4-6",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Petite Palm Board or Box (serves 4-6)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "95",
+    "url": "https://www.oceanandolive.com/selections/p/charcuterie-board-for-6-8",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "The Sandbar Board (serves 6-8)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "195",
+    "url": "https://www.oceanandolive.com/selections/p/large-charcuterie-board-for-10-12",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "King Tide Board (serves 10-12)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "95",
+    "url": "https://www.oceanandolive.com/selections/p/brunch-charcuterie-grazing-board",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "The Sunrise Brunch Board (serves 6-12)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "115",
+    "url": "https://www.oceanandolive.com/selections/p/the-little-surfer-board",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "The Little Surfer Board (serves 6-10 kids)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "155",
+    "url": "https://www.oceanandolive.com/selections/p/the-sweet-life-board",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "The Sweet Life Board (serves 8-12)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "54",
+    "url": "https://www.oceanandolive.com/selections/p/individual-charcuterie-cups",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Petite Cups ($9 each, minimum 6)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "54",
+    "url": "https://www.oceanandolive.com/selections/p/kids-charcuterie-cups",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Kids Cups ($9 each, minimum 6)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "54",
+    "url": "https://www.oceanandolive.com/selections/p/individual-charcuterie-boxes",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Seaside Mini Box ($18 each, minimum 3)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "85",
+    "url": "https://www.oceanandolive.com/selections/p/charcuterie-letters-numbers",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Charcuterie Letters & Numbers ($85 each)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "250",
+    "url": "https://www.oceanandolive.com/selections/p/olive-cart-charcuterie-rental",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "The Olive Cart (cart rental from $250)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "25",
+    "url": "https://www.oceanandolive.com/selections/p/ocean-olive-gift-card",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Ocean & Olive Gift Card ($25-$300)"
+    }
+   }
+  ]
+ }
+}
+</script>
+<!-- seo:end -->
 </head>
 <body>
 <div class="top"><div class="wrap"><span><b>Fully booked Dec 18 – Jan 2.</b> Now reserving January events.</span><span><a href="tel:+15613202281">(561) 320-2281</a> · <a href="https://www.instagram.com/ocean.and.oliveco/">@ocean.and.oliveco</a></span></div></div>
 <nav><div class="wrap">
-  <div class="links l"><a href="#menu">Menu</a><a href="#quality">Our ingredients</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#about">About</a></div>
+  <div class="links l"><a href="#menu">Menu</a><a href="#quality">Our ingredients</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="faq.html">FAQ</a></div>
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="Ocean &amp; Olive Charcuterie"><span>Ocean &amp; Olive</span></a>
   <div class="links r"><a href="#contact">Contact</a><a class="btn sm" href="#menu">Order now</a></div>
 </div></nav>
@@ -241,7 +264,7 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
     <div class="steps">
       <div class="step"><i>1</i><div><h3>Choose your board</h3><p>Browse the menu below or ask our concierge what fits your party.</p></div></div>
       <div class="step"><i>2</i><div><h3>Order online or inquire</h3><p>Boards, boxes and cups check out in minutes. Grazing tables and the Olive Cart get a personal quote within 24–48 hours.</p></div></div>
-      <div class="step"><i>3</i><div><h3>We style it fresh for you</h3><p>Hand-built for your date and ready for pickup or delivered, so all you do is enjoy your guests.</p></div></div>
+      <div class="step"><i>3</i><div><h3>We style it fresh for you</h3><p>Hand-built for your date and delivered with care, so all you do is enjoy your guests.</p></div></div>
     </div>
   </div>
 </div></section>
@@ -294,6 +317,18 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
   </div>
 </div></section>
 
+<section class="band" id="faq"><div class="wrap">
+  <div class="sh"><div><span class="kick">Good to know</span><h2>Quick <em>answers</em></h2></div><a class="btn line" href="faq.html">See all FAQs</a></div>
+  <div class="fq qa">
+<!-- faq-teaser:start -->
+<details><summary><h3>How much does a charcuterie board cost?</h3></summary><p>Our boards and boxes range from $34 to $195. The Coastal Classic Box (serves 2–4) is $34, the Petite Palm (4–6) is $58, the Sandbar Board (6–8) is $95 and the King Tide Board (10–12) is $195. Petite cups are $9 each, Seaside Mini Boxes are $18 each, and The Olive Cart full experience starts at $495.</p></details>
+<details><summary><h3>What size charcuterie board do I need?</h3></summary><p>Match the board to your guest count: Coastal Classic Box for 2–4, Petite Palm for 4–6, Sandbar Board for 6–8 and King Tide Board for 10–12. For 30 or more guests, a custom grazing table or The Olive Cart is usually the best fit. Our board finder on the homepage suggests a size instantly.</p></details>
+<details><summary><h3>Do you do grazing tables for weddings and large events?</h3></summary><p>Yes. We design custom grazing tables for weddings, showers, birthdays and corporate events around your guest count, style and colors. Send your event details through our inquiry form and we&#x27;ll reply within 24–48 hours with availability and a personalized quote.</p></details>
+<details><summary><h3>Do you deliver?</h3></summary><p>Yes, we deliver to homes, venues and offices in Palm Beach and the surrounding South Florida area. Delivery details are confirmed when you order; if you&#x27;re unsure whether we reach your location, call (561) 320-2281.</p></details>
+<!-- faq-teaser:end -->
+  </div>
+</div></section>
+
 <section class="band" id="contact"><div class="wrap contact">
   <div class="info">
     <span class="kick">Inquiries</span>
@@ -314,7 +349,7 @@ footer a{text-decoration:none}footer h3{font-size:17px;margin-bottom:8px}
 
 <footer class="band"><div class="wrap">
   <div><img src="img/logo.jpg" alt="" style="width:64px;height:64px;border-radius:50%"><p style="margin-top:10px">Handcrafted charcuterie for life's special moments.</p></div>
-  <div><h3>Shop</h3><a href="#menu">Boards &amp; boxes</a><br><a href="#menu">Cups &amp; minis</a><br><a href="#events">Grazing tables</a><br><a href="#gifts">Gift cards</a></div>
+  <div><h3>Shop</h3><a href="#menu">Boards &amp; boxes</a><br><a href="#menu">Cups &amp; minis</a><br><a href="#events">Grazing tables</a><br><a href="#gifts">Gift cards</a><br><a href="faq.html">FAQ</a></div>
   <div><h3>Visit</h3>Jupiter, Florida 33458<br>(561) 320-2281<br>inquiries@oceanandolive.com</div>
   <div><h3>Follow</h3><a href="https://www.instagram.com/ocean.and.oliveco/">Instagram</a><br><a href="https://www.facebook.com/people/Ocean-Olive/61586496460000/">Facebook</a></div>
 </div><div class="fine">© Ocean &amp; Olive Co. · Website redesign preview</div></footer>
