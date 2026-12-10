@@ -707,3 +707,97 @@ header:not(.solid) .mark .wm{color:#fff}
 .mark .tile{width:68px;height:58px;font-size:20px;letter-spacing:.04em}
 .chat-hd .mark .tile{width:50px;height:42px;font-size:15px}
 @media(max-width:700px){.mark .tile{width:56px;height:46px;font-size:16px}}
+
+/* ---------- revision 3: header that fits every screen, and more life ---------- */
+:root{--gold-d:#a8873a;--sea:#d7ebe7}
+/* header: utility bar + main bar, never wraps */
+header{padding-top:0!important;padding-bottom:0!important}
+.util{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;border-bottom:1px solid rgba(255,255,255,.18);max-height:60px;overflow:hidden;transition:max-height .35s,padding .35s,opacity .35s,border-color .35s;white-space:nowrap}
+.util a{text-decoration:none;opacity:.9}.util a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.util-r{display:flex;gap:26px}
+.util-portal{color:var(--gold);opacity:1!important}
+header.solid .util{max-height:0;padding-block:0;opacity:0;border-color:transparent}
+.hd{padding-block:16px;transition:padding .35s}
+header.solid .hd{padding-block:10px}
+header.solid{padding-top:env(safe-area-inset-top,0px)!important}
+nav{gap:clamp(18px,2.2vw,34px);white-space:nowrap;flex-wrap:nowrap}
+nav a{white-space:nowrap}
+.mark .wm,.mark .wm b,.mark .wm small{white-space:nowrap}
+@media(max-width:1100px){nav{display:none}.menu-btn{display:flex}.mnav{display:block}}
+@media(min-width:1101px){.mnav{display:none!important}}
+@media(max-width:1100px) and (min-width:701px){.util{display:flex}}
+@media(max-width:760px){.util{display:none}.hd{padding-top:calc(12px + env(safe-area-inset-top,0px))}}
+@media(max-width:420px){.mark .wm small{display:none}}
+/* buttons */
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#0a1a44}
+.btn.gold:hover{background:transparent;color:#fff;border-color:#fff}
+header.solid nav .btn{background:var(--navy);border-color:var(--navy);color:#fff}
+header.solid nav .btn:hover{background:var(--gold);border-color:var(--gold);color:#0a1a44}
+/* labels get a small gold rule */
+main .label{display:inline-flex;align-items:center;gap:12px}
+main .label::before{content:"";width:28px;height:1px;background:var(--gold);flex:none}
+.statement .label::before{display:none}
+.hero .label::before,.phero .label::before{background:var(--gold)}
+/* hero: slow drift on photos, animated surf line at the bottom */
+@media(prefers-reduced-motion:no-preference){.slide.on img{animation:drift 18s ease-out both}}
+@keyframes drift{from{transform:scale(1.12) translateX(1.5%)}to{transform:scale(1.02) translateX(0)}}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;height:clamp(44px,6vw,90px);z-index:2;overflow:hidden;pointer-events:none}
+.hero-wave svg{width:200%;height:100%;display:block}
+.hero-wave .w1{fill:rgba(10,26,68,.45)}
+.hero-wave .w2{fill:#0a1a44}
+@media(prefers-reduced-motion:no-preference){.hero-wave svg{animation:surf 16s linear infinite}.hero-wave .w1{animation:bob 7s ease-in-out infinite}}
+@keyframes surf{to{transform:translateX(-50%)}}
+@keyframes bob{50%{transform:translateY(6px)}}
+.hero-copy{bottom:clamp(70px,12vh,140px)}
+.hero h1 em{color:#f4e3b5}
+/* scrolling strip */
+.strip{background:#0a1a44;color:var(--gold);overflow:hidden;padding-block:16px;border-bottom:1px solid rgba(217,184,96,.25)}
+.mq{display:flex;width:max-content}
+.mq ul{display:flex;align-items:center;gap:26px;margin:0;padding:0 13px;list-style:none;font:400 12px/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap}
+.mq li[aria-hidden]{font-size:8px;opacity:.6}
+@media(prefers-reduced-motion:no-preference){.mq{animation:marq 45s linear infinite}}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* statement on a soft sea-glass wash */
+.statement{background:radial-gradient(ellipse at 50% 0%,#e4f1ee 0%,var(--bg) 70%)}
+.pillars{border-top:0;gap:18px}
+.pillars>div,.pillars div+div{background:#fff;border:1px solid var(--rule);border-left:1px solid var(--rule);padding:28px 26px;box-shadow:0 18px 40px rgba(10,26,68,.05);transition:transform .3s,box-shadow .3s}
+.pillars>div:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(10,26,68,.1)}
+.pi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0a1a44;margin-bottom:16px}
+.pi svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:800px){.pillars{grid-template-columns:minmax(0,1fr)}}
+/* cards */
+.card .label{color:var(--gold);opacity:1}
+.card .in::after{content:"";display:block;height:1px;width:40px;background:var(--gold);margin-top:14px;transition:width .4s}
+.card:hover .in::after{width:100%}
+/* splits: framed photos */
+.split.sand{background:linear-gradient(180deg,#eef6f4,var(--bg))}
+.svc-list li::before{border-color:var(--gold)!important}
+/* stats */
+.stats{background:linear-gradient(135deg,#0a1a44 0%,#0b3240 100%)}
+/* testimonial */
+.bleed::after{background:linear-gradient(90deg,rgba(10,26,68,.85) 0%,rgba(10,26,68,.5) 55%,rgba(10,26,68,.15) 100%)}
+.qmark{display:block;font:300 140px/0.6 "Cormorant Garamond",serif;color:var(--gold);margin-top:40px}
+/* areas & faq */
+.place figcaption h3::after{content:"";display:block;width:30px;height:1px;background:var(--gold);margin-top:10px}
+.faq>div{background:#fff;border:1px solid var(--rule);padding:24px 26px}
+.faq{gap:16px!important}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* footer */
+footer{background:#0a1a44!important;color:rgba(243,246,245,.75)!important;border-top:3px solid var(--gold)!important}
+footer a,footer .fslogan{color:#fff!important}
+footer .flabel{color:var(--gold)!important}
+footer .mark .wm{color:#fff}
+.fbase{border-top-color:rgba(255,255,255,.15)!important;color:rgba(243,246,245,.6)!important}
+/* portal intro */
+.phero.short{height:52svh;min-height:380px}
+.pintro{padding-top:clamp(40px,5vw,72px)!important}
+.pcard{background:#fff;border-top:3px solid var(--gold)}
+#p-app .kind:hover{border-color:var(--gold);box-shadow:0 16px 40px rgba(10,26,68,.1)}
+#p-app .kind span{color:var(--gold-d)}
+.caption{display:none!important}
+.card .label{display:block}.card .label::before{display:none}
+.phero.short{height:64svh;min-height:520px}
+@media(max-width:1200px){.card{aspect-ratio:4/5.2}}
+@media(max-width:700px){.hero .label{display:none}.hero-side p{font-size:18px}.hero h1 em{color:#fff}.hero::after{height:75%;background:linear-gradient(rgba(4,20,27,0),rgba(4,20,27,.7))}.hero-copy{bottom:70px}.hero-side .acts{flex-wrap:nowrap}.hero-side .acts .btn{padding:0 18px}}

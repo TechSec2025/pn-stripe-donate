@@ -188,6 +188,8 @@
     if (!D) { $("signin-msg").textContent = "Your account is not linked to a client yet. Please contact Chris."; return; }
     $("p-out").hidden = true;
     $("p-app").hidden = false;
+    document.body.classList.add("solid-head");
+    $("hdr")?.classList.add("solid");
     render();
     scrollTo({ top: 0 });
   }

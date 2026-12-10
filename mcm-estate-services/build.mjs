@@ -22,15 +22,18 @@ const mark = (href, extra = "") =>
 function header(home) {
   const dd = PAGES.map((p) => `<a href="${p.slug}.html">${esc(p.nav)}</a>`).join("");
   return `<header class="gut" id="hdr">
+  <div class="util" aria-label="Contact">
+    <span>${AREAS}</span>
+    <span class="util-r"><a href="tel:${SITE.phoneHref}">${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a class="util-portal" href="portal.html">Client portal <span aria-hidden="true">→</span></a></span>
+  </div>
   <div class="hd">
     ${mark(home || "#top")}
     <nav aria-label="Main">
       <div class="dd"><a href="${home}#services">Services</a><div class="ddp">${dd}</div></div>
-      <a href="${home}#about">About Chris</a>
+      <a href="${home}#about">About</a>
       <a href="${home}#areas">Areas</a>
       <a href="estate-manager-consulting.html">Consulting</a>
-      <a href="portal.html">Client portal</a>
-      <a class="btn" href="${home}#contact">Consultation</a>
+      <a class="btn" href="${home}#contact">Free consultation</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
@@ -291,19 +294,27 @@ function portalPage() {
 <meta name="theme-color" content="#f6f3ec">
 ${HEAD_COMMON}
 </head>
-<body class="subpage solid-head">
+<body class="subpage">
 <!--HEADER-->
 ${header("index.html")}
 <!--/HEADER-->
 
 <main id="portal">
 <div id="p-out">
-<section class="band gut pintro" aria-labelledby="h1">
+<section class="phero short" aria-labelledby="h1">
+  <picture><source media="(max-width:700px)" srcset="images/hero-villa-m.jpg"><img src="images/hero-villa.jpg" alt="Modern white residence with a long pool" fetchpriority="high"></picture>
+  <div class="phero-copy gut">
+    <div class="wrap">
+      <span class="label">Client portal</span>
+      <h1 id="h1">Your estate, in one quiet place.</h1>
+      <p class="phero-lede">For homeowners, assistants and chiefs of staff. Request a service in two taps, and see everything done at every property.</p>
+    </div>
+  </div>
+</section>
+<section class="band gut pintro" aria-label="Sign in">
   <div class="wrap pgrid">
     <div>
-      <span class="label">Client portal</span>
-      <h1 id="h1" class="ptitle">Your estate, in one quiet place.</h1>
-      <p class="lede">A private portal for homeowners and their chiefs of staff. See everything done at each property, what has been paid and what is still open, the schedule for the weeks ahead, and the household preferences Chris and his team work from. Send a question or a service request and the team is notified straight away.</p>
+      <span class="label">What you can do here</span>
       <ul class="pfeat">
         <li><strong>Work, recorded</strong>Every visit, repair and project at each property, with notes and who carried it out.</li>
         <li><strong>Invoices and open items</strong>What has been paid, what is outstanding, and anything still being worked on.</li>

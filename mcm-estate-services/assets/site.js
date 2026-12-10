@@ -5,8 +5,7 @@
   // header: transparent over the opening photo, solid after scrolling
   const hdr=$('hdr');
   if(hdr){
-    const fixed=document.body.classList.contains('solid-head');
-    const onScroll=()=>hdr.classList.toggle('solid',fixed||window.scrollY>window.innerHeight*0.45);
+    const onScroll=()=>hdr.classList.toggle('solid',document.body.classList.contains('solid-head')||window.scrollY>window.innerHeight*0.3);
     addEventListener('scroll',onScroll,{passive:true});onScroll();
   }
 
@@ -32,6 +31,19 @@
   }
 
   const yr=$('yr');if(yr)yr.textContent=new Date().getFullYear();
+
+  // gentle reveal as sections scroll into view, and stats that count up
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!still&&'IntersectionObserver' in window){
+    const sel='main h2,.pillars>div,.cards>.card,.split .tx>*,.places>.place,.stats .wrap>div,.faq>div,.steps li,.svc,.tmini>div,#inq,.pfeat li';
+    const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero,.phero'));
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(e.parentElement&&e.parentElement.children.length>1?[...e.parentElement.children].indexOf(e)%4*90:0)+'ms';io.observe(e);});
+    const nums=document.querySelectorAll('[data-count]');
+    const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;co.unobserve(en.target);const b=en.target,n=+b.dataset.count,pre=b.dataset.prefix||'',suf=b.dataset.suffix||'';const t0=performance.now();
+      const step=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=pre+v+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.6});
+    nums.forEach(b=>co.observe(b));
+  }
 
   // consultation form (home page)
   const form=$('inq'),sent=$('sent');
