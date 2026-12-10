@@ -213,9 +213,20 @@ ${header("index.html")}
 </section>
 
 ${timeline}
-<section class="bleed gut" aria-label="${esc(p.band.quote)}">
+<section class="bleed gut promise" aria-label="The MCM standard">
   <img src="images/${p.band.img}.jpg" alt="${esc(p.band.alt)}" loading="lazy">
-  <div class="wrap"><p class="quote">${esc(p.band.quote)}</p></div>
+  <div class="wrap promise-in">
+    <div>
+      <span class="label">The MCM standard</span>
+      <p class="quote">${esc(p.band.quote)}</p>
+      <div class="acts"><a class="btn gold" href="index.html?need=${need}#contact">Book a free consultation</a><button class="btn light" type="button" data-ask="${esc(p.ask)}">Ask Q</button></div>
+    </div>
+    <ul class="promise-list">
+      <li><b>Reports after every visit</b>By text or email, with photos, so you always know how the house is.</li>
+      <li><b>Help within 12 hours</b>Trusted local providers who can usually reach your property the same day.</li>
+      <li><b>One person who knows your home</b>Chris oversees every provider and every detail himself.</li>
+    </ul>
+  </div>
 </section>
 
 <section class="band gut" aria-labelledby="how-h">
@@ -338,10 +349,6 @@ ${header("index.html")}
       </div>
     </div>
   </div>
-</section>
-<section class="bleed gut" aria-label="Oceanfront">
-  <img src="images/beach-wide.jpg" alt="Morning light over the Atlantic" loading="lazy">
-  <div class="wrap"><p class="quote">Anticipating what your home needs, before you have to ask.</p></div>
 </section>
 </div>
 <div id="p-app" hidden></div>

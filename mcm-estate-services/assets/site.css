@@ -853,3 +853,34 @@ footer{font-size:15px}
 .phero::after{background:linear-gradient(90deg,rgba(6,16,40,.82) 0%,rgba(6,16,40,.4) 65%,rgba(6,16,40,.2) 100%),linear-gradient(180deg,rgba(6,16,40,.55) 0%,rgba(6,16,40,0) 30%)}
 @media(max-width:1300px){.hero .dots{display:none}}
 @media(max-width:700px){.mark .tile{font-size:14px;width:58px}}
+
+/* revision 5: no dead space in photo bands */
+.promise{min-height:0;padding-block:clamp(44px,5vw,76px)}
+.promise-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.promise .quote{font:500 italic clamp(30px,3.4vw,48px)/1.15 "Playfair Display",serif;margin:14px 0 26px;max-width:18ch;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.promise .acts{display:flex;flex-wrap:wrap;gap:12px}
+.promise-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.promise-list li{background:rgba(6,16,40,.55);border:1px solid rgba(217,184,96,.35);padding:18px 22px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.88);backdrop-filter:blur(4px)}
+.promise-list b{display:block;font:600 19px/1.25 "Playfair Display",serif;color:var(--gold);margin-bottom:4px}
+@media(max-width:800px){.promise-in{grid-template-columns:minmax(0,1fr)}}
+.toc .btn{color:#fff!important}
+.detail+*,.band.gut[aria-label$="services"]{padding-bottom:clamp(36px,4vw,64px)}
+.bleed:not(.promise){min-height:min(50svh,460px)}
+.pintro{padding-bottom:clamp(44px,5vw,80px)}
+/* service pages: no empty side column; services as a tidy card grid */
+.detail{display:block!important}
+.toc{position:static!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,36px)}
+.toc>.label{display:none}
+.toc ol{display:flex;flex-wrap:wrap;gap:8px;border:0!important;margin:0}
+.toc li{border:0!important}
+.toc a{border:1px solid var(--rule);background:#fff;padding:10px 14px!important;font-size:14px;color:var(--ink)}
+.toc a:hover{border-color:var(--gold)}
+.toc .btn{margin-left:auto;padding:10px 22px!important;border:0}
+.detail-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.detail-body .intro{grid-column:1/-1;margin:0 0 10px;max-width:none}
+.svc{background:#fff;border:1px solid var(--rule)!important;border-top:3px solid var(--gold)!important;padding:26px 28px!important;margin:0!important}
+.svc .ticks{grid-template-columns:minmax(0,1fr)!important;columns:auto!important}
+@media(max-width:800px){.detail-body{grid-template-columns:minmax(0,1fr)}.toc .btn{margin-left:0}}
+.toc .btn{background:var(--navy)!important;color:#fff!important}
+.toc .btn:hover{background:var(--gold)!important;color:#0a1a44!important}
+.detail-body>.svc:last-child:nth-child(even){grid-column:1/-1}
