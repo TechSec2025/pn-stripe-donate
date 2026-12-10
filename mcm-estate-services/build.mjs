@@ -282,6 +282,7 @@ ${chat}
 <!--FOOTER-->
 ${footer("index.html")}
 <!--/FOOTER-->
+<script src="assets/q-offline.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
@@ -362,6 +363,7 @@ ${chat}
 <!--FOOTER-->
 ${footer("index.html")}
 <!--/FOOTER-->
+<script src="assets/q-offline.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/portal-config.js" defer></script>
 <script src="assets/portal.js" defer></script>

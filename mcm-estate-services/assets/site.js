@@ -122,7 +122,7 @@
       c.append(b);return c;
     };
 
-    // On the live site the concierge answers through /api/concierge; inside a Claude artifact preview, through the viewer's Claude.
+    // Q answers through /api/concierge on the live site; without it, from the built-in answers in q-offline.js.
     let sampler;
     const getSampler=async()=>{
       if(sampler!==undefined)return sampler;
@@ -135,9 +135,14 @@
         const kb=$('concierge-kb').textContent;
         return await s.json([{role:'user',content:kb+'\n\nAcknowledge, then the conversation begins.'},{role:'assistant',content:'Understood.'},...turns],{cache:false});
       }
-      const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:turns})});
-      if(!r.ok)throw new Error('http '+r.status);
-      return await r.json();
+      try{
+        const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:turns})});
+        if(!r.ok)throw new Error('http '+r.status);
+        return await r.json();
+      }catch(e){
+        if(window.mcmOffline)return window.mcmOffline(turns[turns.length-1].content);
+        throw e;
+      }
     };
 
     async function send(text){
