@@ -1,18 +1,35 @@
 User-agent: *
 Allow: /
+Disallow: /portal.html
+Disallow: /api/
 
 # AI answer engines are welcome to read and cite this site
 User-agent: GPTBot
 Allow: /
+Disallow: /portal.html
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /portal.html
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /portal.html
 User-agent: ClaudeBot
 Allow: /
+Disallow: /portal.html
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /portal.html
+User-agent: Claude-User
+Allow: /
+Disallow: /portal.html
 User-agent: PerplexityBot
 Allow: /
+Disallow: /portal.html
 User-agent: Google-Extended
 Allow: /
+Disallow: /portal.html
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /portal.html
 
-Sitemap: https://www.curoconcierge.com/sitemap.xml
+Sitemap: https://www.chrismilu.com/sitemap.xml

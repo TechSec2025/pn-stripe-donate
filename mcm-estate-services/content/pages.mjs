@@ -17,6 +17,7 @@ export const SITE = {
 export const PAGES = [
   {
     slug: "home-watch-palm-beach",
+    seoTitle: "Home Watch in Palm Beach & Jupiter Island | MCM Estate Services",
     nav: "Home Care & Home Watch",
     need: "Home watch",
     label: "Home Care & Home Watch",
@@ -85,6 +86,7 @@ export const PAGES = [
   },
   {
     slug: "estate-home-management",
+    seoTitle: "Estate & Property Management, Palm Beach | MCM Estate Services",
     nav: "Estate & Property Management",
     need: "Estate management",
     label: "Estate & Property Management",
@@ -153,6 +155,7 @@ export const PAGES = [
   },
   {
     slug: "hurricane-emergency-planning",
+    seoTitle: "Hurricane Preparation & Emergency Plans | MCM Estate Services",
     nav: "Emergency Response & Planning",
     need: "Hurricane & emergency",
     label: "Emergency Response & Planning",
@@ -219,6 +222,7 @@ export const PAGES = [
   },
   {
     slug: "estate-manager-consulting",
+    seoTitle: "Estate Manager Consulting & Training | MCM Estate Services",
     nav: "Consulting",
     need: "Consulting",
     label: "Consulting & Training",
