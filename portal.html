@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client Portal | MCM Estate Services</title>
+<meta name="description" content="The MCM Estate Services client portal for homeowners and chiefs of staff: work completed, invoices, open items, the property schedule, vehicles, preferences and service requests, in one private place.">
+<link rel="canonical" href="https://www.chrismilu.com/portal.html">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="subpage">
+<!--HEADER-->
+<header class="gut" id="hdr">
+  <div class="util" aria-label="Contact">
+    <span>Palm Beach Island · Jupiter Island · The Treasure Coast</span>
+    <span class="util-r"><a href="tel:+15615550187">(561) 555-0187</a><a href="mailto:chris.m.milu@gmail.com">chris.m.milu@gmail.com</a><a class="util-portal" href="portal.html">Client portal <span aria-hidden="true">→</span></a></span>
+  </div>
+  <div class="hd">
+    <a class="mark" href="index.html" aria-label="MCM Estate Services home"><span class="tile" aria-hidden="true">MCM</span><span class="wm"><b>Estate Services</b><small>ESTATE &amp; PROPERTY MANAGEMENT</small></span></a>
+    <nav aria-label="Main">
+      <div class="dd"><a href="index.html#services">Services</a><div class="ddp"><a href="home-watch-palm-beach.html">Home Care &amp; Home Watch</a><a href="estate-home-management.html">Estate &amp; Property Management</a><a href="hurricane-emergency-planning.html">Emergency Response &amp; Planning</a><a href="estate-manager-consulting.html">Consulting</a></div></div>
+      <a href="index.html#about">About</a>
+      <a href="index.html#areas">Areas</a>
+      <a href="estate-manager-consulting.html">Consulting</a>
+      <a class="btn" href="index.html#contact">Free consultation</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-in">
+    <span class="label">Services</span>
+    <div class="mlinks">
+      <a href="home-watch-palm-beach.html">Home Care &amp; Home Watch</a>
+      <a href="estate-home-management.html">Estate &amp; Property Management</a>
+      <a href="hurricane-emergency-planning.html">Emergency Response &amp; Planning</a>
+      <a href="estate-manager-consulting.html">Consulting</a>
+    </div>
+    <div class="mlinks small">
+      <a href="index.html#about">About Chris</a><a href="index.html#areas">Areas</a><a href="index.html#faq">Questions</a><a href="portal.html">Client portal</a>
+    </div>
+    <a class="btn" href="index.html#contact">Free consultation</a>
+    <p class="muted">(561) 555-0187<br>chris.m.milu@gmail.com</p>
+  </div>
+</div>
+<!--/HEADER-->
+
+<main id="portal">
+<div id="p-out">
+<section class="phero short" aria-labelledby="h1">
+  <picture><source media="(max-width:700px)" srcset="images/hero-villa-m.jpg"><img src="images/hero-villa.jpg" alt="Modern white residence with a long pool" fetchpriority="high"></picture>
+  <div class="phero-copy gut">
+    <div class="wrap">
+      <span class="label">Client portal</span>
+      <h1 id="h1">Your estate, in one quiet place.</h1>
+      <p class="phero-lede">For homeowners, assistants and chiefs of staff. Request a service in two taps, and see everything done at every property.</p>
+    </div>
+  </div>
+</section>
+<section class="band gut pintro" aria-label="Sign in">
+  <div class="wrap pgrid">
+    <div>
+      <span class="label">What you can do here</span>
+      <ul class="pfeat">
+        <li><strong>Work, recorded</strong>Every visit, repair and project at each property, with notes and who carried it out.</li>
+        <li><strong>Invoices and open items</strong>What has been paid, what is outstanding, and anything still being worked on.</li>
+        <li><strong>The schedule</strong>Home watch visits, vendor appointments, arrivals and storm preparations for each property.</li>
+        <li><strong>Requests that reach Chris</strong>Ask a question or request a service; Chris and the team are alerted the moment you send it.</li>
+        <li><strong>Preferences, remembered</strong>Household preferences, staff, vehicles and their service history, kept up to date by you.</li>
+      </ul>
+    </div>
+    <div class="pcard">
+      <h2>Sign in</h2>
+      <form id="signin-form" novalidate>
+        <div class="f"><label for="signin-email">Email</label><input id="signin-email" type="email" autocomplete="email" required></div>
+        <button class="btn" type="submit">Email me a sign-in link</button>
+      </form>
+      <p class="fine" id="signin-msg" role="status"></p>
+      <p class="fine">Accounts are set up by MCM for each client and their chief of staff. There is no password to remember.</p>
+      <div class="demo-only">
+        <p class="fine">Preview: the portal is running as a demo with an example client. Anything you change stays in this browser.</p>
+        <button class="btn ghost" type="button" id="demo-owner">View as the homeowner</button>
+        <button class="btn ghost" type="button" id="demo-cos">View as the chief of staff</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="p-app" hidden></div>
+<dialog id="req-dlg" aria-label="New request"></dialog>
+<p class="toast" id="p-toast" role="status" hidden></p>
+</main>
+
+<!--CHAT-->
+<button class="launch" id="launch" type="button" aria-controls="chat" aria-expanded="false">
+  <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 5h18v12H11l-5 4v-4H4z"/><path d="M9 11h8"/></svg>
+  <span>Ask Q</span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-label="Q, the MCM AI assistant" hidden>
+  <div class="chat-hd">
+    <span class="mark" aria-hidden="true"><span class="tile" aria-hidden="true">MCM</span></span>
+    <div><strong>Q</strong>Your AI assistant at MCM. Chris follows up personally.</div>
+    <button class="xbtn" id="xchat" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="chatform">
+    <label for="chatin" class="sr">Your message</label>
+    <textarea id="chatin" rows="1" maxlength="1500" placeholder="Ask about your home…"></textarea>
+    <button class="btn send" type="submit">Send</button>
+  </form>
+  <p class="fine">An AI assistant. Please keep alarm and gate codes and account details for Chris directly.</p>
+</section>
+<!--/CHAT-->
+<!--FOOTER-->
+<footer class="gut">
+  <div class="ft">
+    <div class="fcol brand">
+      <a class="mark" href="index.html" aria-label="MCM Estate Services home"><span class="tile" aria-hidden="true">MCM</span><span class="wm"><b>Estate Services</b><small>ESTATE &amp; PROPERTY MANAGEMENT</small></span></a>
+      <p class="fslogan">Purveyors of sublime home management and oversight.</p><p>Estate &amp; Property Management · Consulting</p><p>Palm Beach Island · Jupiter Island · The Treasure Coast</p>
+    </div>
+    <div class="fcol"><span class="flabel">Services</span><ul><li><a href="home-watch-palm-beach.html">Home Care &amp; Home Watch</a></li><li><a href="estate-home-management.html">Estate &amp; Property Management</a></li><li><a href="hurricane-emergency-planning.html">Emergency Response &amp; Planning</a></li><li><a href="estate-manager-consulting.html">Consulting</a></li></ul></div>
+    <div class="fcol"><span class="flabel">MCM</span><ul><li><a href="index.html#about">About Chris</a></li><li><a href="index.html#areas">Areas</a></li><li><a href="index.html#faq">Questions</a></li><li><a href="index.html#contact">Free consultation</a></li><li><a href="portal.html">Client portal</a></li></ul></div>
+    <div class="fcol"><span class="flabel">Contact</span><ul><li><a href="tel:+15615550187">(561) 555-0187</a></li><li><a href="mailto:chris.m.milu@gmail.com">chris.m.milu@gmail.com</a></li><li><a href="https://www.instagram.com/mcm_estate_services/" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/mcm-estate-services-consulting/" rel="noopener">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr">2026</span> MCM Enterprise · Member, National Home Watch Association</span><span>Photography is illustrative.</span></div>
+</footer>
+<!--/FOOTER-->
+<script src="assets/q-offline.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/portal-config.js" defer></script>
+<script src="assets/portal.js" defer></script>
+</body>
+</html>
