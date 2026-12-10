@@ -173,7 +173,10 @@ function page(p) {
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.metaDescription)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE.url}/images/${p.hero}.jpg">
+<meta property="og:image" content="${SITE.url}/images/og-mcm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="${SITE.url}/images/og-mcm.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="images/${p.hero}.jpg" media="(min-width:701px)">
 <link rel="preload" as="image" href="images/${p.hero}-m.jpg" media="(max-width:700px)">
