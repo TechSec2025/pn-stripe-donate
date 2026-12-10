@@ -1,0 +1,10 @@
+{
+  "name": "curo-concierge-site",
+  "private": true,
+  "type": "module",
+  "description": "CŪRŌ Concierge website with AI concierge (Vercel static site + serverless function)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}
